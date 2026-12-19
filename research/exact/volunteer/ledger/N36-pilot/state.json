@@ -138,10 +138,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "chai314"
+   ],
+   "canon_wu": "d0ef39487bebd4873107e5a357e3fb93c764538dcd5b5114333aab6fbc680c69",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -152,46 +154,60 @@
    "status": "need"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "chai314"
+   ],
+   "canon_wu": "a45ba6a52a0198fb0a599b8952978fa33872f168e56613cdd28082492d5aa6cd",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "chai314"
+   ],
+   "canon_wu": "11672aeebb872ac72dccac4752bdc61945bc204784990dae0cf0d68333f185eb",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "chai314"
+   ],
+   "canon_wu": "860204afdcf9e4386f954bde44e100d57ebccdafe295d79a62d28eb7498d348c",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "chai314"
+   ],
+   "canon_wu": "b00c75970e1fa1d39b685fb09527bb1e997023739511f9f1fb970b18bb696393",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "chai314"
+   ],
+   "canon_wu": "fbaa71db49016f08dc9023fda33b2202e78b9593c906ba95107cdddbe3a65769",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "chai314"
+   ],
+   "canon_wu": "356480bf5e6925e17d109e2898d7af6ba93da9e6b63d5cb09d8a2f4d8f61cf64",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "chai314"
+   ],
+   "canon_wu": "c4200a3fff0baaaa90c4be827a3da0ec3a192c03cd75163290cd77fb4b23d534",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [],
