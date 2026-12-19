@@ -210,10 +210,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "chai314"
+   ],
+   "canon_wu": "706198d8cfda059d31a2b259cfd79f70bdce3e13ff24740fc8783ffe9bef9e7d",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -248,10 +250,12 @@
    "status": "need"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "chai314"
+   ],
+   "canon_wu": "48d1f122911d76c0e25d9ca282c44ae19ef6ddfbcc08dbd879a3c042109612df",
+   "how": "trusted",
+   "status": "accepted"
   }
  ]
 }
