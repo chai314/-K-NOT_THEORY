@@ -29,7 +29,7 @@
   "assignment_wus": 8,
   "deadline_hours": 6,
   "max_jobs": 20,
-  "min_commit": "14e099e8ae8ba220b2d8596e15a888cfa100d886",
+  "min_commit": "6a49df487a52975aa31eba4f6e17ef0309894b9c",
   "source_commit": "14e099e8ae8ba220b2d8596e15a888cfa100d886"
  },
  "targets": [
