@@ -23,14 +23,18 @@
   "y": "o1ElPBzQP6jKI5rgGgfacnWtgvlokW8p5Rpk2QPAvE0"
  },
  "quorum": 2,
- "repo": "srinjoysom11/-K-NOT_THEORY",
+ "repo": "chai314/-K-NOT_THEORY",
  "ringer_rate": 0.01,
  "runner": {
   "assignment_wus": 8,
+  "check42": {
+   "sha256": "e37fd458019c746dd5e7db47decfe8c987bdb5b0f9046257123cf5c8e8ebcf94",
+   "url": "https://github.com/chai314/-K-NOT_THEORY/releases/download/check42-b43335c54844/check42-b43335c54844"
+  },
   "deadline_hours": 6,
   "max_jobs": 20,
-  "min_commit": "6a49df487a52975aa31eba4f6e17ef0309894b9c",
-  "source_commit": "14e099e8ae8ba220b2d8596e15a888cfa100d886"
+  "min_commit": "b43335c5484424536666895660acfa64d09e31ff",
+  "source_commit": "b43335c5484424536666895660acfa64d09e31ff"
  },
  "targets": [
   {
