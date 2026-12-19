@@ -1,21 +1,13 @@
 {
- "accepted": 8,
+ "accepted": 16,
  "campaign": "N36-pilot",
  "credit": {
-  "chai314": 8
+  "chai314": 16
  },
  "disputed": [],
- "generated": "2026-12-19T22:27:31Z",
+ "generated": "2026-12-19T22:34:13Z",
  "n_wus": 32,
  "need0": [
-  8,
-  9,
-  11,
-  12,
-  13,
-  14,
-  15,
-  16,
   17,
   19,
   20,
