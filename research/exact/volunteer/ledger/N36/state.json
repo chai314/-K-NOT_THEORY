@@ -66,52 +66,68 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "71a6d8fba4d7ef20fd791cd75a3648a3f44e690330ce0c652fe0d9cd7edbd424",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "24622d698450026d200e76937596cdbf5b26c98dc623e53db6e8b8bad2787bdc",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "3befcf2f00d2dc043885944ccd4bf7b33ba6c77b50dff030c3dcec90ca3388c7",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "83b38215c4e686581b66f19405936d63fa6357470ede7b6e6f9566ba9db81818",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "171d81531029261b244523024e69bdbaabd6871dc620041873a829de184898c6",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "6b1466eb5aaaf54eb20a47de906f79bb69d8320cf95ea432bd03bdf3e9bab982",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "42e583b6ed74d9b38070beb755344cc20082d86a18c946a2ea5b690944e636db",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "30eba994779faf189b00fa9b4686b8b353a50c206b07de9f298e3dc680df9da6",
+   "how": "trusted",
+   "status": "accepted"
   }
  ]
 }
