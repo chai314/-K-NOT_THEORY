@@ -130,52 +130,68 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "chai314"
+   ],
+   "canon_wu": "06875b2109a0e63ecd53d0bfe03a3361d13e02f9da960e7692d128c2f9583919",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "chai314"
+   ],
+   "canon_wu": "9438dd0a42346802a6c0098fe8e121d5e52337f551fd0a6d1ee774deb22e0cf6",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "chai314"
+   ],
+   "canon_wu": "7e73ea84a4c628314f4724aa039a07e27bb83ab5607a428afdfc13bc132d2cac",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "chai314"
+   ],
+   "canon_wu": "86cd6cf923327949b80210257c9279da733d26d5f0a770bbef1d9e94e26c71c4",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "chai314"
+   ],
+   "canon_wu": "31847497810d09163d08b802dc011fd92d29723d7331b43b0109b4cd1eaeea56",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "chai314"
+   ],
+   "canon_wu": "55df85f6aa52e9ba11bb5e0f7138c6383c122a4ddb0c7a7cbc0f51d6d729b337",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "chai314"
+   ],
+   "canon_wu": "b6a3a0bcb06134fd5f16f93f72d9b73a678207c513e1c4b715b8af9cf901e190",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "chai314"
+   ],
+   "canon_wu": "75a37b8fda7056f55d161d37a849a5bd4548747d94f5eff54aa159fa7cd887f6",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [],
