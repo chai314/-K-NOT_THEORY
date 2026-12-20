@@ -1,0 +1,100 @@
+{
+ "M": 16384,
+ "N": 42,
+ "P": 0,
+ "audit_parts": 2,
+ "audit_rate": 0.02,
+ "id": "N42",
+ "ledger_branch": "vol/ledger",
+ "min_account_age_days": 30,
+ "open": true,
+ "quorum": 2,
+ "repo": "chai314/-K-NOT_THEORY",
+ "ringer_rate": 0.01,
+ "runner": {
+  "assignment_wus": 8,
+  "check42": {
+   "sha256": "e37fd458019c746dd5e7db47decfe8c987bdb5b0f9046257123cf5c8e8ebcf94",
+   "url": "https://github.com/chai314/-K-NOT_THEORY/releases/download/check42-e22f4d62ddbf/check42-e22f4d62ddbf"
+  },
+  "deadline_hours": 6,
+  "max_jobs": 20,
+  "min_commit": "e22f4d62ddbfb8fadd30d7f57e2313d3fbf26c93",
+  "source_commit": "e22f4d62ddbfb8fadd30d7f57e2313d3fbf26c93"
+ },
+ "targets": [
+  {
+   "L": 24,
+   "name": "3_1"
+  },
+  {
+   "L": 30,
+   "name": "4_1"
+  },
+  {
+   "L": 34,
+   "name": "5_1"
+  },
+  {
+   "L": 36,
+   "name": "5_2"
+  },
+  {
+   "L": 40,
+   "name": "6_1"
+  },
+  {
+   "L": 40,
+   "name": "6_2"
+  },
+  {
+   "L": 40,
+   "name": "6_3"
+  },
+  {
+   "L": 40,
+   "name": "3_1#3_1"
+  },
+  {
+   "L": 40,
+   "name": "3_1#-3_1"
+  },
+  {
+   "L": 42,
+   "name": "8_19"
+  },
+  {
+   "L": 44,
+   "name": "7_1"
+  },
+  {
+   "L": 44,
+   "name": "7_2"
+  },
+  {
+   "L": 44,
+   "name": "7_3"
+  },
+  {
+   "L": 44,
+   "name": "7_4"
+  },
+  {
+   "L": 44,
+   "name": "7_5"
+  },
+  {
+   "L": 44,
+   "name": "7_6"
+  },
+  {
+   "L": 44,
+   "name": "7_7"
+  },
+  {
+   "L": 44,
+   "name": "8_20"
+  }
+ ],
+ "wu_size": 8
+}
