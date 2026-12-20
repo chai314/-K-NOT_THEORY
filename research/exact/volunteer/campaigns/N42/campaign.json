@@ -14,13 +14,17 @@
  "runner": {
   "assignment_wus": 8,
   "check42": {
-   "sha256": "e37fd458019c746dd5e7db47decfe8c987bdb5b0f9046257123cf5c8e8ebcf94",
-   "url": "https://github.com/chai314/-K-NOT_THEORY/releases/download/check42-e22f4d62ddbf/check42-e22f4d62ddbf"
+   "sha256": "9fcfca2a4313ccf165bca2d8776fbbf449b320b2532dccff81ebf0dab804312d",
+   "url": "https://github.com/chai314/-K-NOT_THEORY/releases/download/check42-6a2a3d5d7f7d/check42-6a2a3d5d7f7d"
   },
   "deadline_hours": 6,
   "max_jobs": 20,
-  "min_commit": "e22f4d62ddbfb8fadd30d7f57e2313d3fbf26c93",
-  "source_commit": "e22f4d62ddbfb8fadd30d7f57e2313d3fbf26c93"
+  "min_commit": "6a2a3d5d7f7d87fc5621abbeef0f0367f147685c",
+  "source_commit": "6a2a3d5d7f7d87fc5621abbeef0f0367f147685c",
+  "u2rs": {
+   "sha256": "dcc570aae23e599b18e378c4304ca678bb3cba451e273a1ebdd4ddfa2e53b097",
+   "url": "https://github.com/chai314/-K-NOT_THEORY/releases/download/u2rs-6a2a3d5d7f7d/u2rs-6a2a3d5d7f7d"
+  }
  },
  "targets": [
   {
