@@ -1,19 +1,13 @@
 {
- "accepted": 0,
+ "accepted": 8,
  "campaign": "N36",
- "credit": {},
+ "credit": {
+  "chai314": 8
+ },
  "disputed": [],
- "generated": "2026-12-20T00:02:54Z",
+ "generated": "2026-12-20T00:08:12Z",
  "n_wus": 16,
  "need0": [
-  0,
-  1,
-  2,
-  3,
-  4,
-  5,
-  6,
-  7,
   8,
   9,
   10,
