@@ -14,8 +14,8 @@
  "runner": {
   "assignment_wus": 8,
   "check42": {
-   "sha256": "dcc570aae23e599b18e378c4304ca678bb3cba451e273a1ebdd4ddfa2e53b097",
-   "url": "https://github.com/chai314/-K-NOT_THEORY/releases/download/u2rs-6a2a3d5d7f7d/u2rs-6a2a3d5d7f7d"
+   "sha256": "9fcfca2a4313ccf165bca2d8776fbbf449b320b2532dccff81ebf0dab804312d",
+   "url": "https://github.com/chai314/-K-NOT_THEORY/releases/download/check42-6a2a3d5d7f7d/check42-6a2a3d5d7f7d"
   },
   "deadline_hours": 6,
   "max_jobs": 20,
