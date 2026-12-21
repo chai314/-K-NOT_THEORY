@@ -12,8 +12,9 @@ For every (n, r) this script requires a log out/lean/parts/n{n}_check.part{r}_{M
       (`cat lparts/*.log`) in an archived job log (out/lean/gha_runs/, see gha_archive.py) of a successful
       job of a run of the enumeration workflow whose conclusion is success. The run's head commit has every
       source file of the executable (SOURCES below) byte-identical to the current one, and it is the logged
-      commit. Its `run` job is identical to the frozen one (runs made before the files were moved, which used
-      .github/workflows/lean-enum.yml) or to the current one (.github/workflows/run-enum.yml).
+      commit. Its workflow file is identical, as a whole, to the frozen one (runs made before the files were moved,
+      which used .github/workflows/lean-enum.yml) or to the current one (.github/workflows/run-enum.yml), and
+      the commit tracks no .lake directory.
     - local (author's record only): the logged source hash (scripts/run_local.sh) equals the hash of the
       current sources, and the logged binary hash is one that a GitHub job of the kind above attested.
     The output reports how many parts rest on each kind.
@@ -68,12 +69,10 @@ def src_hash(paths):
 
 OLD_WF = ".github/workflows/lean-enum.yml"
 NEW_WF = ".github/workflows/run-enum.yml"
-def run_job_text(wf):
-    """the whole `run` job: from `  run:` up to the next job"""
-    if wf is None: return None
-    t = wf.decode()
-    i = t.find("\n  run:\n"); j = t.find("\n  collect:\n", i)
-    return t[i:j] if i >= 0 and j > i else None
+def has_build_products(commit):
+    """whether the commit tracks a .lake directory, which `lake build` could reuse instead of the sources"""
+    r = subprocess.run(["git", "-C", REPO, "ls-tree", "-r", "--name-only", commit], capture_output=True, text=True)
+    return r.returncode != 0 or any(".lake" in p.split("/") for p in r.stdout.splitlines())
 
 def load_evidence():
     """(n, r, M) -> [(run id, job id, head sha, printed log block)] from the archived job logs of lean-enum runs"""
@@ -104,15 +103,15 @@ def main():
     cur_src = src_hash(HASHED)
     runs = set(); third = author = 0
     evidence = load_evidence()
-    frozen_job = run_job_text(git_show(FROZEN, OLD_WF))
-    path = os.path.join(REPO, NEW_WF)
-    cur_job = run_job_text(open(path, "rb").read())
-    assert frozen_job and cur_job, "cannot read the run job (shallow clone?)"
+    frozen_wf = git_show(FROZEN, OLD_WF)
+    cur_wf = open(os.path.join(REPO, NEW_WF), "rb").read()
+    assert frozen_wf, "cannot read the frozen workflow (shallow clone?)"
     wf_ok = {}
     def workflow_ok(c):
         if c not in wf_ok:
-            old, new = run_job_text(git_show(c, OLD_WF)), run_job_text(git_show(c, NEW_WF))
-            wf_ok[c] = new == cur_job if new is not None else old == frozen_job
+            new = git_show(c, NEW_WF)
+            same = new == cur_wf if new is not None else git_show(c, OLD_WF) == frozen_wf
+            wf_ok[c] = same and not has_build_products(c)
         return wf_ok[c]
     commit_ok = {}
     def same_sources(c):
@@ -155,7 +154,7 @@ def main():
                 hits = [e for e in evidence.get((n, r, M), []) if e[3] == log]
                 good = [e for e in hits if e[2] == c.group(1) and same_sources(e[2]) and workflow_ok(e[2])]
                 if not hits: why = "no identical block in the archived GitHub job logs"
-                elif not good: why = "GitHub run at a commit with other sources or another run job (or the commit is missing: shallow clone?)"
+                elif not good: why = "GitHub run at a commit with other sources or another workflow (or the commit is missing: shallow clone?)"
                 else: runs.add(good[0][0]); third += 1
             else:
                 sm = re.search(r"src=(\w+)", log)

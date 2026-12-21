@@ -13,7 +13,7 @@ cannot contain its own hash.
 | `scripts/` | `verify_comp.py` (re-checks all 1358 parts), `repro.py` and `compiler_check.py` (re-run parts), `gha_archive.py`, `run_local.sh`, `check_forbidden.py`, and the independent Python checks |
 | `data/parts/` | the output and the log of each part of the computation, and the runs that they were compared with |
 | `data/gha_runs/` | copies of the job logs of the GitHub runs |
-| `data/COMPCERT.txt` | the result of `verify_comp.py`, part by part |
+| `data/COMPCERT.txt` | the result of `verify_comp.py`, one line for each length |
 | `.github/workflows/` | `verify-proofs.yml` rebuilds and audits everything except the computation itself; `run-enum.yml` runs parts of the computation |
 | `LICENSE` | MIT for code, CC BY 4.0 for the paper and data |
 | `MANIFEST.sha256` | the SHA-256 of every other file (`sha256sum -c MANIFEST.sha256`) |

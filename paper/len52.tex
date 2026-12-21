@@ -98,9 +98,10 @@ diagram whose Fox $7$-colourings are all constant, while every diagram of $5_2$ 
 As a by-product, the search gives a new computational proof that every non-trivial lattice knot needs at least 24 sticks, so that $\Len(3_1)=24$.
 
 The mathematical steps are formalised in the Lean~4 proof assistant and checked by its kernel,
-with no axioms beyond Lean's standard three. Two classical steps are proved in the text: the closure
+with no axioms beyond Lean's standard three. Three steps are proved in the text: the closure
 of the knot class under the moves (also proved in Lean for the class of polygons $\Delta$-equivalent to
-our 36-step polygon) and the invariance of colourings (Fox's theorem). The computation, \num{1358} closed Boolean terms
+our 36-step polygon), the invariance of colourings (Fox's theorem), and the identification of our
+36-step polygon as $5_2$ from its diagram. The computation, \num{1358} closed Boolean terms
 evaluated by the compiled verified program (about \NNodes{} search nodes), ran on GitHub's free
 runners and agrees with a separate C\texttt{++} implementation of the same algorithm.
 \end{abstract}
@@ -449,7 +450,15 @@ chain of moves with rational vertices, and $\phi(P)=P$, $\phi(Q)=Q$ because $P$ 
 \end{proof}
 
 A $\Delta$-move with rational vertices whose triangle is free over $\R$ is also free over $\mathbb{Q}$,
-because the rational points of the triangle and of the polygon are among their real points. So the chain of
+because the rational points of the triangle and of the polygon are among their real points. The converse also holds, so a chain of moves over
+$\mathbb{Q}$ is a chain over $\R$. Let $X$ be the intersection over $\R$ of a rational triangle or segment with a
+rational segment. It is cut out by linear equations and inequalities with rational coefficients, so $X$ is a point,
+a segment or empty, and its end points are rational. Suppose a triangle $abc$ is free over $\mathbb{Q}$, and let
+$X$ be its intersection with an edge. The end points of $X$ are rational points of the triangle and of the polygon,
+so they lie in $[a,b]$; hence $X$ lies in $[a,b]$. Suppose two edges of a polygon that is simple over $\mathbb{Q}$
+meet in $X$. If $X$ were a segment, its two end points and its midpoint would be rational common points, so all
+three would be end points of both edges, which is impossible. So $X$ is one rational point, and it is an end point
+of both edges. The chain of
 \cref{lem:rational} is a chain of the moves of \lsrc{lean/tophyp/TopHyp52/Delta.lean}{51}{\texttt{TopHyp52.Equiv}}.
 
 \begin{definition}
@@ -540,8 +549,12 @@ passes seven local tests. The tools are two moves across a unit square.
 
 \subsection{Square moves}
 
-A moment's thought reveals the one fact about squares that we need: \emph{a closed unit lattice segment
-meets a closed unit lattice square in nothing, in a corner of the square, or in a whole side of it.}
+We need one fact about squares: \emph{a closed unit lattice segment meets a closed unit lattice square in
+nothing, in a corner of the square, or in a whole side of it.} To see this, take coordinates in which the square is
+$[0,1]^2\times\{0\}$. A unit lattice segment changes one coordinate from an integer $k$ to $k+1$ and keeps the other
+two at integers. So its points inside the square are: the whole segment, if both ends lie in the square, and then it
+is a side; one end, if only one end lies in the square, and then that end is a corner; and nothing otherwise, because
+a point between two integers can lie in the square only if the whole segment does.
 
 
 \begin{lemma}[Corner flip]\label{lem:flip}
@@ -652,8 +665,9 @@ and the U-turn removal are two $\Delta$-moves each, \lsrc{lean/tophyp/TopHyp52/M
 For $P=|w_{36}|$ this class is contained in $T_{5_2}$, by \cref{thm:deltamove} and \cref{lem:rigid}(c), and it
 contains $P$ and its mirror image. It equals $T_{5_2}$ by the converse of \cref{thm:deltamove} quoted after its
 proof; the proof of \cref{thm:main} does not use this, since it applies \cref{cor:knotclass} to $T_{5_2}$
-itself. The two developments are separate Lean projects, so the link between them is the identity of the two
-definitions of \lean{KnotClass}, not a single kernel term.
+itself. The two developments are separate Lean projects. The second one imports the first, and
+\lsrc{lean/tophyp/TopHyp52/ClassTransfer.lean}{67}{\texttt{knotClass\_transfer}} turns its \lean{KnotClass} into that of
+the first, so the lower bound for this class is a single Lean theorem.
 
 The same holds for $T_{\neq0}=\{w:|w|$ is a non-trivial knot$\}$, which we use in \cref{cor:trefoil}:
 the proof above only uses that the set of knot types $\{5_2,5_2^*\}$ is closed under mirror image, and
@@ -1157,8 +1171,9 @@ shows how the search grows.
 \caption{The proof runs. For each length $n$: the number of parts, the search nodes summed over the
 parts, and the number of distinct words returned. Every returned word passed the colouring test of
 \cref{sec:certificates}. For split runs the node sums count the shallow part of the tree once per part.
-No word of length at most $22$ passes the DMON tests. The same numbers are in the record of the check of the
-computation, \lfile{data/COMPCERT.txt}{\texttt{data/COMPCERT.txt}}.}
+No word of length at most $22$ passes the DMON tests. The numbers of parts and words, and the node counts for $n\le26$, are also in the
+record of the check of the computation, \lfile{data/COMPCERT.txt}{\texttt{data/COMPCERT.txt}}. The node counts
+of the split runs are in the files \lfile{data/n34_check.m1024.summary.txt}{\texttt{data/n*\_check.m*.summary.txt}}.}
 \label{tab:runs}
 \input{figs/growth_table.tex}
 \end{table}
@@ -1175,7 +1190,7 @@ expected: the number $p_n$ of lattice polygons of length $n$ (zero for odd $n$) 
 \cite{Ham61}; see \cite[\S3.2]{MS93}), with $\mu\approx4.684$ (Clisby \cite{Cli13}), so $p_n$ grows by about
 $\mu^2\approx21.9$ per two steps. The DMON tests cut this down to about $6$ per two steps. (b) The
 points in (a) are close to, but not exactly on, a straight line: the growth factor per two steps
-rises slowly, from \RatioFirst{} at $n=8$ to \RatioLast{} at $n=34$ (the dashed line is the fitted
+goes up and down for small $n$ and then rises steadily, from \RatioFirst{} at $n=8$ to \RatioLast{} at $n=34$ (the dashed line is the fitted
 factor $\NodeBase^2=\NodeRatio$). We know of no formula for this factor.}
 \label{fig:growth}
 \end{figure}
@@ -1253,7 +1268,7 @@ $\varepsilon$'s.
 
 \emph{The knot group and the map $\alpha$.} The \emph{knot group} of $K$ is the fundamental group
 $G=\pi_1(\R^3\setminus K)$. Fix an orientation of $K$ and a regular diagram with arcs $x_1,\dots,x_c$
-($c\ge1$). The Wirtinger presentation (E2; \cite[Ch.~3, Knot groups]{BZ}; \cite[Ch.~3, \S D]{Rol76}; \cite[Ch.~11]{Lic97})
+($c\ge1$). The Wirtinger presentation (\cite[Ch.~3, Knot groups]{BZ}; \cite[Ch.~3, \S D]{Rol76}; \cite[Ch.~11]{Lic97})
 says that $G$ is generated by elements $x_1,\dots,x_c$, one loop around each arc, with one relation per
 crossing:
 \[ x_{\mathrm{out}}=x_{\mathrm{over}}^{\varepsilon}\,x_{\mathrm{in}}\,x_{\mathrm{over}}^{-\varepsilon}, \]
@@ -1679,7 +1694,8 @@ development contains no \lean{sorry}, \lean{axiom} or \lean{native\_decide}.
 \paragraph{The statement.} \lsrc{lean/tophyp/TopHyp52/TopHypProof.lean}{37}{\texttt{P36}} is the polygon $|w_{36}|$, with
 vertices in $\mathbb{Q}^3$. \lsrc{lean/tophyp/TopHyp52/Knot.lean}{34}{\texttt{KnotType P w}} says that $w$ is a polygon word and that $|w|$
 is equivalent (\lsrc{lean/tophyp/TopHyp52/Delta.lean}{51}{\texttt{TopHyp52.Equiv}}) to the image of $P$ under a lattice symmetry.
-\texttt{Equiv} is generated by the $\Delta$-moves of \cref{thm:deltamove}, together with three moves that do not
+\texttt{Equiv} is generated by the $\Delta$-moves of \cref{thm:deltamove}; by the same move with $c$ inside the
+segment $[a,b]$, which subdivides an edge and does not change the polygon as a set; and by three moves that do not
 change the knot: rotating the list of vertices, reversing it, and translating all vertices by one vector.
 \lsrc{lean/tophyp/TopHyp52/Main6.lean}{16}{\texttt{TopHyp6 T}} is \lsrc{lean/len52/Len52/Statement.lean}{29}{\texttt{TopHyp T}} with $D$ restricted to
 the six directions of the certificates. That is all that the proof of \lsrc{lean/len52/Len52/Main.lean}{22}{\texttt{no\_short}} uses:
@@ -1783,9 +1799,16 @@ the certificate program. The executable \texttt{checkpart} evaluates exactly thi
 a final line \texttt{RESULT \dots\ ok=true}, and exits with status $0$ if and only if the term is true. The
 kernel does not evaluate these terms (about \NNodes{} search nodes); the compiled program does. All parts
 ran on GitHub Actions, with the workflow \lroot{.github/workflows/run-enum.yml}{\texttt{.github/workflows/run-enum.yml}}, on free 4-core runners,
-twenty at a time; length $34$ took about $1060$ core-hours.
+twenty at a time; length $34$ took about $1040$ core-hours.
 
-The records are in the repository, and everything can be re-checked from them.
+\paragraph{What is trusted for the computation.} The kernel does not evaluate \lean{CompCert}. Its truth rests on the
+Lean compiler and runtime (including the parts of the Lean core library that are replaced by external code when a
+program is compiled), the C compiler and linker, the hardware of the machines that ran the parts, and the record of
+what they printed. The job logs kept in the repository are copies made by the authors, not signed attestations. They
+can be compared with GitHub's own logs only while GitHub keeps them (90 days by default). After that, the check is
+to run the parts again, which gives the same output byte for byte.
+
+The records are in the repository, and they can be checked for consistency, and against the sources, as follows.
 \begin{itemize}
 \item \ltree{data/parts}{\texttt{data/parts/}} holds the output and the log of each part, and
 \ltree{data/gha_runs}{\texttt{data/gha\_runs/}} the archived job logs of the GitHub runs.
@@ -1793,8 +1816,8 @@ The records are in the repository, and everything can be re-checked from them.
 its output ends with the \texttt{RESULT} line of that part with the stated number of words before it,
 the SHA-256 of the output equals the logged one, and the log is byte-identical to the block printed by a
 successful GitHub job whose commit has the sources of \texttt{checkpart} unchanged. It prints
-\texttt{COMPCERT \dots\ HOLDS} when all \num{1358} parts are accepted, and writes the table of results,
-part by part, in \lfile{data/COMPCERT.txt}{\texttt{data/COMPCERT.txt}}. It needs the full git history
+\texttt{COMPCERT \dots\ HOLDS} when all \num{1358} parts are accepted, and with the option \texttt{-{}-write} writes the table of results,
+one line for each length, in \lfile{data/COMPCERT.txt}{\texttt{data/COMPCERT.txt}}. It needs the full git history
 (in a shallow clone, run \texttt{git fetch -{}-unshallow} first).
 \item The output of each part is deterministic, so any part can be re-run
 (\lean{lake build checkpart}, then \lfile{lean/len52/CheckMain.lean}{\texttt{checkpart}} $n$ $r$) and its hash compared. Every part ran at least
@@ -1883,14 +1906,17 @@ and a Python implementation of \dmon1--\dmon7, written from the Lean definitions
 \item \textbf{The trefoil census.} Of the 56 words returned at length 24, 50 have non-constant
 $3$-colourings, so they are knotted (the other 6 have only constant $3$-colourings). The closure of
 these 50 under corner flips and lattice symmetries is the full set of 3328 shortest trefoil polygons
-known from~\cite{JvRR11}. A missing branch of the search would show up as a missing class.
+known from~\cite{JvRR11}. These polygons form $3$ classes under flips and symmetries, so agreement of the closures alone would not
+show that no word is missing. A stronger test also holds: every word of the closure that passes \dmon1--\dmon7
+is one of the words returned.
 \end{itemize}
 
 %=====================================================================================================
 \section{Discussion}\label{sec:discussion}
 
 The value $\Len(5_2)=36$ is, to our knowledge, the first exact minimal lattice length beyond the three
-reported before, and the first whose normal form, search and certificates are checked by a proof assistant. Reaching length 40, which would settle $\Len(6_1)$, $\Len(6_2)$,
+reported before, and the first whose normal form, search completeness and certificate soundness are checked by a proof
+assistant; the search and the certificates themselves were evaluated by the compiled program. Reaching length 40, which would settle $\Len(6_1)$, $\Len(6_2)$,
 $\Len(6_3)$ and $\Len(3_1\#3_1)$, all believed to be 40, needs roughly $50$ times the present
 computation, or stronger DMON tests. Finding such tests (new conditions that a well-chosen shortest
 polygon must satisfy, and that can be checked in the middle of a walk) is the most direct way to push

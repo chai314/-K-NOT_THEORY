@@ -49,7 +49,7 @@ def main():
     with ThreadPoolExecutor(max_workers=os.cpu_count() or 1) as ex:
         lines = list(ex.map(rerun, sample))
     # GitHub run metadata and job logs are archived by scripts/gha_archive.py
-    with open(os.path.join(EX, "data/REPRO.txt"), "a") as fo:
+    with open(os.path.join(DATA, "REPRO.txt"), "a") as fo:
         fo.write(f"# sample of {len(sample)} GitHub parts (seed {seed}), re-run with checkpart built from {subprocess.run(['git','-C',REPO,'rev-parse','HEAD'],capture_output=True,text=True).stdout.strip()}\n")
         fo.write("\n".join(lines) + "\n")
     sys.exit(0 if all(x.endswith("IDENTICAL") for x in lines) else 1)
