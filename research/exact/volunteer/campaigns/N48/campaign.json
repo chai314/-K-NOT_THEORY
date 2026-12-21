@@ -7,6 +7,7 @@
  "id": "N48",
  "ledger_branch": "vol/ledger",
  "min_account_age_days": 30,
+ "mode": "range",
  "open": true,
  "quorum": 2,
  "repo": "chai314/-K-NOT_THEORY",
@@ -14,16 +15,16 @@
  "runner": {
   "assignment_wus": 20,
   "check42": {
-   "sha256": "9fcfca2a4313ccf165bca2d8776fbbf449b320b2532dccff81ebf0dab804312d",
-   "url": "https://github.com/chai314/-K-NOT_THEORY/releases/download/check42-1bc1796cbfee/check42-1bc1796cbfee"
+   "sha256": "e1c2e9c8900a6e8e1dbc00df887048f87cd3eb13fd1d42f6826e7921f8bb173d",
+   "url": "https://github.com/chai314/-K-NOT_THEORY/releases/download/check42-72ecde9e83d5/check42-72ecde9e83d5"
   },
   "deadline_hours": 6,
   "max_jobs": 20,
-  "min_commit": "8816f23f9e1f41fffc5cb348f2c1900d74a509c1",
-  "source_commit": "1bc1796cbfeec7ef3f9412bd02a590b380170ddd",
+  "min_commit": "72ecde9e83d5724690ebe3dc57576acde33cf495",
+  "source_commit": "72ecde9e83d5724690ebe3dc57576acde33cf495",
   "u2rs": {
-   "sha256": "dcc570aae23e599b18e378c4304ca678bb3cba451e273a1ebdd4ddfa2e53b097",
-   "url": "https://github.com/chai314/-K-NOT_THEORY/releases/download/u2rs-1bc1796cbfee/u2rs-1bc1796cbfee"
+   "sha256": "91a3497fd8da0d4794a8f23f5ccc76dd440084df6fa2878cd8a5a7ba29e59da5",
+   "url": "https://github.com/chai314/-K-NOT_THEORY/releases/download/u2rs-72ecde9e83d5/u2rs-72ecde9e83d5"
   }
  },
  "targets": [
@@ -100,5 +101,6 @@
    "name": "8_20"
   }
  ],
+ "total_tasks": 349447,
  "wu_size": 4
 }
