@@ -31,6 +31,8 @@ jobs:
         working-directory: lean/tophyp
         run: |
           lake exe cache get
+          # each certificate module needs about 3 GB, so build them one at a time
+          for i in 0 1 2 3 4 5 6 7; do lake build TopHyp52.Certs$i; done
           lake build TopHyp52 AxiomCheck
       - name: records of the computation
         run: python3 scripts/verify_comp.py
