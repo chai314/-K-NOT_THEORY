@@ -15,17 +15,17 @@
  "runner": {
   "assignment_wus": 20,
   "check42": {
-   "sha256": "fcde7d465c757ccf4b60b48f486e052531350cf944a88efff88e30aabc2e7669",
-   "url": "https://github.com/chai314/-K-NOT_THEORY/releases/download/check42-707a4e3a1335/check42-707a4e3a1335"
+   "sha256": "5a45d700b0a29412cecd16935c614dc37ef49b5c223856c86c455973c1c5a038",
+   "url": "https://github.com/chai314/-K-NOT_THEORY/releases/download/check42-78d840404a98/check42-78d840404a98"
   },
   "deadline_hours": 6,
   "max_jobs": 20,
-  "min_commit": "707a4e3a133531bc05061848f4cd370160ba98d8",
+  "min_commit": "78d840404a9870874f25592a71276893f10cfad9",
   "perm": "affine-phi-v1",
-  "source_commit": "707a4e3a133531bc05061848f4cd370160ba98d8",
+  "source_commit": "78d840404a9870874f25592a71276893f10cfad9",
   "u2rs": {
    "sha256": "32ee48abb8cbacdc29c6f8d730f9cf378c54942f132211a72b4e394f49c5428d",
-   "url": "https://github.com/chai314/-K-NOT_THEORY/releases/download/u2rs-707a4e3a1335/u2rs-707a4e3a1335"
+   "url": "https://github.com/chai314/-K-NOT_THEORY/releases/download/u2rs-78d840404a98/u2rs-78d840404a98"
   }
  },
  "targets": [
@@ -75,10 +75,6 @@
   },
   {
    "L": 44,
-   "name": "7_2"
-  },
-  {
-   "L": 44,
    "name": "7_3"
   },
   {
@@ -87,19 +83,127 @@
   },
   {
    "L": 44,
-   "name": "7_5"
-  },
-  {
-   "L": 44,
-   "name": "7_6"
-  },
-  {
-   "L": 44,
    "name": "7_7"
   },
   {
    "L": 44,
    "name": "8_20"
+  },
+  {
+   "L": 46,
+   "name": "7_2"
+  },
+  {
+   "L": 46,
+   "name": "7_5"
+  },
+  {
+   "L": 46,
+   "name": "7_6"
+  },
+  {
+   "L": 46,
+   "name": "8_21"
+  },
+  {
+   "L": 46,
+   "name": "3_1#4_1"
+  },
+  {
+   "L": 48,
+   "name": "8_3"
+  },
+  {
+   "L": 48,
+   "name": "8_7"
+  },
+  {
+   "L": 48,
+   "name": "9_42"
+  },
+  {
+   "L": 50,
+   "name": "8_1"
+  },
+  {
+   "L": 50,
+   "name": "8_2"
+  },
+  {
+   "L": 50,
+   "name": "8_4"
+  },
+  {
+   "L": 50,
+   "name": "8_5"
+  },
+  {
+   "L": 50,
+   "name": "8_6"
+  },
+  {
+   "L": 50,
+   "name": "8_8"
+  },
+  {
+   "L": 50,
+   "name": "8_9"
+  },
+  {
+   "L": 50,
+   "name": "8_10"
+  },
+  {
+   "L": 50,
+   "name": "8_11"
+  },
+  {
+   "L": 50,
+   "name": "8_13"
+  },
+  {
+   "L": 50,
+   "name": "8_14"
+  },
+  {
+   "L": 50,
+   "name": "8_16"
+  },
+  {
+   "L": 50,
+   "name": "9_47"
+  },
+  {
+   "L": 50,
+   "name": "3_1#5_1"
+  },
+  {
+   "L": 50,
+   "name": "3_1#-5_1"
+  },
+  {
+   "L": 50,
+   "name": "3_1#-5_2"
+  },
+  {
+   "L": 52,
+   "name": "8_12"
+  },
+  {
+   "L": 52,
+   "name": "8_15"
+  },
+  {
+   "L": 52,
+   "name": "8_17"
+  },
+  {
+   "L": 52,
+   "name": "8_18"
+  },
+  {
+   "L": 52,
+   "name": "4_1#4_1"
   }
  ],
  "total_tasks": 349447,
