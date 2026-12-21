@@ -10242,1540 +10242,2052 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "4147cb6eb1ebc09d51d751ae84f153f0c12c4f9af664bda23659ca0214ecc66c",
+   "how": "trusted",
+   "status": "accepted"
+  },
+  {
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "fdc4c88c9f54097247148555f9c1169237d749fdcf28dae580641609cf130445",
+   "how": "trusted",
+   "status": "accepted"
+  },
+  {
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "f43f094db47114483ae4da3acd65a97d2ab2dd532ea357ae0f426afe409fcc55",
+   "how": "trusted",
+   "status": "accepted"
+  },
+  {
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "e3288887f3b00d52bfa476cab846d63652b0b8716a1d0fc97a7378e52af5c389",
+   "how": "trusted",
+   "status": "accepted"
+  },
+  {
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "9b058242d89c2df4e7377ad278e73384d946c3b92f5ff43332cd7e9a2edcbd74",
+   "how": "trusted",
+   "status": "accepted"
+  },
+  {
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "e00adc3ee057a39837a62a9d8c73e6346bef3a59c01721bc819e1d8084ec6fb6",
+   "how": "trusted",
+   "status": "accepted"
+  },
+  {
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "6ce4a903c5bf3b398039038f81beed21dec961fa38eab5aa70c22046875cb71c",
+   "how": "trusted",
+   "status": "accepted"
+  },
+  {
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "a8cdc89e9956508a4eb4ca77c6d5b28a1f88117df413c7d6a130346ae4b6bbf0",
+   "how": "trusted",
+   "status": "accepted"
+  },
+  {
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "34fb0aa79e421dee398f9254c3a942a2e8d6a7b17a488705c5fcb04dab29ce55",
+   "how": "trusted",
+   "status": "accepted"
+  },
+  {
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "e2c7c3c06d16695ca701c3b1faf4c80f23b3f2b58c50894db1c731c85382cb34",
+   "how": "trusted",
+   "status": "accepted"
+  },
+  {
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "0395c8133a0a83852983fe32ac3e7e393a747c0ad5bd2ad9c83f61111207f57d",
+   "how": "trusted",
+   "status": "accepted"
+  },
+  {
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "21726fe4a905d415f791b3dd366121341271060921fe64c12832b5c292c0f645",
+   "how": "trusted",
+   "status": "accepted"
+  },
+  {
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "3788f2612184bf468cd64abbdbcc19391a8576e1dc0eb1e5a0edec79b87046ba",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "4edb0cee0279f4867ebdc846dffdaf98419b5f5a51486c49785e128de41c1d81",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "cd57618e46c6702d2cc74ab27bd810c7babdb2edbfb8754cc3b215e9aa970245",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "54ea40f4ca4a34a713b24ee5b4a0f935f29a3bd47f17281aca0154f831e86eb8",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "e02cb73f7c4c7fa8ae026c4b3e1b5dbf22b97844d6130c9e09c74d986f48ff86",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "4d49f8b83bac01fd9bdf40dea0d9c060d7052b3ce656e8a85b9cae946732c702",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "e3dc77e75420cf3d6d696b9f2e1bc0efce5e769b75af1a6d7662d21bd14884e1",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "d39b88c5c21c8200baef8243aa574b5c589bfbf6b7fc4a61dc746ff59836fe50",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "b614d56f3b1e479b22a481112c30764620d86cfb1bae4d48ea5425dc7f587aea",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "fe376f1904d503d67f3c10684218ae1bb6e2e1d617665ef4a115a199e88518f4",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "1f94cafa78b0e3f785cdc02c3bf50309187ad2ff3d8b68253c606da8ab5199da",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "bf03df120911efab76e1172ccdedb3652ce578d75c1f923f1088023dcbae5038",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "3ae5bf9493d22ae043e818173bcd04266110d4d66d273dd7d0698fe89982b76b",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "9a7bf648ef61af76433ac5fc30a821e202351fcbbab6cdef984862f85719e936",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "f1d4aebf66534d092e6d0d88a3e8366b4800ba73704eaa0a081ae2cfb60f01f5",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "43ddedfaf0aa1b8a9e6a54b2ca0398d587f3e02279e32ecc0e29a8c3689c4ea2",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "749d37fa01c869fc96b04d9f8ec2043bd6113719fcd268ee74bfc4c5a80d1720",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "5535b338eda11a234d6143a28111424f5bdb7e9a08ad46512fc757811720ca89",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "8f440cbe2c88df6ed01a66b185b24c7bd69fc820f7588f4ee1c10c16bdf8d46b",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "324058ecf66e77c4c427b91723d6c2ca04d90b5f6fdb73a412af2c544a93ae3b",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "4cec4574e50daa518b343671f71ceb453a474cdd7221635291b30f73aded017a",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "a74555fb5b5f2784fbcb186dfbcc8c2fe37f1f4b967f9eb06d94f9537cd04f4a",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "58e7f57f37817584a4026b6cdd78d1c7bcab4bc5103b7b402133aac9d51fd93c",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "d27da9b1885d5f24c8258c074326d007d704e473c3bc8ff7d30bc414da59c7d5",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "8c9ef8e735482292eb8b04cf8f71133f549526fbd9ffbb942aef809f53d4297b",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "f2224f945a058ed4689644a2034536b4ba9bed807dea89119ca4291694896e4d",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "f2b75def39d56ec95b014cdf6ba4b1c09ff3eda7b3e2a28d52288c71bdb2ef1c",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "b5279bedf9cdb0a9d08855aae114053b5237440bfe558181e7a5d885828f6517",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "a87a214c458d93128bcb5bffcb480867bd9468cc702da7f4705e8773736617d4",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "e6026a441f3edbb62b0cbdfeae31b8b08b39b347fec6d1223354dccceab238e4",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "887087270e2dff7ed7a0c5d555a1f1d5397af26fb3c5fce2556774e84a24ab21",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "2efc6d73914b802e5f4d41d8cf9b4d581fdfd3a66396058c86e9aba6b12ab169",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "b491ffdd183bfe7b5f60b77a3a8fc99fc79c2cd6f57a59382e088151847c1c8e",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "37b0cc55f009a2a40c7f8e6a9499517aa4a046697b5f14fd738af1fbaa0d171c",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "d8fafc8a4a5d2efa3e3102c38c8dfb13d9452e5cd0d95051c47d65e93f00f020",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "d1964753b54922f6817dd44b1851926d1f76f87ed56d26fea10368f08ef9c2dc",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "5af1989af978adad73b279617789a5ee95da52f92f14a5347c774a0f65eaa66a",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "e3bdbff6af9db30b061ac3ca65bd8efc845825ef2b261a959a2e114890e9101a",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "f3cea9f2dc3d9f74019099c126d237e8f032bc6b8705bb15a23d6212358840a1",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "1e0ea86e0943a0e63c9868f427453d701df934f7bf1e72255ca2c01e16d4ab7a",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "61c4e523d249119bf99c2b2a85f2bd8b6e6649f539eaabf6bd75eb31da6924a0",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "e555b58ebe37e315e0a8a44a6a7fa872d5e60e6d8c2ab6cb3c7653f8fe25a927",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "460997699f61204933f1a4e1ee62c4c4154d5b21d7da0e582c91453cea8adf5f",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "5db3de7f6059762a7e59bc4efba5f7efc643b8bb1d64e867f546a4f634780be3",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "8f56b921b78ea966ba7e8e2c0b73fd352a99d8d48f7c61220b2ddd5af5d4dca7",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "bc13af7823f1ba7af75249a6edb4e1f2bf1e2c092879dc38bf2713b644bd11f3",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "ad077471ad13f6e01a2952694b5b0cbe934a61906103cc249e359653e19bbca1",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "74b5f3eae7949e0a898994eef802c6f48db6eca16e59df75588970c20626bb6d",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "1ad193306322a05147d56b39309915a094b7354d7a99bfdf134aa66d36ccdf9a",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "e8dccb42ba91a99aea2b0c137e190cd7e4573d6cc5b776f3a15a23e004111fb7",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "e3c9f9b43a21ed2baf6c290a65ac2851d678b25af77dee53e01ee3fb3b051727",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "d9b16e3e417a2a0775eb2160dc3a18303d92c6b934ad530d2d91cc22b7963f88",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "cb5c64a5fbb6b0f30d1eb86967bb34b3db11aa372193d53fe8b97fd68335bbbf",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "5da790631a471773095ae65e81caeea171593776b81efa8307f40f373bec5580",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "71538001529797be0da6af98cbbe1ef7dd29c9fe8e737f386b890b5e0c1f224b",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "471ad6bfb294def12265f0e9eb0a92c3d095d2924419a90ac0c1e84198374ae8",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "701f679b0fc14ad9d5c41ee17cd7d15a4048472567c26219b4c488d2f89aefb0",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "fdb6fb6143f445daf5801163e2d4e3fc58b9d97e9842aa1073ed15fb087f7e10",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "8eb079b8ae6ae5d847db5c02840ad823274833e3ec892733f1f43ff79948d37b",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "f977a30614260e44d9b67a90193a257d432a51c32502c8dca4e77826875296c7",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "86722746742d5b72054db9a3b8f5d6e002df6e974bf8347409bfcebc41bc28bf",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "bc4e643ff8e0b78f28b75d595e114b18d8f4169d6c6b1879b56e61805bd551c8",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "85b42a16f1cd1d6529ab18cef0b56d837916809fdf6541fe52f2e91242aae266",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "dc6b02d0deaebd3e2f69812f0e229f6f8539d075c00eabda77f79f8cc0bba663",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "5d60471b4c5c45ed89e523c040a0fa66e2634fd96c5948ff7b9e5081ffd115a9",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "23d00f06ee89e403d0021b5450dc27b2912f38401e773b981993b951f1bae80c",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "27eb3fde911e16a30b6f80a38964cc13e922ebc946c4a153a6b275d44e691c84",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "5912bc7a7012e223b76b9ddd9752e14b62ef998b25716b3360ef853d10c38da1",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "9a4c722a80f17b854208c393894b666fb898e05925e3ede908f103ac77451a10",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "84bdfcddb478b5d6808c029dfeda4f454946de3ea3cd95e55c1f6c766c4c9b1b",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "06aaa2193c6cad5848dcd6662c89f1021b9bbb55c4e0b52f585d39cd93d200fc",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "0455dacbb1f64c5a64c068667d8a743e1a7730d0291b35e057b50f47f562742d",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "785b2e40fd4b1e3fdac58363bad9ef2c4d50e33b958ff78f9ba8d175a47917b1",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "a241d73c744613c75e2d5ac02ba3264c44dd51c4f639e4fab14e26f81fbd0c42",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "5512e8be7c2e671c16ccbcfde90cc7a4735b653537d755ba449dd2c75ce656e4",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "afa386c03ffce405d28ad6aa63e8ce85f53445fe61bd8d7180a7468260b48221",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "cbb9438ba2abbcd447fba396de7405d96a6acf12d17c8f2811f3b7c38c306a3a",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "d6f19484195095731b1c0dce4cf65f981478f079f7306edaf0bc3b385e5f24e8",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "46b9b4cbd7852caae7588929dfdf5c8665064f6918904898bb881d2407ade2c2",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "7ebaaaac96ab6537b635ad1dfca46f3d66dd57f0f30660a8cf9a19cdc4031842",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "8effe5d957b738b0f8526fae875addc3d313d9f37fcb8d2968bd2f8a505a2c1a",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "2fa2686823e201e2e7e5492701432c426d9572ed90d37c8197cafc0c9ff741a5",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "ce43cecc2ee003e95aff601d2c2c6109fcc30fea077ba6a5a997e2e96730daa5",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "71b3fff9d60f8522a3eefe08495fb10510ff09267f584c82ee999be71b0f7f35",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "18aee2188d2bc5314d367410afab2d4c9afa40c50a0c0e833844c4c392278e83",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "5a00698bf2d1f412e1adbf94b2b464f70a986fc94e48c2af8bf8043f9c3bd1c6",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "bbc8b2f5f029019ef8758361267418a1ec4be8c445dbe7262847e927cc85f071",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "8dbe7d766c5407919ca2e2f5362f26c473ce10770769f739135bfe5619ccbbfc",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "7446c8be4d04789af5402623a1cc42c22b3f863a3da183446df89faa9250de7f",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "11e15ad23d263f0d00f4634c99b1c2b660f3f992ddcc9fc8b22dd4bde7e2d9d6",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "b65d6eda03975b130dece89e14300e3c651d3cf9deac6e9c344ae9233d11c685",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "e5f33ddb13a3b9f25f0036653f08304cf10fa07aa4619db5250ea7d3c1379227",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "4b3136125d02f910996ab5bacfd5d336c62d463a3ca4b795388e6be1ec69cfca",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "f8869777fb180ee74beb3a6cfd6b8615e2aa6ce775e9b67db9a172d57cd7df1b",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "096c0929529258e9ba0e008520f1f6688dc7e09c6cdea2bf7c359488ea1ec6cf",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "6c603604b0d21c54bf1f12a42c0a0274ddca09110645c2bdd6872d45703ea330",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "837d3bed277ec9aa22a25927c1e3f01db1057bb8675e4a44e3f08d2ed31679a5",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "ec2a4b6807d7b9281e2f38963f41997e67b125167c613331fdf4c2981d416d74",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "8d04ed3d414e6bccd7b00ff03e3a85c3dd3054db90013f7c204d8b2731d98066",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "3e1732157b88a9a966946464c4b176378cee27b5868084d80ab2162905d59c9e",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "53110de1466a2ac1a5b24edae81cae152c94976c013b6b6db77a444468664956",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "eddc602357e267c5ff85d9f047227240f6c00369065b2f41966db9a803836fce",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "6e4ced9fd1a502b331776c17ad77a89db2432e7cdba45bcf006163433f5141f0",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "50384750966e4261a1ef7e8919db8b41c37a12ea2b3e188c28d665efae69d1cf",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "742a50352c9e0a09a407f6fc0ee9802c4c444cf9c2832087e435683102c85d2f",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "b5780b7cf541a2af3e314d7872d61d6c42baaaab51557f620beb2ff86e88e6ea",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "e689f41be6f8912a2a59ff4c7e5eb241ff8b3ed18d01521b220ea300e50f77cc",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "1dec113b2b8c0c27e57e3c675f9a758d1f9e074d963c2d0ea1c805d3fd5239ea",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "f73f0307407d42c49fb504b8df443a944c2abb67dec4ae3847402b00e89d8b33",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "ed7dd9cd2edb6c49df0b9080c14faf91ae9d11eb0659eecc8bf77ab6a1015dad",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "597a3951cab7f1fdc0139dfde433c6204affe0885e982eaa7af713bb82b3e203",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "916bbbb785b85469aae7c12c3348a072d12a195e0edd8c18a75a01aaf19feaa1",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "99aa447e0a990ee66cb559324bc8c22d072ea3da1446e25be85e9e3057d61fba",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "6335fd28e1bf75cb9ce80909d0709bb43af691adf6c3bf76805d9e4b1cf8ca2c",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "39e3a81ad9721110efb66c68ff0df0cf18f6ce185ccd3da6f5bceb321e16952f",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "1548f614b235b2aa0a0a07ab80be6082acab9a50f0bb4af429e3426048120527",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "4bfb5a86d5f27a622de5c69bcd08caf77ef8c1662ff3f8c93e87ad7e1d909090",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "a3f84054b09eff9c7c663d5c10659d81093d88a6bdf57467992fbf5aafe6888c",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "d0f5c84ff2bd21901c5b0ea3fe21811404d01f2119078f1a8346c66cdfccad38",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "cddbf5c7ed74fdb1db9d9b2a4b07cb89331cb5d0a654b888f6154384e5ae1019",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "5fcafa4141215c44877f7d5f82d76ead8bcef6b8cd080f542a2a76981f00b1de",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "d605045d6987361141c47c506ccfc6ee8c80f7057af9c7b8bdc72ab3fde4171e",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "881eaaa3167fc1ac6d5a384349a2db6375a27b59c243e228cfd0f7c7f146f3d0",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "7f0f0c84c4cc5e6d797c23b253a817b20eff4c4f95c6dc9340767fe14fa5f880",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "3080044cb29ad43a5f9e70be376d38a27071ba6fb3f8aae616b7f326baf080d4",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "883c2974f816d80eef8c7ca7f334c842d4def59c94262e5ad81e8e7e3022f942",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "1b3effed5012308deeb9c03573bd904ed400aefdb1d330ad62d23698df4de0b8",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "3482b1e63d38105b5989f999c78908f427893db48df0dd708fefa382e9c94da3",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "d53829adc02a4b7041cf2540e643bddc900eabd9bd906e3d4ccc5d944347a40f",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "a5fab5aa0a46d8f7cf849033a0e883254083e8c2a3fb9ae42075ab1105b121e1",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "829cddaa8766f8f55d23e7567eb58554fabea0bff6c7d523d2a473d0b82a080a",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "4b7984f98c1af250142fd10ec58044b4c3d2af6c9ff942bcb943fa6122f95869",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "4f1d6325a665a44649597a703abef2eb4f74786dfd71821c5e5b8db6f215e13e",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "5f3ae667db46c554c93fca46502f0064fe225c1486357df7501c61a52bf89677",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "7e95870299def2dbc56a67072f04dd2c8366d36d20f323ada0cb959f8dd4fbd7",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "6a3b5791384e5bc180d8631be84941209352773640a47cd0e25c4c6b22ad92b4",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "d3cf5aebc00e4f65c1578e54f93047fbbbffb602a915fb11f275b8a7b27d729a",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "16a02bd3f900f20dc68b4af25f347ce438fea775d7826a2cd96465fcc0f13d4e",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "6de60b08521bf3f942db462159b5ea3f6256253347ad2ed36cbce790970d93eb",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "24c326bc1c06b6487b6895bd7fc10ab250dfd7bb6e7f48fc00f2716ab9357cb9",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "9520add39e07849405eccc794c0b59e6e90b582ba41377193e72f16b3cfb5714",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "e69b87103c44f0f7e99fb7469b5d18d9fea6945ca3e2727cedef36e60a8b2a98",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "a42b05c25618db0d400cb044cd83216542d01ab5b457dcc85adb2353a8de0a9b",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "d7758c73e356ef4cdd76eebd0293d2f03cfcfa97d5ac487e93fe3d84a425ce1d",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "edc5ac6c52e56e70a2a65d53da854be9fcdd5faa63508c9bd5a640b0b715211d",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "92022de101d1f1d61b9c124f2590a38dd14726e8a86da13eab5022b2402206f6",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "dad21e94217faa7a85af04136423bcf29cf6a6fb997f0306b644d5d3aac8acd2",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "fb6a97199942f265b05c4c6dc04b6e16a6e04d792c19182e4e08ed3e0ccb128a",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "579ad74d7e5ffdf80a126e1f1721a7075d2c03e9d5b14f4e898f33f40bee9f1e",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "69abc61027022d1534c35a9d551b7689e02ee56aedd008d691d351d2075becbd",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "265e1dfef9ae28bce1123053b9824d64c27f8518c40f917856518ff1a4834148",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "bd878f1550718b2e91de244bac1c7ce899ac54c514096a8865d57a086829b38a",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "f46e3b450708cbe14c7f3d6d953cd359a0f65b639ea3d5c9dfdf9ca965ddeac4",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "f69c01f6cbda7078f0e787cd8b8eb888ba58b358dbfeb68f9d2b90de50b762f0",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "46611fab1b68e0836ad69d1eff3a07bf3006c40cb042a238e09a387123ed0045",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "0aca186c3cdd85a8387914811cd8f0337cb96250791a85d0f0062343f4e37f9c",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "e51938f7e65aaf34b17f7498687beef7e78ccf58fc2726f62878007a3e0a4a0e",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "9ffbc356c0226938621f7c78921474cbf64706bd232c664eef6b41c7aadafa68",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "92346a0007dcc29349332859626d3deff4bec5c6ceb23a160ea9667309fe97a2",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "d52618332d4003c2ee8657dbdabb9a6d763de15b1b61d9d4b7ecf2bc02eb2850",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "62a692a339333a19fbc663c708b290847e8c38419ccef2f7f51c9231742b0452",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "2db3d22fd28a5d86640c0957c3689ac1672f378442c202679c176f9731de793c",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "39fc7a699b4aad4a5cbb3c934be8ad32cba6f2ca93fce8a274ed264c44bb372c",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "156f9d8396feee398876f99970e2082e29dc53a55c766266d0104d40920e7b61",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "69dc7687afaacac2a63263f88205418496771aad548ec69749409738c5653cb7",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "22e1937e933bb9d94618eaecd65e74adf2f75f9ecd523ace66fce576c44376e1",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "350a359bd9093b43a6bb761ed43521b8f0f12f73615dd4dac679e3b37e49a11b",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "b5dd3687d33ff1ef96a0ff1ed2973e935e77e5f92ea9fb1909e0fa6aed71cfd3",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "91144094a3b03bb45088e877131e4c11eedd73e52cb8894fa3d5fc1b216d7f3b",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "a2831222dc19262dcfe70ed6c167a0e57d6961ecc0187d37582a284b9cd8c980",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "d42eec9214d4f0940b2a44869d3f2d3b74b1d21f6a1d3c896ea6bf4d1bd62552",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "ef29094ae6884699d39a6c8eef7f3e6f2dc21630080bb490c7afa4cd15283bf7",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "5c184cda7eab794df78a168513583510a192d6ef359f5e6b81ed57c056135995",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "060bad4c997b5a9fcc9fbb18c7cde2bb0355f7a9eb8313afcb10d0f45ce3a381",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "716e6c51d5e0aae85f63152bbc5bbd7bb94284cbad43e29f826ddf0923782bd6",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "c87266c671c198ccf568700865e7cddaf126efeaab5b4695909cfaa28ef6a2db",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "6ee35ae4e60ada2f8773973116faa114e7b6d7653bb855ec4d4df0754080c6ca",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "b793951337a1d3aaeeac6f80dc77ab65e4dfdf3113ab0aa4a70a196f5e46ce1f",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "19a343b2389ee72067eac3e155820a61afe74d270ce2a7ae162e4f88cb3f32a6",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "865fc7e9182e0d80aa5d1e6f9039198656301a7fb8f3437c0cc4d05123aa3ee9",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "8398ac7002e1be2ed8e6dee159517d48fad453df451e1cd462d77eebee0a6d48",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "ba5bf2c0838ef03aef94ad6cfee2a6e7521ec1a038f70dc05e79cad0fd9d7ec8",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "5a9fef79dfe8556059ec7c5d0d839af84a0ed44ebd70a1fb550a70809408b1a4",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "3d319dd9802e6cff0b624a5440c1959b753492f2755de43011364484e4f0cf74",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "16cecbb70706f31a73fd2bdb54a66fa3445ed62f2287a7ec11e29b4fa324139b",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "91e8f38580269b5812b6d0715714c8bd7235fe9ee902069400b2db511a7f6435",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "811b2eb49606a84991717254bc09883ceea3e00a75da5ac9d0f44bff364af081",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "bee27eafdb4ac5b578ae779acfd7333839199e057b14f2869d52e6af3df1196d",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "b030bf986662b5ae1097f318594bb70614d556ae5355449dcfefacb883429b4a",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "d807d3e8b887c8015aa1e5e5ba2c7356e30395f13b44ee92d92e0ed239639c33",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "18ddedb0acec32ee028008db81dffd3f3c3df9ba1fd8a0738379b57a392a214a",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "f0f5d8f67fe3ad7e40a7b22214738d6da6d88ab8bd5a1f767bded91667da8601",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "cc59d27fb61bec9ff82bb4984a2479a823bc541aef0edcde9629447a6c0ecea8",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "ea8b4b0feb4ad695bb9f727fd75c200bf51f0921abc08705551205aff71af7a7",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "d4f78c87383d4966152d7ed6c052d1a0a9ead7e9f014edba641f5f3caedc9538",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "4ad87b71fb1b1cc1a42248ad76a81259818b5d8d725ccf4dce0951c332994e97",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "cecafa1d09b061d72cd3f3005ca3c5111c4cf95856c2b36b67c9a86fb1f5185f",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "d78161d15d46088ce10c28f8c5db592192ca595f60cb86494a638f60fa9327cf",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "997fd91d1cd0e46528ae75c3b0c5e65306f397e4d13b83c05fadadd422a84091",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "69e21205776c436f7c36414eb61bfea4e3cb1a36115da400114c7dd8c2eae821",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "8e1bdb7fbe532ac1bfe2e44d2c78336fe129a12af57dafd40a0c997cac60abe3",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "9b2f9935693e904f7a5f11b1d774e036beb63d9c00d16311ac386971870903d0",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "6689585b308247044901540d1e123c76f02737e19fcd78e5cef4454c0c975e8b",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "679efdfe036bbfd78164d32ac2add5eb3ca95e9994063aabda4b4d87b3536dba",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "72d19b3fa5f4d35f8921d9cd16b42fc689fdafcaa91d41e3d7ed984ac5b072d7",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "bc0dfae5060fa04b535dccd4ff844f5a1854a961a9f5f0fc529affe08d6f8cb0",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "fec7bae0681b7c0fee900947b80db6148706474be45ded6cb4dc2bc4166b2942",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "f0de457c2e596d8682bb33a03b5cb5f1f44ad6cf74b9a7cc59c42acdbfea7fa0",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "f796407fcdff98550ebdbd21669c017c1a6664f6e12c81ee92c324633b4a41ef",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "076d0ce9cc8fb2f25e050792dd711681b4ddf8d25d457de8f1c84bd57091e1fc",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "005efe0fe3170e6d4a67ccb319108df00f51a2d6a7ddc90c1ca5f6e8a22301d2",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "6bf64cde82ea472649bd8076bcb200d98efcf97164e8dca56bfafcaf5e82c0bf",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "51751220db61adfdbbd4540e07339e57297fef317c3e3807cc042acbe393d670",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "5ebb28e662132258a13b7ca5f03cb53a89cbd4e4f65292ff3cdd755b08d8b41c",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "2c04f0d907814394b105bbb64c0c6ad05edeafe0a3fc9edcb4f9fff020e49207",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "b57b56f6cae76019024981d1aad034fb897da5f2f7b3772d6ba9b1ac2266a795",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "5a3a2ed0e4083d678b4854f75b01d9eed320d9da57accf7b761a8c03ecdef4a2",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "e02ed8f76c524f776dbcbff98d8f1a9680d5e24b3e8aa80346bc285b924e03b3",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "f70ed5aba366b7338feac85f018cf5ab6559ea983936f520f003620135dcc89d",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "cbfbfc89b2a4b3f0a92dcd89dbbc457971a1c1506e986ec4ec171ed88796fe97",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "421e5477fb7193b0f186cc762f7b87598dfd451d654467fa952b7f660067c998",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "3bbeb396ca444f31ece5a26174b23274ca24101817f91a7762a3b2a4f171ba6d",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "cc84fe8f9f002ffb9fcb72b59eba59a75afdfbbba94a4d036a799b1aa58b82d0",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "df98b222591a9228f2780ef41e61a05bef76c76c1f69afdbcfe0097ef68291a1",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "87c8b0ea7be784d97ea999cdb90d31175294812f5b2ffac0dac1e4a1a0641bc2",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "9bda9593d1602aabd20d37a1d62ead067bd13b1664dbcfd65002e293edbd5177",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "ee4146c750ea52bddaca8b02af2d3b5f0d4f661cca4215561fcb7604f94ad8d6",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "6993aa4409a73fe8a1f6fe6915e3c8dfcc48898ef6efd8554e547b608b0b845d",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "19a86b3620c9ac4514105ebd91e76cebe8ed916725a4e15c0914f954aa7051d5",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "1f840d1eb87fa88aea21ff91230d6350838ddf41ea1aa8775eebea5425b93f89",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "4a1dd506d9df313d79aff94bb467e4ff0c7d116ccb290351dfdee38c0421bfed",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
-  },
-  {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
-  },
-  {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
-  },
-  {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
-  },
-  {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
-  },
-  {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
-  },
-  {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
-  },
-  {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
-  },
-  {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
-  },
-  {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
-  },
-  {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
-  },
-  {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
-  },
-  {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
-  },
-  {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
-  },
-  {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
-  },
-  {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
-  },
-  {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
-  },
-  {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
-  },
-  {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
-  },
-  {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
-  },
-  {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
-  },
-  {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
-  },
-  {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
-  },
-  {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
-  },
-  {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "6ced3cc9f4fe246667b2abf90e8a4f871f758ed2418430d95c76ddec21115751",
+   "how": "trusted",
+   "status": "accepted"
+  },
+  {
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "ee8a7cacc20288c3da36d234e4805653d202e3c6811e3219ac2736a1a5210803",
+   "how": "trusted",
+   "status": "accepted"
+  },
+  {
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "67b59e8700d1e146ca299a56592bd1d96a6bf4a346e7af8141a7fb290edbb730",
+   "how": "trusted",
+   "status": "accepted"
+  },
+  {
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "afc4a666de57c31ee5af410cd7e59d77af9ec000bd14019c2a3b548c5bbf1c4b",
+   "how": "trusted",
+   "status": "accepted"
+  },
+  {
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "6d8d3b5b53c8f5960c7d45607d2d2911aefdaa07f8ed014dd0a5206e19acb25e",
+   "how": "trusted",
+   "status": "accepted"
+  },
+  {
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "aa019a68fc3850dbfe08ffd2f75a87451a08229c501db57e8e388844a0bb313c",
+   "how": "trusted",
+   "status": "accepted"
+  },
+  {
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "14dba8aed7110d807b337f96f3b659af5687e9acf3cccc37ea75f6a9c9d662cf",
+   "how": "trusted",
+   "status": "accepted"
+  },
+  {
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "e313cfcc62abce2ff9700eeb30f6290b004dc87df25b629dda6b381b2b030d9a",
+   "how": "trusted",
+   "status": "accepted"
+  },
+  {
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "ba9710dbd89c1268e91641d8b0e3d738fdc8fd7bbe15c33107bf225a9021ce79",
+   "how": "trusted",
+   "status": "accepted"
+  },
+  {
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "459ba306a95437e681ace7fdf349f2a0c8640d25a943af564e4dff67d7da3a7a",
+   "how": "trusted",
+   "status": "accepted"
+  },
+  {
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "caf9fa61a468cb58a265ac491572b85f4df058bbfeef33c2eccdc0234af60a99",
+   "how": "trusted",
+   "status": "accepted"
+  },
+  {
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "7fe271e94b4dc0ddbc1d4c84aa08bee387656a5aa9f70572b284a045e10fa10a",
+   "how": "trusted",
+   "status": "accepted"
+  },
+  {
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "f65547e989291403d3381aa03559e370d3e7e5f13ab4c686ea1678c0ba6357d7",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [],
