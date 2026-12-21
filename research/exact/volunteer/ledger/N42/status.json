@@ -1,20 +1,16 @@
 {
- "accepted": 2036,
+ "accepted": 2040,
  "campaign": "N42",
  "credit": {
   "chai314": 240,
   "devvvvvshah": 539,
-  "hrishikesh1104": 471,
+  "hrishikesh1104": 475,
   "theoryknot69": 786
  },
  "disputed": [],
- "generated": "2026-12-21T08:52:33Z",
+ "generated": "2026-12-21T08:53:45Z",
  "n_wus": 2048,
  "need0": [
-  2036,
-  2037,
-  2038,
-  2039,
   2040,
   2041,
   2042,
