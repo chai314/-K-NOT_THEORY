@@ -16346,16 +16346,20 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "41da7d7ca7e402357d01ed934450908e5e119d44989533ecec62534a1837ec6f",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "064e04d83045f1b94d68f7a31f265e02e91cd2d86858e76155921a69201db2ed",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [],
