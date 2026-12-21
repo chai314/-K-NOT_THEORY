@@ -16362,10 +16362,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "hrishikesh1104"
+   ],
+   "canon_wu": "b335186d2f58150c873ffa05793624ce97f35a854131ae6444c0f2f44f1f6988",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [],
