@@ -16378,10 +16378,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "theoryknot69"
+   ],
+   "canon_wu": "e4a25bdade5f8828493cc9e31e82610298e3ab6bedb8dbe311f1192a45f7ae70",
+   "how": "trusted",
+   "status": "accepted"
   }
  ]
 }
