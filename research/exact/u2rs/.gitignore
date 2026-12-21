@@ -1,7 +1,0 @@
-target/
-ref/enum_u
-ref/out/
-*.tmp
-*.llbc
-lean/.lake/
-lean/lake-manifest.json

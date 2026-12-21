@@ -1,7 +1,0 @@
-'u2rs.search.Search.dfs' depends on axioms: [propext, Classical.choice, Quot.sound]
-'u2rs.search.Search.run_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
-'u2rs.search.Search.collect_prefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
-'u2rs.search.Search.update2' depends on axioms: [propext, Classical.choice, Quot.sound]
-'u2rs.gw3.Search.gwalk3' depends on axioms: [propext, Classical.choice, Quot.sound]
-'u2rs.reducer.Reducer.reducible' depends on axioms: [propext, Classical.choice, Quot.sound]
-'u2rs.search.Search.tour_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
