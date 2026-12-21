@@ -21,6 +21,7 @@
   "deadline_hours": 6,
   "max_jobs": 20,
   "min_commit": "707a4e3a133531bc05061848f4cd370160ba98d8",
+  "perm": "affine-phi-v1",
   "source_commit": "707a4e3a133531bc05061848f4cd370160ba98d8",
   "u2rs": {
    "sha256": "32ee48abb8cbacdc29c6f8d730f9cf378c54942f132211a72b4e394f49c5428d",
