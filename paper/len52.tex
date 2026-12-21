@@ -359,10 +359,11 @@ For small $\eta$ the triangle $abc$ meets $K$ only in $[a,b]$. An edge of $K$ th
 has positive distance from $[a,b]$, and every point of $abc$ is within $\eta$ of $[a,b]$. Let $[z,a]$ be the
 other edge at $a$. As $\eta\to0$ the angle of the triangle at $a$ shrinks to the direction $b-a$. The direction
 $z-a$ differs from $b-a$, since two edges of a simple polygon do not overlap. So for small $\eta$ the
-direction $z-a$ is outside the angle of the triangle at $a$, and $[z,a]$ meets the triangle only in $a$. The
-same holds at $b$.
+direction $z-a$ is outside the angle of the triangle at $a$, and $[z,a]$ meets the triangle only in $a$. At $b$,
+exchange $a$ and $b$: if $[z',b]$ is the other edge at $b$, the angle of the triangle at $b$ shrinks to the
+direction $a-b$, which differs from $z'-b$, so $[z',b]$ meets the triangle only in $b$.
 
-Now make three moves.
+Now make the three moves of \cref{fig:subdivision}.
 \begin{enumerate}[label=(\roman*)]
 \item The $\Delta$-move $a,b\to a,c,b$ on the triangle $abc$.
 \item The $\Delta$-move $a,c\to a,v,c$ on the triangle $avc$. The point $v$ is not on the line $ac$. The
@@ -373,6 +374,53 @@ The condition concerns the list with the edge $[v,b]$, that is $K_0$ with the ed
 triangle $vcb$ lies in $abc$, so it meets $K_0$ only in $b$ (the point $a$ is not in it), and it meets $[a,v]$
 only in $v$. So it meets this polygon only in $[v,b]$.
 \end{enumerate}
+\begin{figure}[t]
+\centering
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{cccc}
+\begin{tikzpicture}[scale=0.8]
+\useasboundingbox (-0.55,-0.75) rectangle (3.55,2.15);
+
+\draw[thick] (-0.35,-0.55)--(0,0) (3,0)--(3.35,-0.55);
+\draw[thick] (0,0)--(3,0);
+\foreach \p in {(0,0),(3,0)} \fill \p circle (2pt);
+\node[left] at (-0.08,0.08) {$a$}; \node[right] at (3.08,0.08) {$b$};
+
+\end{tikzpicture}&
+\begin{tikzpicture}[scale=0.8]
+\useasboundingbox (-0.55,-0.75) rectangle (3.55,2.15);
+\fill[gray!25] (0,0)--(1.35,1.6)--(3,0)--cycle;
+\draw[thick] (-0.35,-0.55)--(0,0) (3,0)--(3.35,-0.55);
+\draw[dashed] (0,0)--(3,0); \draw[thick] (0,0)--(1.35,1.6)--(3,0);
+\foreach \p in {(0,0),(3,0),(1.35,1.6)} \fill \p circle (2pt);
+\node[left] at (-0.08,0.08) {$a$}; \node[right] at (3.08,0.08) {$b$};
+\node[above] at (1.35,1.68) {$c$};
+\end{tikzpicture}&
+\begin{tikzpicture}[scale=0.8]
+\useasboundingbox (-0.55,-0.75) rectangle (3.55,2.15);
+\fill[gray!25] (0,0)--(1.35,0)--(1.35,1.6)--cycle;
+\draw[thick] (-0.35,-0.55)--(0,0) (3,0)--(3.35,-0.55);
+\draw[dashed] (0,0)--(1.35,1.6); \draw[thick] (0,0)--(1.35,0)--(1.35,1.6)--(3,0);
+\foreach \p in {(0,0),(3,0),(1.35,1.6),(1.35,0)} \fill \p circle (2pt);
+\node[left] at (-0.08,0.08) {$a$}; \node[right] at (3.08,0.08) {$b$};
+\node[above] at (1.35,1.68) {$c$};\node[below] at (1.35,-0.08) {$v$};
+\end{tikzpicture}&
+\begin{tikzpicture}[scale=0.8]
+\useasboundingbox (-0.55,-0.75) rectangle (3.55,2.15);
+\fill[gray!25] (1.35,0)--(1.35,1.6)--(3,0)--cycle;
+\draw[thick] (-0.35,-0.55)--(0,0) (3,0)--(3.35,-0.55);
+\draw[dashed] (1.35,0)--(1.35,1.6)--(3,0); \draw[thick] (0,0)--(3,0);
+\foreach \p in {(0,0),(3,0),(1.35,0)} \fill \p circle (2pt);
+\node[left] at (-0.08,0.08) {$a$}; \node[right] at (3.08,0.08) {$b$};
+\node[above] at (1.35,1.68) {$c$};\node[below] at (1.35,-0.08) {$v$};
+\end{tikzpicture}\\
+before & (i) & (ii) & (iii)
+\end{tabular}
+\caption{A subdivision as three $\Delta$-moves. Before: the edge $[a,b]$ and the two edges next to it. In each
+later panel the shaded triangle is the one of that move, the dashed segments are removed, and the thick path is
+the polygon after the move. After (iii) the polygon is the one before, with the vertex $v$ inserted in $[a,b]$.}
+\label{fig:subdivision}
+\end{figure}
 The result is $K$ with $v$ inserted. A new edge of each intermediate list lies in a triangle that meets the
 rest of the polygon only in the replaced edge, and $c$ and $v$ are new points, so every list is simple. The
 reverse of a subdivision is the reverse of these three moves.
@@ -393,7 +441,8 @@ positive multiple of $y-w$. The pairs of vectors with this property form an open
 positive distance from the triangle. An edge $[z,a]$ with $z\ne b$ meets the triangle only in $a$ exactly when
 $z-a$ is not in the closed cone $\{s(b-a)+s'(c-a):s,s'\ge0\}$: if it is in the cone, then $a+\varepsilon(z-a)$
 lies in the triangle for small $\varepsilon>0$. Since $b-a$ and $c-a$ are linearly independent, the cone
-depends continuously on $a,b,c$, so ``not in the cone'' is an open condition. The same holds at $b$.
+depends continuously on $a,b,c$, so ``not in the cone'' is an open condition. An edge $[z,b]$ with $z\ne a$ is treated in the same way, with $a$
+and $b$ exchanged: it meets the triangle only in $b$ exactly when $z-b\notin\{s(a-b)+s'(c-b):s,s'\ge0\}$.
 \end{itemize}
 There are finitely many conditions, so one choice of $\phi$ satisfies all of them. The lists $\phi(X_i)$ form a
 chain of moves with rational vertices, and $\phi(P)=P$, $\phi(Q)=Q$ because $P$ and $Q$ are rational.
