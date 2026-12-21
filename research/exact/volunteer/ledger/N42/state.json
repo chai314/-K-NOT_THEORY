@@ -16370,10 +16370,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "76ee1f91721b345b2d3a3ad2337920c553e545633ac24bbb733b28dae9e1733a",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [],
