@@ -19,7 +19,7 @@
   },
   "deadline_hours": 6,
   "max_jobs": 20,
-  "min_commit": "6a2a3d5d7f7d87fc5621abbeef0f0367f147685c",
+  "min_commit": "1bc1796cbfeec7ef3f9412bd02a590b380170ddd",
   "source_commit": "6a2a3d5d7f7d87fc5621abbeef0f0367f147685c",
   "u2rs": {
    "sha256": "dcc570aae23e599b18e378c4304ca678bb3cba451e273a1ebdd4ddfa2e53b097",
