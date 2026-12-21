@@ -16322,22 +16322,28 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "00c01e79f97c3c8b28d3d7b18e8ab535c42b474769bcac683b25aa5d8eb33bbb",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "cde8ae227eb6555ccfcc93c12f4e5510b9272f4bd41766dcc0b0ee82006d9007",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "5dc16fdb9521fbc44e34d52678acd2ac2c8c37e6c6263317d8d3c51fd9c249d3",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [],
