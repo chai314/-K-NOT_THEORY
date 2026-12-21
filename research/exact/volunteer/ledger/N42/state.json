@@ -4106,10 +4106,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "e651b8f1626ee9d73df2235cf492eccbe94900725d0e0e1c52e48640640e5bd4",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -4128,10 +4130,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "c45d5d28623b4e5591e37852de10b27879b7abd2b715d1828e50504ae558b316",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -4150,10 +4154,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "8896b057577cefb34672c0fd524bb571d34d5884415277f60ab204cba1d4746a",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -4172,10 +4178,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "469e90a4819db1a87105832a40d157fa3ba50abe3c2b448fa1a0059730816291",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -4194,10 +4202,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "46ae85a26ca24349b08c9f3ad195a629ec146f0f2af5b819edeefac1f49708e6",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -4216,10 +4226,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "99437c0eb44151f201bc4603ff6fd1ad76d410a71ba025441e7b8b6387e94028",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -4238,10 +4250,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "50033fe08215d8a2e1fadec049826de0e08c0de1013672c51015a8ada2cf1695",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -4260,10 +4274,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "0643265ed35a72d5d34a055c28237697d2a102f6173dff0d0395fd558a4eba07",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -4282,10 +4298,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "ec602d65cd649277f2540fcee3e2dcb9cd056ca53cb4d0dd5ed34714c73aa4e9",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -4304,10 +4322,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "c0b4bae5a7b98176492b9030435a2d1a62126e2d97ea1bde7cf1566b20ddfa49",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -4326,10 +4346,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "6e7f129811d782f5253e878c3c1901115c38ec53f98f07c528b2350510ccf649",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -4348,10 +4370,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "68bdc5fbbdabf1bb67d37945207ec45c29871eb001b0518176713229f02a4474",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -4370,10 +4394,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "c922b8fb6e21a10178b195dc4f56c8841c514bd8ecd65abd1b3d971ae1b43b9d",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -4392,10 +4418,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "a06b952e3d3c4ea4ac0697c0921effdd4f336c676cd7ccee6aaa1304044c80a0",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -4414,10 +4442,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "d70d6a648a42dfca5a0e5decbdbb926b55ee28a0af88e4c42e28658d87bcebfa",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -4436,10 +4466,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "a2b54dbd692008b2b45118a0a083ccaa32599d3865d18074a7f30726a31d7d0e",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -4458,10 +4490,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "15156ba28daea0907c9e2b74af1586ad043067bae3296dedabf2b87c1b43fe6d",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -4480,10 +4514,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "2514534dfcea7f09342c78c0c5b1f19a0f378c6a34d3bab96d62ea77a3a9222f",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -4502,10 +4538,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "21339a3f8e9443ca2b3e51c60d3ac25e31e2cb38b02b8fb90067b8a53d526dca",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -4524,10 +4562,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "4fdb208a31be7bbfca1e6e5979046f7a876c04146a2557b3b4e1be2349f9d9e4",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -4546,10 +4586,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "e1ce1badb03c3c4ad83217d9035a4536cea8e404bc9c1b7a51f2be784d3eeee4",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -4568,10 +4610,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "6b3cdb76c60e90849dbb94a97c60142f82b8243c2bb03d992ff9819890844844",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -4590,10 +4634,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "811ca9643318483c22cfdd9c986ca76ac96b1b25f87513414c0c2cd3ac19f289",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -4612,10 +4658,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "3067133920f29fe8c4bd6f9e7bf980ec5cf4f570a949045adc68be939ac8da59",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -4634,10 +4682,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "cd285595deeafc33cd37e7ad271a28d042fad6106dd66a0746fa1bd8871069ca",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -4656,10 +4706,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "a426c0154b6c9db71c60eddfc32d0309a35e1c1316c3ece973cf578a062b76d6",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -4678,10 +4730,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "5b069ad27e2d4aa49b49903e9269f93a96a329a27f89c6dcc360996a0b2fcdc9",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -4700,10 +4754,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "c94d47ccae4b35a6fc094908b886101d7cdc3792e4589f0820d4f07e41b10e60",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -4722,10 +4778,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "8e1f3eabb56ad69ea30a1a29ba108333dfd34dabd1e560910f184971f374b1ed",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -4744,10 +4802,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "ae3a300654832291120a247230e3c4d7b8dda972de7945091dc5df406450c538",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -4766,10 +4826,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "5d1a3e1befe9300bbb304068c2a3edbf5396c9bd612cffd3665ad39ee4e86234",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -4788,10 +4850,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "1caf60f4586421ed70444392ccd50434ebcad3ba7f0c7e607a2516aafae85efe",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -4810,10 +4874,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "a4ec632ea338f275eb43d7a3bb630146b4cd0208b469007260785f46877dec08",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -4832,10 +4898,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "9db5f378defb610b2cc1bb1303da2e8a8a377c194b19340546033265d458bd53",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -4854,10 +4922,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "430915c8c206498027cc4d765cc8edf7b5e899e87ff6f4bde79a695cb928222f",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -4876,10 +4946,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "bb31570d26f5d2eb82700a94ac771e1e1182c3761d8cda3c3cd137331a99b0cc",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -4898,10 +4970,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "1fbe30844879c7f5fbe4fe3526fa69024896521a71938cc1dd16c3252361cbfa",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -4920,10 +4994,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "ab9bdf07ef2f2c77026ca40a5725f2ea30b4e5421cd90a6035c1a62a19a4538e",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -4942,10 +5018,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "7ab1dffcd5df091303077b00dd764042de33809754f060bf1f600af6758491d4",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -4964,10 +5042,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "848fa671616ac1d928d98dd0e313e529ef9d8d621e6e7f6671af2a36ff73c46d",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -4986,10 +5066,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "354ce43c17a508c2302e8441844ebc8d93d17dbd740b0629294412458e7c0ef3",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5008,10 +5090,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "c7200dbe13914125b0e7f025530ef657d55f9cc95258d03be8624c4b97822a07",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5030,10 +5114,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "9c9947a15b4c96b032d232193932ee9fc574728064a32120eeef775e4a2f581a",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5052,10 +5138,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "e80d2c61fc8b3f98faaf10d7a6c38bfe75a7327a1aa6e2ec207e7f7e7c5468d0",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5074,10 +5162,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "bfef2787b812e83f1296ae40ccad72782d58da2e49c8867bc40a600f4a5d06fe",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5096,10 +5186,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "02e84bc3f2a4afb7a67db36a36ab59e5dce7b3f0a0a5cb92bac28aa4a7244197",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5118,10 +5210,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "81495f17637d0dab20ad208fe7fc03878d1076f21eb9bed823111bfdfab040bd",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5140,10 +5234,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "5138a2c5d29e70b328366d918025b8d489a55b16dbedb38af21fe8e001be1941",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5162,10 +5258,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "437cf1a2553876a7e1eb7d1e6a39cb2f1b0c6ca1fafc62b8420d3f0ab815c6a7",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5184,10 +5282,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "25f5d11f6b2403ae4f4a5ce79e766b8fa04c2e4550d98f8bf2971a6a2aa1d4c0",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5206,10 +5306,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "4f26947ec1d1b4fe3b07d548b9e918e68e8f5ea52fcdbff1bf39ca91a5b30bb7",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5228,10 +5330,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "05e36f06fb029fae43d82e5b8df6a216154ed102f0c749e9d2ba300c776ff7e1",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5250,10 +5354,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "aa43ec80ff6b62fc452017b8b7d016f6ab31f7cfd03002b8816eadf926b3860c",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5272,10 +5378,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "2bda6d8959b4e74bae5fbb38a009e690ab705df3f22051f0bd0ceff5dde37207",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5294,10 +5402,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "01cef53fabbd416ec56c80fc676357f09061c46f2795c3df9ada1bac25f9357c",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5316,10 +5426,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "7f8c5342d40d0ab68d54b584aef8600a8cf4b861ad8825ccaa16d4d461d1309b",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5338,10 +5450,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "2e6c25a7382f7eefb19831c8b0d5521e898c9a8e140d8ed95299a1159b3f7e0f",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5360,10 +5474,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "43e28581c8bcae5086982b42f931bcab2a26999de3f2a42d95eccd56e1d5168d",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5382,10 +5498,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "d5dd2d8d0e2e547c5a948512a1333ad927cf22dabff9f9bdd0941b14d560c091",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5404,10 +5522,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "efb320093367801d6603f92b09291ee9ebcbdc99dff5f9e62498779d6173664e",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5426,10 +5546,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "661f6fedd125ddae5b66b5c6596b787a270623fdaf96b327e11dc4da0599d387",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5448,10 +5570,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "fd5d513478bd8cdceae347533bceeb57c75f4fc776330d426396915d921f9dff",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5470,10 +5594,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "11b6643b648337b021ebb6e34691e8eec5e6df2fec4df8433fc7751249ad58d4",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5492,10 +5618,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "b99a591d143462b734810b210aeb09d1906a6a4cd84937ad9f9229ab05ac5917",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5514,10 +5642,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "abe86fdc32aef4becb92c1a1a3c27add8de4dbcd957bb4bfdabd40effb41600f",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5536,10 +5666,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "bb0b0790c35a19159d0fd5391a2bb2538901a2939804c072a74a01224e843ba2",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5558,10 +5690,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "d125e2e9fc777c5e2a76171a91be98deda44b2967235ef2e47dcee6ebcecef9b",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5580,10 +5714,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "6e1d830e07ddc73387a2275e16a6f3f1945c8ce2da5fa66d835c47feeebd95f6",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5602,10 +5738,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "16b170727e267c9d702833d6edad90cb18b7ab7850720696deced02f8e814b6d",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5624,10 +5762,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "fbc05ab04917f9e9177bf8e12f8906278acd892d9a62a0732fd631dafeac2ae9",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5646,10 +5786,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "a9c0aa62cfb825603d5ef8007060cc62843438c9dd6fe18b6f76043a5ff01bcc",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5668,10 +5810,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "de06655d6d077d37ac21c16c41b6abcef5cb2ca31c805356478f518175e4fd23",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5690,10 +5834,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "a2e5f728d503e0a071f74b1012a612f2fc69cb137d692444cfe8f66acb195a84",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5712,10 +5858,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "4952e44562af3f44fcd5775d3f339298671ff826c657632d40a1c91f595b615e",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5734,10 +5882,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "ca976cfc89320c5a0c31dfd78bc536146d33a84bd4f343328fd5258616680995",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5756,10 +5906,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "85f5d3222b555b7c048bc8ebb0a55a3fa12bbd73aa0beca01e0d750cc870c168",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5778,10 +5930,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "a35ba422c565a3c112b63d9c8294be252ab43138502a176f03e3f50bd52efcff",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5800,10 +5954,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "c6c958f7c1b00f9d24bb7b2868775aa2d1c28bfabaa11a4719e9e87c4042efe3",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5822,10 +5978,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "5767437c8ec1c4901b7d2590649cbbfcda3c175048996038d82b611072e57af8",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5844,10 +6002,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "e8fd52ab1a201abf3c2c9f8623cb2e00c08bc39eef764dcf31e3d9147aa89ba5",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5866,10 +6026,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "3cb829f75f91cb76ea541cc839796aee1aba0e2d31d762a53ccaf8227848b1be",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5888,10 +6050,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "ec40083de522ea37e257fe1454aea36f7a042d6c9f7608546996c7eceeb12d50",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5910,10 +6074,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "ffb651de20904d40bf841b75dca1528661b66d86c81fc023b5e2d430af442484",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5932,10 +6098,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "a7d567d582b001f1b252d2accf79f336b40f53932c2949dcf397a834b241ac42",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5954,10 +6122,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "493b2209e35547e15f6824a0dceba9ba3f98ed76b997ec1134f43aec5e4b1352",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5976,10 +6146,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "77e5a0bd3922e150bfa8c12087c46f3f20961e8bfefa8d99e6032990261715b3",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -5998,10 +6170,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "beac4acb34d821b3cf8c2d0ed3f4458474e7a90df3a60178d758de5a00c8ced1",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6020,10 +6194,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "e2a995d5d56be12686310329e8a2c32d59b2415041bb3180b322bf1b460e6e39",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6042,10 +6218,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "6cea7e877f79c56ef3f858a3e5c87a3a2d877c52bd23e7222dc0f0ad3c83135a",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6064,10 +6242,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "d3484febd727d185cbde668b2b984aed3119d153400eeac9ebdaed10ae1e1110",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6086,10 +6266,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "ca1079da7e57f0da221b710feb35a8bebf5e25fbf36e5627275394e2eb236e84",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6108,10 +6290,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "f5c8f2a682694fdebd719838d4eaade3e04dc983587a8a9b3f331667edecba9d",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6130,10 +6314,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "2b3617b7b7d64f596bee549cbe3b12ebd5724b82d03d8c0f97194f6e608d9118",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6152,10 +6338,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "7d7df62b252a55aa1030b8a0acc7aa7c7175e5bafe63b1c65b02497de81f8bab",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6174,10 +6362,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "aa63b853887f468f57826b2c4859cc95adc3c7d2c147982e982f812740f10024",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6196,10 +6386,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "5e7d91ffc93559baf6063361a09deb66bbe699cc3d9627647ed05ec1cec91fe3",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6218,10 +6410,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "4974eafc0d6e3d32679179fa06fdc3a5abd5d252bd3e8b4717d8874112c1c4b7",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6240,10 +6434,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "32dafe33c976d56888c1f2e033442c138f8049a8c607990b951b3f9a7355be4b",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6262,10 +6458,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "9971e8388879645a4d8d2653959465fff67313d3cae7fae0609ea213c435aace",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6284,10 +6482,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "ab4ab4ffbc733f8cf98235f28472deb2879283e016ba5e3eb8f892773307cf3c",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6306,10 +6506,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "2fc31e4b81aeec5da45cdb1824e866fae077583ffd39a469725849e259912683",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6328,10 +6530,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "ca636092977ad56fe3883f7f3cd0d1bfd51f0da46619c53a6285ad1a6a3a21f7",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6350,10 +6554,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "a88563a994cd6728edd5b19588c6bd0d94106236d4f2540054f13bf921206ab2",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6372,10 +6578,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "27d009c974647568731c18cc6d25401d1e87be016efc0c465ef5f9eb92774379",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6394,10 +6602,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "f9970c73e26ff6d0485a65e3eaf13e52dfca0578a4e6570c5ebec60f3ad85567",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6416,10 +6626,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "8e0d8be7f8be1d1ed6dcbfd2a4715fb607a5e228eee5164f4e1f52e54f79aaa5",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6438,10 +6650,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "800a352e0516720468f3f842e1e97119bb35d4b8b991d9e8d69f832c9ff1ed40",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6460,10 +6674,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "18b801ec06592b6e403a3300a3b58386cb9b11d3a7748d134bdd82d0346c9ae6",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6482,10 +6698,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "db71fc6511ca8eca34979c33bc8b4ac5810cc623f5aeaa5e43fe944b10c8b289",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6504,10 +6722,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "a7ff31537eb22e191634a20f1b515cd0d56d58c271d08f607ba6355e9ac24135",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6526,10 +6746,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "3c3ba32ea9921733a294fd4c78307cea5f02a91d15e75dfb43c0d612eedcc279",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6548,10 +6770,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "90b5041bc452005fe93f84fe0fa68bfcb5ae2f48a98aa33441298d87fca0d555",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6570,10 +6794,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "6eb0d36102930d1e7df3bfd21565a0fcdde7c6951ce73c59baa253f9bfbbf260",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6592,10 +6818,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "e82a60cdb4029daa1149cf77ff8ff140a3c7d8727c88521adf6165064dbcdaee",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6614,10 +6842,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "85b76ed346581f4ed4b61c7930f7f02b6937cfc7a6401b032f3362a22dde5d1f",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6636,10 +6866,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "4ce4e4ed6b84e6051b64521923cdd7b48000d0ca1b39aae4fd1a1be7c719d474",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6658,10 +6890,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "554f74be37e5a67c7c918b666d9e0a15358700e92ac9acf33cbda130773a1aa3",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6680,10 +6914,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "62337fc07af6a6b504092d5d18ac95e6a7fee1f60e5ce0a82b18c0ea83fe46b9",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6702,10 +6938,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "bccc104fe10842eace046b6b7a14f4d040e1c644945337a37b16af247144a158",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6724,10 +6962,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "47364bd83255a4df6e1e3059d7dd552b75a3dd31cd5f846f1f05b63f2ad7c793",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6746,10 +6986,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "163af657333f9a51d7a829fd6d9f336ed77af28e76b5fc00c876ac26c0f24724",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6768,10 +7010,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "638f3c5629d79c69b74d8d5855785cabf7abff2681080f085ce31845570d76fe",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6790,10 +7034,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "3273be331e616e866caa1ce4e774e58fd5c9472221b9de3242bacfe7c1e5ccee",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6812,10 +7058,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "5055ced2ec0d73219e6c6912ebbd71185d4acb544663ac62212bcf8db4fda1db",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6834,10 +7082,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "4a5486f0edaac734a89ed8e1b9892fb169df6774ecb93474e0484637f18a6cfb",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6856,10 +7106,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "9725fe943c9d3263e4728c881c45095db7cb3e700d6e2013345d52c80f7022fc",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6878,10 +7130,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "b53b6f8e6a78bd827cb67e0f901aa075077e9616ef414106eeef914ceb029be9",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6900,10 +7154,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "3428353b0046f7b5217d249a8e89312ebe92eca48fb6260fb6d6065d7a153f2b",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6922,10 +7178,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "5da64f24fe8994c9ae19644e4a3c044035947c5ab815a6e6dfde65a0ac306630",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6944,10 +7202,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "d18ce69bb7b3afff17b8d798ee28650d4fe93018f2cb3acf45d75198b04e6051",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6966,10 +7226,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "93de7c40a1ca2250ca03656471f2b5f4186d6d8c69d637a89a52e95b27812419",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -6988,10 +7250,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "e30c51c92502c847ba7aeeb2be886553fb4817b5711e909cf80aa79eb406ccdb",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7010,10 +7274,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "f992969aa1862048e822b16af952b57a19fec29351de4fbf55c1fec86dab822c",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7032,10 +7298,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "edc6a94f9005179260b048f30c034b7fab2d8ac6bdcd7b7bc4486c591d08d9dd",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7054,10 +7322,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "4bb1ff993d35fb09d897faa5af0a54993ecbf1142e4ea1a4f330fd86a7dc5ab1",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7076,10 +7346,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "16a7f32a341c1f145883bfbe99e5e3e987279883bed013721a1d9e0f7fb51849",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7098,10 +7370,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "7822a63e944c8ecd8768989d5ecca1e414620edb7c7604d4c78fa167bf4bb949",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7120,10 +7394,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "1d2ac7d0ee21a152abae97228961a8c2497b20797731edb20ef686108907342c",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7142,10 +7418,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "429d99f60429da7dfb1f42a8600e3fd2e4696c9fa35ac2705c762789f75ab98f",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7164,10 +7442,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "ba202924f3f59f03489ecbb04056050c31054b2a144b27e467eef4a8207fa78b",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7186,10 +7466,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "203c7ecec3c5e4de37459b7049fbc6c83000a4750d2841cef4947b2e909de31d",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7208,10 +7490,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "331727cc68965763b2f5a92762de312976284c27218557cf0f0a35d5bf0f22e5",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7230,10 +7514,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "2e315ffbd9b8cb2d0d97ba78b6877f63abf59883b6584cd313293a224e2009b3",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7252,10 +7538,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "6efdf1d46bcebd750e138f3b871161155edd0d7bb84a0fe440c7c95bea845e9e",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7274,10 +7562,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "e35571b097294ae1ef4123e99f33827a3b7c6eeb6bffb0ab9fd48b622a1cf546",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7296,10 +7586,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "2f48d8f3353efc2c3d23d97cd0999824f9f9f8e535b795d8ba1e22806369e2b5",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7318,10 +7610,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "78ec554301a03a136bc546acb26d5b9c32ccd505bd9d0c91e336e3596b33914e",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7340,10 +7634,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "268585d989aa625f9540b4c6560728f06a7055837ad6779d1dfc9d9fbd031a93",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7362,10 +7658,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "7a7862d194a5ae84e5074db8737d88a9cf74412e36557f75749d7c4a02a836dc",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7384,10 +7682,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "50827afc4a42565676e716a5b9c88b5fd20fea3ed1733be0b91c22556a4ab8ce",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7406,10 +7706,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "20f279dffb080eca16f2b892cf74b1fc4ae8079000e75d23d968690152d0a87e",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7428,10 +7730,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "042bcc0f892841bc6f90edff66e02afbf221c38336d3497720565965c62be485",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7450,10 +7754,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "d80bab1a722b21a62c1aaa452b8c1d6b104844d3368395be1898cc1a92897a06",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7472,10 +7778,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "09368c061c6737b81f3002a25435b1436e36744aed0903b58f8468a6d4b74765",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7494,10 +7802,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "8d8d58afe578e64c9589e10a5762a5e0b38c006413cf6de0b87b1c77c40cf6ec",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7516,10 +7826,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "f33f40d75dc2bb15e4ef3aa31fa95344a83ac218b9746cb94ebe618c9af0d1dd",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7538,10 +7850,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "b6c6b0f248f275d79b449052faef2c19470af081d0032a7fac4234c494c61b85",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7560,10 +7874,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "ba09a54353241e95faa3588fa76346a98e91c379f6722ec8731d52c8a0f5a102",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7582,10 +7898,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "e458c9807c0bb46eceb09429846858c46334290210d5c75fa2f66754867372b1",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7604,10 +7922,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "4240a82c2861a97bb21593067ec362cd390ea23075ae211da6303e4c474f0514",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7626,10 +7946,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "43666bf72610701b45a67bbbf90bccd8921940d0390ab46c1f07cdd9fe9f3924",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7648,10 +7970,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "e2fd074d939fe172d7dd9b83747a94597c2f511564e341261999859c6d5519dd",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7670,10 +7994,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "c7b95b00ddc7516b2c4a0a83f72a56fdce84e65a93916f781142ab1ae1462bfd",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7692,10 +8018,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "ed0e45980fd2983ca7679a79131c3cddb613abdb3b89f4bc6d1a684a89ec407a",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7714,10 +8042,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "a4e3ba249dffdfe9b5d5a04581a2e1c666ef8e11239fd99dde82324eb5db354c",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7736,10 +8066,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "5cbdc9849f77a0d0cf157997c9113be926fb6b3a1b8f65813427283b0df3d204",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7758,10 +8090,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "5098e98f031570157bc1aacb255e3863cf96d1703f46d18ed3623b8d8dbc442f",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7780,10 +8114,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "d416c107413df36b77930f85fe7784fc9e8b620a8fbc24c30f236e9cc0019501",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7802,10 +8138,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "f71b0f13a87c66c5563ed60d4322c98f8f14705c30d7cf6edb471740bade1765",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7824,10 +8162,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "859e5383fb83a16e75626238906b643d5a86e76b8ea987e80621f6071e4eeeec",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7846,10 +8186,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "b500985069a16aa8b79fbe0090a5b10fd0f96b5a511a476e16e29b72388d6c36",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7868,10 +8210,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "b45e6df069988d96db9b7c004ea0dea9f3a11d80fb09ceb98ee1e24d6764c326",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7890,10 +8234,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "dcbc33370cbeb88c6624e7444ed0b8eb214c99c03576491a6ccda0ee057dbdf3",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7912,10 +8258,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "a9c733af89a66b82cb03ffbc51d7de11bce39f2bb80cc0bf5e6e5c8251a9f0b1",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7934,10 +8282,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "8fe4cacbc9599131539016659422c15e16c1c7a85f74fa69c7e866cde7f82dd7",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7956,10 +8306,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "a558a6d9dfcd6f37213c5e8e5d59bcd5bc2f053d4c28195992d4d9f35c90a023",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -7978,10 +8330,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "190124a4fb5b92b5e2c00c88ee6621fc05b529ecacb1a726cf6e32eea3d5f10c",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8000,10 +8354,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "1c9b25297691ecfd2c165714dccccbae62ebd559b3410c7c2eeacdeee82c086c",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8022,10 +8378,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "abca876098fc9c726b2e17cbf0059210a9e927b1c5bd813c0c8aaa3450b3ba2b",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8044,10 +8402,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "e2ed5819a41806937b4cedc5574a844af762fe33bc68254ebf1d0d9c6be75d29",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8066,10 +8426,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "9d6ccc7e27cc76e3517899085cd7905e08a624f02991579a2e4e5e5c45de88e0",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8088,10 +8450,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "6d1707419b303d779524bb02c5d5b7046de694b9a7da0eb4fa8bbde43ea0110a",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8110,10 +8474,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "e326fea3b3e30ced07cbdd59ae30472a1e258fdb6cb47aa1aaf618566f110723",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8132,10 +8498,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "4c7d9af03501c4fe189d07cdcb06e94d040416e39f12ebe0f97169e5a07103c3",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8154,10 +8522,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "d1e66527296b3446261106aec22e0bc302369e134daac5e81c726c351a9786d4",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8176,10 +8546,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "75b92b9afbd60cce76aefac99984692d696d18afd6627f1790386e7c3ee9bbe5",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8198,10 +8570,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "10110addb16d4ae23d4750ac6d9ac5bce8930095925212920b8d31dcf9a3d7c6",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8220,10 +8594,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "180b65c2edb6269c411c48d46518a6878b5c68657f3bbe25c8f24113383c279e",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8242,10 +8618,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "b725381f6c107afdcdd4f5090052e2c99f2dca6f654734e2e8b82bf1fa412dcc",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8264,10 +8642,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "ab374a4565550735fd0872574719b76352859fc7f9cf215bbf69f6b58ec53294",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8286,10 +8666,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "e88481722175211d2b506f11927b4e4f8ad1960411e3e2b7082ce6e36d339636",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8308,10 +8690,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "fa460d877e1c78b868af0eaeb6be2bdc5f099ac48100f9a7ac79ce640b024b67",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8330,10 +8714,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "42da23c01a7871408d79bc2ebf256391fd98766fb0ac3f0788f0cf3675ccfb5a",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8352,10 +8738,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "94cedc39157d65f6ccf1917606078e14a21f0e10d8d0a320226f76fee1c3900b",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8374,10 +8762,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "d3b209c90155d1004094dd477d7506af62266992081414f666a17f273b85278d",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8396,10 +8786,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "5724aabd5497929c5e35bb3ee410fcdb5f8db155303237daf350df0d4726c2ee",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8418,10 +8810,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "86d801806959b0663c6b5d65478beac94f781838302dffb5ccbf0084bdcba9ea",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8440,10 +8834,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "b44022ef4a63cd843ccbdf3b50897048cf2bbfdbb28055805a47244fe86cebe1",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8462,10 +8858,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "c86e6d742c529422c684e4539bd38be7d2f38dfd7664820646aee7f9098f36d1",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8484,10 +8882,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "c38bafc7d73bb54fe39c4ed4a93e36eba584e23973d5303c796e29b05499936f",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8506,10 +8906,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "223b27d3818a1ba172bedd79d183853e6ce9aeef8044d620a00e80d02d9afd89",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8528,10 +8930,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "de57d63b34cc23bf768dd65e7064dacd3fff3dde2f19675e5a90e1f7a1386219",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8550,10 +8954,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "8da03a6f96ee37e232d8de70eccedca96a1e65d8925ccf84c36ec83d10ad3694",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8572,10 +8978,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "3d5dad72c31ee4fe2a2d6f5f8a796ddb50f536f52897127623f658c2f54811f7",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8594,10 +9002,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "120156a3f85746bcb5c7afd3710d973e079e88dee1850baac24194b574845781",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8616,10 +9026,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "4fdf62b809448d47216c4ca8f88d9aa3269f048424fa267fcd9f025f73d607e9",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8638,10 +9050,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "b18c2a59d7f89b0fe0ae922d90bca6b14524e76ef96853d9eb2423c42cd7cb27",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8660,10 +9074,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "425cec1f3f1ab287fe56712f71c86dd1f3b07835a92cfda11cb85a06d1ee317c",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8682,10 +9098,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "de341575a90b23b2079270028a2e1a4a4029d620a67510565050d4d26795a05c",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8704,10 +9122,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "cf500ab2b02e67ff96cd69f3f14a96c0a5e6881ecd7cf59418eb6edf72105ba3",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8726,10 +9146,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "d17141c340927d3c42bc966590f4b6faa9c40ddced10628f53fca5f872150e05",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8748,10 +9170,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "1ff983f965742c28001abd4f20fddc9821e519a37261ce2e1ca9137ebb2a3e83",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8770,10 +9194,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "7969e75befc6cc09dc22348e3b36064b722ddd052a22195a5d4d6d02cfa07d7d",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8792,10 +9218,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "d4b255af3f64a56ce92f495d18c64431a147be74883b4e5d28e6432efb09830b",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8814,10 +9242,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "1f1d287c1a37bb0f9625af2a9ffc2535eb0af9fdbb5929b99c3bdf93a2cb6642",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8836,10 +9266,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "ed438f8ed6956d9cb5d2839c77f9e6cb1c91f157f90f330fd92d86b5ad06abeb",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8858,10 +9290,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "2755c602ede9f90cb9e4fe62c482a7442e3dbfac990cbf04a4d66fe157f843b7",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8880,10 +9314,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "3ea749ae3f74f0aed5225a48d85278ef066b0011b2c855d7c0dc2afdd286647a",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8902,10 +9338,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "5635e6bc7fd20eda3827b3b333c69a38abec180a1922bbd874f7ed66e8dc2065",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8924,10 +9362,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "7f6671ace10a972c2a81a80c70fb5fca2d33131851bfca017615d24843b47760",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8946,10 +9386,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "7cc447b96e705d1ac89bddf9099e861b44cf0353261d49b7fcd973006e4f3679",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8968,10 +9410,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "05bf1e01fc5488f1cb4d3aa0366b83cd64b2f9dc31f381b5cf1c02bf2fea732f",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -8990,10 +9434,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "3f05003754efefcb6c60690ce84f46b1ec0062a4f0d5d83a76b4938d2fe20512",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -9012,10 +9458,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "e62db3b698701ce3e59fb73d393e638daca642efa5b9684185b3677d28d68655",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -9034,10 +9482,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "bfbcd3d4e39321f068cf7a3368830f2b36714724957c19e0d9e8028cdbd77940",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -9056,10 +9506,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "64d0f5d1ecd2d1ff4318856ba22a3bd845a1a708465b9b3224b0e8cd27d0ab25",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -9078,10 +9530,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "2f5896f6791329414017c74dc6611a70a44a917ad33245fab5b7cdf841aeb925",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -9100,10 +9554,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "bde0d89d803abbf3e957d14745810bb7dacd3440fa2284384d8e7ef4ef988196",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -9122,10 +9578,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "9fce3a683c6ea3ff6ee38db9e6c87a08820012921eebf3817b5bd9e86a5f182e",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -9144,10 +9602,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "8cf64124b4ca922df9632b693d84130eb3cf16a3e9f0034b62b2e715985ade72",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -9166,10 +9626,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "84c9e69ee28ac9224e32ce690428b133e9688f9a3279618e1ebcc87df61ca818",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -9188,10 +9650,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "e9234dedc643476cc80a5a0d6572b4c9a502ea3dafa5a9e7f94d806670e8525a",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -9210,10 +9674,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "5fad502602878192b099dd1035914f32f135c1c713128e5d22b3901e14a476b7",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -9232,10 +9698,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "e53c66cae938785f41f825f6af18d11cd900cd555608cf4d8f236993fb831e13",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -9254,10 +9722,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "dd1b910814379a16db9073ab62492581689a7662bb5c2b287fc022437d5b4c51",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -9276,10 +9746,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "d9c2b5233a0ce7d1049f04aaebff03cd11008eaf8ae0595662b769084dabbdbe",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -9298,10 +9770,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "f75ed009149ed66ff81e8cb76d005a3cd2a6c73b1c7629af701b44bf49705eaa",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -9320,10 +9794,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "e8e345c080c329abce79f686d943dd5492e18a01a4032e4509d49798b35a23bf",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -9342,10 +9818,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "c205222468d04f30bbfe9df4768eddea1f89cdf2b6b0850b1180c798efe66a5d",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -9364,10 +9842,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "b236df71c8f6188ce70ec8445c648c26ed25ee66b72753cc2c70ed457fb84d58",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -9386,10 +9866,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "28bcc783a5026be0bbe4b89939bcc03d74944f82e3d18a413618beee789a6d6b",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -9408,10 +9890,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "f6ed2dec8b3e67bec54340d73f14ea3ccd0bc70fce056953a45f403c93e2724a",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -9430,10 +9914,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "c8b637618bce3f61911e8734ed96b9f4ad6a0a31f02b5d4e5cb24fa537f61da2",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -9452,10 +9938,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "b2c3dffdff985af8806e300b679ad68d051a848cc340b8a171a2007203383f9f",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -9474,10 +9962,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "2bfaf7d1338f4fd53a1d82f10b4dda7caa85570f2e5099d3435c1ea65ad1374e",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -9496,10 +9986,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "6486d1793eed2112d126860e8e0939c6aceb9fbb32b8517664986856e262a553",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -9518,10 +10010,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "81b9d349ac1717ee189bf76ae37a4a04d58e34221862de37acc35eca567df7ea",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -9540,10 +10034,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "34c1c43bfeaf93e435bcdc64da9ac578fd8b9fe2de6d305ef9a899755364741b",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -9562,10 +10058,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "aa7b17967956aa2705fd5f3f1fab0e26ec8c683a81720f3b7bba01828c887519",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -9584,10 +10082,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "997732fcd6547ae7828ac0b0154ce1ca18ec67bd9dabcd2a1f188b1a173927a4",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -9606,10 +10106,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "3ab297e71d8337c70c03687d5db7cfe98d67da108f924523ef5bb67ee94cdce9",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -9628,10 +10130,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "33c15731654320704af36e10dd591df819474849b003b42fc11105f52e499d09",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -9650,10 +10154,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "a065e46c4bab86c80d6f6166c724e4d88c280ad50a54703801569b17b58f8786",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -9672,10 +10178,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "7fd357ecf56463f85aae83c0bbc20a398a1d1d9c79ea6e3739c7dc69e18403e1",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -9694,10 +10202,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "7409092914acaa413ea7aa41dabbdbf48bbf791d35387e2196892b3f4ccf1135",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
@@ -9716,10 +10226,12 @@
    "status": "accepted"
   },
   {
-   "accounts": [],
-   "canon_wu": null,
-   "how": null,
-   "status": "need"
+   "accounts": [
+    "devvvvvshah"
+   ],
+   "canon_wu": "9786cecc1cbced8ed1d67cebbcb9c13afaec1b505a1d40334166474e719996ab",
+   "how": "trusted",
+   "status": "accepted"
   },
   {
    "accounts": [
