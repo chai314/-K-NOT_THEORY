@@ -1,0 +1,88 @@
+# Looks for a lattice polygon of 3_1#-5_2 with 50 edges (L42/Targets.lean), by BFACF annealing from a
+# 60-edge connected sum of 3_1 and the mirrored 5_2, on 20 runners at a time.  12 rounds of 5.5 hours
+# follow each other until one finds a word; it is in the artifact "witness-<round>-<runner>".
+# Stop it early with "Cancel workflow".
+name: witness-search
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/witness-search]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: witness-search
+
+jobs:
+  r1:
+    uses: ./.github/workflows/witness-round.yml
+    with:
+      round: 1
+  r2:
+    needs: r1
+    if: ${{ !cancelled() && needs.r1.result != 'skipped' && needs.r1.outputs.found != 'yes' }}
+    uses: ./.github/workflows/witness-round.yml
+    with:
+      round: 2
+  r3:
+    needs: r2
+    if: ${{ !cancelled() && needs.r2.result != 'skipped' && needs.r2.outputs.found != 'yes' }}
+    uses: ./.github/workflows/witness-round.yml
+    with:
+      round: 3
+  r4:
+    needs: r3
+    if: ${{ !cancelled() && needs.r3.result != 'skipped' && needs.r3.outputs.found != 'yes' }}
+    uses: ./.github/workflows/witness-round.yml
+    with:
+      round: 4
+  r5:
+    needs: r4
+    if: ${{ !cancelled() && needs.r4.result != 'skipped' && needs.r4.outputs.found != 'yes' }}
+    uses: ./.github/workflows/witness-round.yml
+    with:
+      round: 5
+  r6:
+    needs: r5
+    if: ${{ !cancelled() && needs.r5.result != 'skipped' && needs.r5.outputs.found != 'yes' }}
+    uses: ./.github/workflows/witness-round.yml
+    with:
+      round: 6
+  r7:
+    needs: r6
+    if: ${{ !cancelled() && needs.r6.result != 'skipped' && needs.r6.outputs.found != 'yes' }}
+    uses: ./.github/workflows/witness-round.yml
+    with:
+      round: 7
+  r8:
+    needs: r7
+    if: ${{ !cancelled() && needs.r7.result != 'skipped' && needs.r7.outputs.found != 'yes' }}
+    uses: ./.github/workflows/witness-round.yml
+    with:
+      round: 8
+  r9:
+    needs: r8
+    if: ${{ !cancelled() && needs.r8.result != 'skipped' && needs.r8.outputs.found != 'yes' }}
+    uses: ./.github/workflows/witness-round.yml
+    with:
+      round: 9
+  r10:
+    needs: r9
+    if: ${{ !cancelled() && needs.r9.result != 'skipped' && needs.r9.outputs.found != 'yes' }}
+    uses: ./.github/workflows/witness-round.yml
+    with:
+      round: 10
+  r11:
+    needs: r10
+    if: ${{ !cancelled() && needs.r10.result != 'skipped' && needs.r10.outputs.found != 'yes' }}
+    uses: ./.github/workflows/witness-round.yml
+    with:
+      round: 11
+  r12:
+    needs: r11
+    if: ${{ !cancelled() && needs.r11.result != 'skipped' && needs.r11.outputs.found != 'yes' }}
+    uses: ./.github/workflows/witness-round.yml
+    with:
+      round: 12
