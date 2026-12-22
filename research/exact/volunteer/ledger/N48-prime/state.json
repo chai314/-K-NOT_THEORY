@@ -2,32 +2,35 @@
  "covered": [
   [
    0,
-   40000
+   50000
   ]
  ],
  "credit": {
   "chai314": 10000,
   "devvvvvshah": 10000,
   "hrishikesh1104": 10000,
-  "theoryknot69": 10000
+  "theoryknot69": 10000,
+  "u-d-baba": 10000
  },
  "elapsed_s": {
   "chai314": 208015.0,
   "devvvvvshah": 199434.0,
   "hrishikesh1104": 204907.0,
-  "theoryknot69": 191620.0
+  "theoryknot69": 191620.0,
+  "u-d-baba": 204096.0
  },
- "entries": 402,
+ "entries": 504,
  "mode": "range",
  "nodes": {
   "chai314": 89319563132,
   "devvvvvshah": 88928322437,
   "hrishikesh1104": 84743905592,
-  "theoryknot69": 84815030783
+  "theoryknot69": 84815030783,
+  "u-d-baba": 83744379040
  },
  "remaining": [
   [
-   40000,
+   50000,
    324710
   ]
  ],
