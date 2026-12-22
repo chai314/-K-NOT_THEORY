@@ -1,19 +1,25 @@
 {
- "accepted": 0,
+ "accepted": 10000,
  "campaign": "N48-prime",
- "covered_tasks": 0,
- "credit": {},
+ "covered_tasks": 10000,
+ "credit": {
+  "hrishikesh1104": 10000
+ },
  "disputed": [],
- "elapsed_s": {},
- "generated": "2026-12-22T15:31:41Z",
+ "elapsed_s": {
+  "hrishikesh1104": 204907.0
+ },
+ "generated": "2026-12-22T19:48:39Z",
  "mode": "range",
  "n_wus": 324710,
  "need0": [],
  "need1": [],
- "nodes": {},
+ "nodes": {
+  "hrishikesh1104": 84743905592
+ },
  "remaining": [
   [
-   0,
+   10000,
    324710
   ]
  ],

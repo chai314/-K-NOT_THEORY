@@ -1,13 +1,24 @@
 {
- "covered": [],
- "credit": {},
- "elapsed_s": {},
- "entries": 0,
- "mode": "range",
- "nodes": {},
- "remaining": [
+ "covered": [
   [
    0,
+   10000
+  ]
+ ],
+ "credit": {
+  "hrishikesh1104": 10000
+ },
+ "elapsed_s": {
+  "hrishikesh1104": 204907.0
+ },
+ "entries": 103,
+ "mode": "range",
+ "nodes": {
+  "hrishikesh1104": 84743905592
+ },
+ "remaining": [
+  [
+   10000,
    324710
   ]
  ],
