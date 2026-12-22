@@ -57,13 +57,9 @@ class Campaign:
 
 
 def range_quorum_of(camp: dict) -> int:
-    """Owners that must agree on a range task. range_quorum if set; else a campaign that
-    declares quorum >= 2 gets 2, so that it cannot be run single-pass by omission."""
-    if camp.get("range_quorum") is not None:
-        return int(camp["range_quorum"])
-    if camp.get("mode") != "range":
-        return 1
-    return 2 if int(camp.get("quorum") or 1) >= 2 else 1
+    """Owners that must agree on a range task. Strictly opt-in: 2 only when range_quorum == 2,
+    else 1 (regardless of WU-mode quorum)."""
+    return 2 if camp.get("range_quorum") == 2 else 1
 
 
 def _need(cond: bool, msg: str) -> None:

@@ -5,7 +5,7 @@
 //   admin/    /admin console, self-check, live state, commands
 
 import { CORS, json } from './lib/util.mjs';
-import { ensureIndexes, resetDbCaches } from './infra/db.mjs';
+import { resetDbCaches } from './infra/db.mjs';
 import { resetGithubCaches } from './infra/github.mjs';
 import { resetAuthCaches } from './infra/auth.mjs';
 import { prune, schedule } from './handlers/scheduler.mjs';
@@ -36,7 +36,6 @@ export default {
     try {
       if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
       if (pathname === '/admin' || pathname.startsWith('/admin/')) {
-        await ensureIndexes(env);
         return await admin(request, env);
       }
       if (pathname === '/status' && request.method === 'GET') {
@@ -45,7 +44,7 @@ export default {
       const b = /^\/badge\/([A-Za-z0-9-]{1,39})\.svg$/.exec(pathname);
       if (b && request.method === 'GET') return await badge(env, b[1]);
       if (request.method !== 'POST') return json({ error: 'not found' }, 404);
-      if (pathname === '/webhook') { await ensureIndexes(env); return await webhook(request, env, ctx); }
+      if (pathname === '/webhook') return await webhook(request, env, ctx);
       if (pathname === '/progress') return await progress(request, env);
       if (pathname === '/collected') return await collected(request, env, ctx);
       return json({ error: 'not found' }, 404);
@@ -56,8 +55,6 @@ export default {
   },
   async scheduled(_event, env, ctx) {
     ctx.waitUntil((async () => {
-      await ensureIndexes(env);
-      try { await prune(env); } catch (e) { console.error('prune failed:', e && e.message); }
       await schedule(env, { cron: true });
     })());
   },

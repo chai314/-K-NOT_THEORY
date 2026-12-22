@@ -1,7 +1,9 @@
 // Public GET /status, /badge/<owner>.svg, leaderboard, and campaign metadata caching (Layer 3).
 
 import { CORS, iso, now } from '../lib/util.mjs';
-import { DEFAULT_INTERVAL_MIN, LIVE, LIVE_SQL, campaignUrls, getSettings, one, rows } from '../infra/db.mjs';
+import {
+  DEFAULT_INTERVAL_MIN, LIVE, campaignUrls, getEvents, getSettings, isRangeWus, q, rows, runBatch,
+} from '../infra/db.mjs';
 import { getJson } from '../infra/github.mjs';
 
 export const STATUS_CACHE_S = 60;
@@ -60,12 +62,20 @@ export function buildLeaderboard(st, liveRows = []) {
   }).sort((a, b) => b.tasks - a.tasks || b.nodes - a.nodes || a.owner.localeCompare(b.owner));
 }
 
-export async function pace(env, totals) {
+export async function pace(env, totals, recentList = null) {
   const since = iso(now(env) - 24 * 3600 * 1000);
-  const r = totals?.mode === 'range'
-    ? await one(env, `SELECT COALESCE(SUM(COALESCE(CAST(json_extract(outcome, '$.tasks_accepted') AS INTEGER), tasks_done, 0)), 0) AS n FROM assignments WHERE state = 'done' AND finished > ?`, since)
-    : await one(env, `SELECT COALESCE(SUM(json_array_length(wus)), 0) AS n FROM assignments WHERE state = 'done' AND finished > ?`, since);
-  const perDay = r?.n || 0;
+  const recent = recentList ?? await rows(env, `SELECT wus, state, outcome, tasks_done, finished FROM recent_runs ORDER BY seq DESC LIMIT 100`);
+  let perDay = 0;
+  for (const r of recent) {
+    if (r.state !== 'done' || !r.finished || r.finished <= since) continue;
+    if (totals?.mode === 'range') {
+      let ta = null;
+      try { const o = JSON.parse(r.outcome || '{}'); if (Number.isFinite(Number(o.tasks_accepted))) ta = Number(o.tasks_accepted); } catch {}
+      perDay += ta ?? (Number(r.tasks_done) || 0);
+    } else {
+      try { perDay += JSON.parse(r.wus || '[]').length; } catch {}
+    }
+  }
   const left = totals && Number.isFinite(totals.n_wus) ? Math.max(0, totals.n_wus - (totals.accepted || 0)) : null;
   return { wus_per_day: perDay, eta_hours: perDay && left !== null ? Math.round((left / perDay) * 24 * 10) / 10 : null };
 }
@@ -89,43 +99,49 @@ export async function campaignInfo(env, set) {
 }
 
 export async function status(env) {
-  const forks = await rows(env, `SELECT owner, repo, state, suspended_reason FROM forks WHERE state != 'removed' ORDER BY owner`);
-  const as = await rows(env, `SELECT id, campaign, repo, wus, state, created, deadline, run_id, finished,
-                                     COALESCE(vms_done, 0) AS vms_done, COALESCE(tasks_done, 0) AS tasks_done,
-                                     COALESCE(nodes_done, 0) AS nodes_done, COALESCE(cpu_secs, 0) AS cpu_secs
-                              FROM assignments
-                              WHERE state IN (${LIVE_SQL})
-                                 OR id IN (SELECT id FROM assignments WHERE state NOT IN (${LIVE_SQL}) ORDER BY created DESC LIMIT ?)
-                              ORDER BY created DESC`, FINISHED_SHOWN);
-  const liveRows = as.filter(a => LIVE.includes(a.state));
-  const liveIds = liveRows.map(a => a.id);
-  const liveIdsJson = JSON.stringify(liveIds);
-  const partRows = liveIds.length
+  const [forksRes, activeRes, recentRes, kvRes] = await runBatch(env, [
+    q(env, `SELECT owner, repo, state, suspended_reason FROM forks WHERE state != 'removed' ORDER BY owner`),
+    q(env, `SELECT id, campaign, repo, wus, state, created, deadline, run_id,
+                   COALESCE(vms_done, 0) AS vms_done, COALESCE(tasks_done, 0) AS tasks_done,
+                   COALESCE(nodes_done, 0) AS nodes_done, COALESCE(cpu_secs, 0) AS cpu_secs
+            FROM active_runs ORDER BY created DESC`),
+    q(env, `SELECT id, campaign, repo, wus, state, outcome, run_id, tasks_done, created, finished
+            FROM recent_runs ORDER BY seq DESC LIMIT 100`),
+    q(env, `SELECT k, v FROM kv`),
+  ]);
+  const forks = forksRes?.results || [];
+  const liveRows = activeRes?.results || [];
+  const allRecent = recentRes?.results || [];
+  const recentRows = allRecent.slice(0, FINISHED_SHOWN);
+  const set = Object.fromEntries((kvRes?.results || []).map(r => [r.k, r.v]));
+
+  const wuLiveIds = liveRows.filter(a => !isRangeWus(a.wus)).map(a => a.id);
+  const partRows = wuLiveIds.length
     ? await rows(env, `SELECT assignment, R, state, seconds, nodes, updated FROM progress
-                       WHERE assignment IN (SELECT value FROM json_each(?)) ORDER BY R`, liveIdsJson)
+                       WHERE assignment IN (SELECT value FROM json_each(?)) ORDER BY R`, JSON.stringify(wuLiveIds))
     : [];
-  const jobRows = liveIds.length
-    ? await rows(env, `SELECT assignment, status, COUNT(*) AS n FROM jobs
-                       WHERE assignment IN (SELECT value FROM json_each(?)) GROUP BY assignment, status`, liveIdsJson)
-    : [];
-  const partsOfId = new Map(), jobsOfId = new Map();
+  const partsOfId = new Map();
   for (const p of partRows) {
     if (!partsOfId.has(p.assignment)) partsOfId.set(p.assignment, {});
     partsOfId.get(p.assignment)[p.R] = { state: p.state, seconds: p.seconds, nodes: p.nodes, since: p.updated };
   }
-  for (const j of jobRows) {
-    if (!jobsOfId.has(j.assignment)) jobsOfId.set(j.assignment, { queued: 0, in_progress: 0, completed: 0 });
-    jobsOfId.get(j.assignment)[j.status] = j.n;
-  }
-  const out = as.map(a => ({
+
+  const combined = [
+    ...liveRows,
+    ...recentRows.map(r => ({
+      ...r, deadline: null, vms_done: 0, nodes_done: 0, cpu_secs: 0,
+    })),
+  ].sort((a, b) => String(b.created || '').localeCompare(String(a.created || '')));
+
+  const out = combined.map(a => ({
     id: a.id, owner: a.repo.split('/')[0], repo: a.repo, campaign: a.campaign, run_id: a.run_id || null,
     wus: JSON.parse(a.wus), state: a.state, created: a.created, deadline: a.deadline, finished: a.finished || null,
-    vms_done: a.vms_done, tasks_done: a.tasks_done, nodes_done: a.nodes_done, cpu_secs: a.cpu_secs,
-    parts: partsOfId.get(a.id) || {}, jobs: jobsOfId.get(a.id) || { queued: 0, in_progress: 0, completed: 0 },
+    vms_done: a.vms_done || 0, tasks_done: a.tasks_done || 0, nodes_done: a.nodes_done || 0, cpu_secs: a.cpu_secs || 0,
+    parts: partsOfId.get(a.id) || {}, jobs: { queued: 0, in_progress: 0, completed: 0 },
   }));
-  const events = await rows(env, 'SELECT t, kind, detail FROM events ORDER BY rowid DESC LIMIT 40');
+  const events = await getEvents(env, 40, set);
+
   let campaign = null, progressTotals = null, leaderboard = [];
-  const set = await getSettings(env);
   try {
     const s = await getJson(campaignUrls(env, set).statusUrl, env);
     campaign = s.campaign || null;
@@ -149,7 +165,7 @@ export async function status(env) {
       parts_running: live.reduce((n, a) => n + Object.values(a.parts).filter(p => p.state === 'running').length, 0),
       parts_done: count('done'),
       campaign: progressTotals,
-      ...(await pace(env, progressTotals)),
+      ...(await pace(env, progressTotals, allRecent)),
       every_min: Math.max(5, Number(set.interval_min) || DEFAULT_INTERVAL_MIN),
       paused: set.paused === '1',
     },
@@ -179,7 +195,7 @@ export async function badge(env, owner) {
 
 export async function cachedStatus(request, env, ctx) {
   const t = now(env);
-  const headers = { ...CORS, 'Cache-Control': `public, max-age=${STATUS_CACHE_S}, s-maxage=120, stale-while-revalidate=300` };
+  const headers = { ...CORS, 'Cache-Control': `public, max-age=${STATUS_CACHE_S}, s-maxage=120, stale-while-revalidate=600` };
   if (statusMemo && statusMemo.db === env.DB && t - statusMemo.t < STATUS_CACHE_S * 1000) {
     return new Response(statusMemo.body, { status: 200, headers: { 'Content-Type': 'application/json', ...headers } });
   }

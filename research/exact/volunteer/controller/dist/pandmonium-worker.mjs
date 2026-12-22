@@ -97,7 +97,7 @@ const __m_infra_db = (() => {
 const CAMPAIGN_ID_RE = __m_lib_util.CAMPAIGN_ID_RE;
 const iso = __m_lib_util.iso;
 const now = __m_lib_util.now;
-// D1 database helpers, settings, event logging, alerts, and assignment completion (Layer 2).
+// D1 v2 database helpers, KV settings, 50-item events ring, alerts, and atomic run completion (Layer 2).
 
 
 const LIVE = ['dispatched', 'running', 'collecting'];
@@ -106,6 +106,9 @@ const MAX_DEADLINE_HOURS = 24;
 const DEFAULT_INTERVAL_MIN = 5;
 const PRUNE_AFTER_MS = 6 * 3600 * 1000;
 const PRUNE_EVERY_MS = 6 * 3600 * 1000;
+const RECENT_RUNS_LIMIT = 100;
+const EVENTS_RING_LIMIT = 50;
+const SCAN_WARN_THRESHOLD = 500;
 const ALERT_KINDS = new Set(['error', 'expired', 'paused', 'refused', 'needs_sync', 'campaign_done', 'witness', 'test']);
 const ALERT_GAP_MS = 15 * 60 * 1000;
 
@@ -113,73 +116,82 @@ const q = (env, sql, ...args) => env.DB.prepare(sql).bind(...args);
 const one = (env, sql, ...args) => q(env, sql, ...args).first();
 const rows = async (env, sql, ...args) => {
   const res = await q(env, sql, ...args).all();
-  if (res?.meta?.rows_read > 500) {
+  if (res?.meta?.rows_read > SCAN_WARN_THRESHOLD) {
     console.warn(`D1 high scan: ${res.meta.rows_read} rows_read on ${String(sql).slice(0, 100)}`);
   }
   return res.results || [];
 };
 const exec = (env, sql, ...args) => q(env, sql, ...args).run();
 
-let indexedDbs = new WeakSet();
-
-function resetDbCaches() {
-  indexedDbs = new WeakSet();
+async function runBatch(env, stmts, onWarn) {
+  const results = await env.DB.batch(stmts);
+  for (const r of results) {
+    if (r?.meta?.rows_read > SCAN_WARN_THRESHOLD) {
+      const msg = `D1 high scan: ${r.meta.rows_read} rows_read`;
+      console.warn(msg);
+      if (onWarn) onWarn(msg);
+    }
+  }
+  return results;
 }
 
-/** Ensure secondary indexes and range-counter columns exist once per isolate (idempotent). */
-async function ensureIndexes(env) {
-  if (!env?.DB || typeof env.DB.batch !== 'function' || indexedDbs.has(env.DB)) return;
-  let ok = true;
-  try {
-    await env.DB.batch([
-      q(env, 'CREATE INDEX IF NOT EXISTS idx_assignments_campaign_created ON assignments(campaign, created DESC)'),
-      q(env, 'CREATE INDEX IF NOT EXISTS idx_assignments_campaign_state ON assignments(campaign, state)'),
-      q(env, 'CREATE INDEX IF NOT EXISTS idx_assignments_created ON assignments(created DESC)'),
-      q(env, 'CREATE INDEX IF NOT EXISTS idx_assignments_repo_created ON assignments(repo, created DESC)'),
-      q(env, 'CREATE INDEX IF NOT EXISTS idx_assignments_state_created ON assignments(state, created)'),
-      q(env, 'CREATE INDEX IF NOT EXISTS idx_assignments_state_finished ON assignments(state, finished)'),
-      q(env, 'CREATE INDEX IF NOT EXISTS idx_assignments_run_id ON assignments(run_id)'),
-      q(env, 'CREATE INDEX IF NOT EXISTS idx_live_wus_assignment ON live_wus(assignment)'),
-      q(env, 'DROP INDEX IF EXISTS idx_progress_state_updated'),
-      q(env, 'CREATE INDEX IF NOT EXISTS idx_progress_asg_state ON progress(assignment, state)'),
-      q(env, 'CREATE INDEX IF NOT EXISTS idx_forks_state ON forks(state)'),
-    ]);
-  } catch { ok = false; }
-  for (const col of [
-    'vms_done INTEGER DEFAULT 0',
-    'tasks_done INTEGER DEFAULT 0',
-    'nodes_done INTEGER DEFAULT 0',
-    'cpu_secs INTEGER DEFAULT 0',
-  ]) {
-    try { await exec(env, `ALTER TABLE assignments ADD COLUMN ${col}`); }
-    catch (e) {
-      if (!/duplicate column/i.test(String(e?.message || e))) ok = false;
-    }
-  }
-  for (const col of [
-    'ewma_campaign TEXT',
-    'ewma_tasks_ch REAL',
-    'ewma_mnodes_cs REAL',
-    'ewma_cv REAL',
-    'ewma_eff REAL',
-    'ewma_samples INTEGER DEFAULT 0',
-  ]) {
-    try { await exec(env, `ALTER TABLE forks ADD COLUMN ${col}`); }
-    catch (e) {
-      if (!/duplicate column/i.test(String(e?.message || e))) ok = false;
-    }
-  }
-  if (ok) indexedDbs.add(env.DB);
+function resetDbCaches() {
+  // No runtime DDL cache in D1 v2; schema is applied at deploy time.
+}
+
+/** No-op in D1 v2: schema and indexes are applied at deploy time via schema.sql (0 cold-start DDL queries). */
+async function ensureIndexes(_env) {
+  return;
+}
+
+/** Load entire scheduling state in 1 round-trip (<= 2F + 15 rows read forever). */
+async function loadScheduleSnapshot(env) {
+  const [kvRes, activeRes, forksRes] = await runBatch(env, [
+    q(env, 'SELECT k, v FROM kv'),
+    q(env, 'SELECT * FROM active_runs'),
+    q(env, 'SELECT * FROM forks'),
+  ]);
+  const kv = Object.fromEntries((kvRes?.results || []).map(r => [r.k, r.v]));
+  return { kv, active: activeRes?.results || [], forks: forksRes?.results || [] };
 }
 
 async function getSettings(env) {
-  try { return Object.fromEntries((await rows(env, 'SELECT k, v FROM settings')).map(r => [r.k, r.v])); }
+  try { return Object.fromEntries((await rows(env, 'SELECT k, v FROM kv')).map(r => [r.k, r.v])); }
   catch { return {}; }
 }
 
 async function setSetting(env, k, v) {
-  if (v === null || v === undefined || v === '') await exec(env, 'DELETE FROM settings WHERE k = ?', k);
-  else await exec(env, 'INSERT INTO settings (k, v) VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v', k, String(v));
+  if (v === null || v === undefined || v === '') await exec(env, 'DELETE FROM kv WHERE k = ?', k);
+  else await exec(env, 'INSERT INTO kv (k, v) VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v', k, String(v));
+}
+
+function kvUpsertStmt(env, k, v) {
+  if (v === null || v === undefined || v === '') return q(env, 'DELETE FROM kv WHERE k = ?', k);
+  return q(env, 'INSERT INTO kv (k, v) VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v', k, String(v));
+}
+
+function parseEventsRing(raw) {
+  if (!raw) return [];
+  try {
+    const arr = JSON.parse(raw);
+    return Array.isArray(arr) ? arr : [];
+  } catch {
+    return [];
+  }
+}
+
+function appendEventsRing(raw, entries) {
+  const list = parseEventsRing(raw);
+  for (const e of entries) list.push(e);
+  const trimmed = list.length > EVENTS_RING_LIMIT ? list.slice(list.length - EVENTS_RING_LIMIT) : list;
+  return JSON.stringify(trimmed);
+}
+
+/** Return up to `limit` most-recent events (newest first) from kv.events_ring. */
+async function getEvents(env, limit = EVENTS_RING_LIMIT, kvObj = null) {
+  const raw = kvObj ? kvObj.events_ring : (await one(env, "SELECT v FROM kv WHERE k = 'events_ring'"))?.v;
+  const arr = parseEventsRing(raw);
+  return arr.slice(-limit).reverse();
 }
 
 function campaignUrls(env, settings) {
@@ -206,8 +218,10 @@ async function alert(env, kind, detail, force = false) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ content: text, text }),
   });
-  await setSetting(env, `alert_at:${kind}`, iso(now(env)));
-  await setSetting(env, `alert_held:${kind}`, '');
+  await env.DB.batch([
+    kvUpsertStmt(env, `alert_at:${kind}`, iso(now(env))),
+    kvUpsertStmt(env, `alert_held:${kind}`, ''),
+  ]);
   return r.ok;
 }
 
@@ -216,32 +230,54 @@ async function alert(env, kind, detail, force = false) {
 async function noteConflicts(env, campaign, count, set) {
   const key = `conflicts_seen:${campaign}`;
   if (!Number.isInteger(count) || count <= Number(set[key] || 0)) return false;
-  await setSetting(env, key, count);
-  await setSetting(env, 'paused', '1');
+  await env.DB.batch([
+    kvUpsertStmt(env, key, count),
+    kvUpsertStmt(env, 'paused', '1'),
+  ]);
   const msg = `QUORUM CONFLICT: ${count} range(s) of campaign ${campaign} have two different answers; scheduler paused (see conflicts.ndjson)`;
   await log(env, 'conflict', msg);
   try { await alert(env, 'conflict', msg, true); } catch { /* an alert never stops the controller */ }
   return true;
 }
 
+/** Append an event to the 50-item ring buffer in kv.events_ring (1 read + 1 write). */
 async function log(env, kind, detail) {
-  await exec(env, 'INSERT INTO events (t, kind, detail) VALUES (?, ?, ?)', iso(now(env)), kind, String(detail).slice(0, 300));
+  const row = await one(env, "SELECT v FROM kv WHERE k = 'events_ring'");
+  const next = appendEventsRing(row?.v, [{ t: iso(now(env)), kind, detail: String(detail).slice(0, 300) }]);
+  await exec(env, "INSERT INTO kv (k, v) VALUES ('events_ring', ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v", next);
   if (ALERT_KINDS.has(kind)) {
     try { await alert(env, kind, detail); } catch { /* an alert never stops the controller */ }
   }
 }
 
-/** Close an assignment and immediately free its live_wus, collecting, and progress rows. */
-async function finish(env, id, state, outcome, extra = []) {
-  await env.DB.batch([
-    q(env, 'UPDATE assignments SET state = ?, outcome = ?, finished = ? WHERE id = ?', state, JSON.stringify(outcome || {}), iso(now(env)), id),
-    q(env, 'DELETE FROM live_wus WHERE assignment = ?', id),
-    q(env, 'DELETE FROM collecting WHERE assignment = ?', id),
-    q(env, 'DELETE FROM progress WHERE assignment = ?', id),
-    ...extra,
-  ]);
+function isRangeWus(wusText) {
+  return typeof wusText === 'string' && /:\d/.test(wusText);
 }
-return { LIVE: LIVE, LIVE_SQL: LIVE_SQL, MAX_DEADLINE_HOURS: MAX_DEADLINE_HOURS, DEFAULT_INTERVAL_MIN: DEFAULT_INTERVAL_MIN, PRUNE_AFTER_MS: PRUNE_AFTER_MS, PRUNE_EVERY_MS: PRUNE_EVERY_MS, ALERT_KINDS: ALERT_KINDS, ALERT_GAP_MS: ALERT_GAP_MS, q: q, one: one, rows: rows, exec: exec, resetDbCaches: resetDbCaches, ensureIndexes: ensureIndexes, getSettings: getSettings, setSetting: setSetting, campaignUrls: campaignUrls, alert: alert, noteConflicts: noteConflicts, log: log, finish: finish };
+
+/** Atomically move a run from active_runs -> recent_runs (trimmed to <= 100 rows),
+ *  freeing any legacy WU-mode live_wus/progress rows and running extra statements in one batch. */
+async function finish(env, runOrId, state, outcome, extra = []) {
+  const run = typeof runOrId === 'string'
+    ? await one(env, 'SELECT * FROM active_runs WHERE id = ?', runOrId)
+    : runOrId;
+  if (!run) return;
+  const finished = iso(now(env));
+  const stmts = [
+    q(env, 'DELETE FROM active_runs WHERE id = ?', run.id),
+    q(env, `INSERT INTO recent_runs (id, campaign, repo, wus, state, outcome, run_id, tasks_done, created, finished)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      run.id, run.campaign, run.repo, run.wus, state, JSON.stringify(outcome || {}),
+      run.run_id ?? null, Number(run.tasks_done) || 0, run.created || finished, finished),
+    q(env, `DELETE FROM recent_runs WHERE seq <= (SELECT COALESCE(MAX(seq), 0) - ? FROM recent_runs)`, RECENT_RUNS_LIMIT),
+  ];
+  if (!isRangeWus(run.wus)) {
+    stmts.push(q(env, 'DELETE FROM live_wus WHERE assignment = ?', run.id));
+    stmts.push(q(env, 'DELETE FROM progress WHERE assignment = ?', run.id));
+  }
+  stmts.push(...extra);
+  await env.DB.batch(stmts);
+}
+return { LIVE: LIVE, LIVE_SQL: LIVE_SQL, MAX_DEADLINE_HOURS: MAX_DEADLINE_HOURS, DEFAULT_INTERVAL_MIN: DEFAULT_INTERVAL_MIN, PRUNE_AFTER_MS: PRUNE_AFTER_MS, PRUNE_EVERY_MS: PRUNE_EVERY_MS, RECENT_RUNS_LIMIT: RECENT_RUNS_LIMIT, EVENTS_RING_LIMIT: EVENTS_RING_LIMIT, SCAN_WARN_THRESHOLD: SCAN_WARN_THRESHOLD, ALERT_KINDS: ALERT_KINDS, ALERT_GAP_MS: ALERT_GAP_MS, q: q, one: one, rows: rows, exec: exec, runBatch: runBatch, resetDbCaches: resetDbCaches, ensureIndexes: ensureIndexes, loadScheduleSnapshot: loadScheduleSnapshot, getSettings: getSettings, setSetting: setSetting, kvUpsertStmt: kvUpsertStmt, parseEventsRing: parseEventsRing, appendEventsRing: appendEventsRing, getEvents: getEvents, campaignUrls: campaignUrls, alert: alert, noteConflicts: noteConflicts, log: log, isRangeWus: isRangeWus, finish: finish };
 })();
 // --- infra/github.mjs ---
 const __m_infra_github = (() => {
@@ -823,10 +859,15 @@ async function estimateAssignmentWus(env, campaign, wuSize, fallbackWus, targetM
   const maxWus = maxAssignmentWus({ wu_size: size }, effectiveMaxParts);
   const fb = Math.max(1, Math.min(maxWus, Math.floor(Number(fallbackWus) || 1)));
   const tMin = targetMin === undefined || targetMin === '' || targetMin === null ? DEFAULT_TARGET_RUN_MIN : Number(targetMin);
-  const recentIds = (await rows(env, `SELECT id FROM assignments WHERE campaign = ? AND state IN ('done','running','collecting')
+  const activeIds = (await rows(env, `SELECT id FROM active_runs WHERE campaign = ? AND state IN ('running','collecting')
     ORDER BY created DESC LIMIT 3`, campaign)).map(x => x.id);
+  const recentIds = activeIds.length < 3
+    ? (await rows(env, `SELECT id FROM recent_runs WHERE campaign = ? AND state = 'done'
+        ORDER BY seq DESC LIMIT ?`, campaign, 3 - activeIds.length)).map(x => x.id)
+    : [];
+  const sampleIds = [...activeIds, ...recentIds];
   const samples = [];
-  for (const id of recentIds) {
+  for (const id of sampleIds) {
     if (samples.length >= 40) break;
     const need = 40 - samples.length;
     const partRows = await rows(env, `SELECT seconds AS s FROM progress
@@ -873,8 +914,8 @@ async function estimateAssignmentWus(env, campaign, wuSize, fallbackWus, targetM
 
 /** Estimate a fork's 1.5x expected 5-hour task budget from recent completed range assignments. */
 async function estimateRangeBudget(env, campaign, repo) {
-  const recent = await rows(env, `SELECT repo, created, finished, outcome FROM assignments
-    WHERE campaign = ? AND state = 'done' AND finished IS NOT NULL ORDER BY finished DESC LIMIT 30`, campaign);
+  const recent = await rows(env, `SELECT repo, created, finished, outcome FROM recent_runs
+    WHERE campaign = ? AND state = 'done' ORDER BY seq DESC LIMIT 30`, campaign);
   const computeRate = list => {
     let tasks = 0, secs = 0;
     for (const row of list) {
@@ -1047,19 +1088,19 @@ const orderHint = __m_lib_sizing.orderHint;
 const partsOf = __m_lib_sizing.partsOf;
 const budgetForkSlices = __m_lib_velocity.budgetForkSlices;
 const DEFAULT_INTERVAL_MIN = __m_infra_db.DEFAULT_INTERVAL_MIN;
-const LIVE_SQL = __m_infra_db.LIVE_SQL;
 const MAX_DEADLINE_HOURS = __m_infra_db.MAX_DEADLINE_HOURS;
-const PRUNE_AFTER_MS = __m_infra_db.PRUNE_AFTER_MS;
-const PRUNE_EVERY_MS = __m_infra_db.PRUNE_EVERY_MS;
+const appendEventsRing = __m_infra_db.appendEventsRing;
 const campaignUrls = __m_infra_db.campaignUrls;
 const exec = __m_infra_db.exec;
 const finish = __m_infra_db.finish;
-const getSettings = __m_infra_db.getSettings;
+const kvUpsertStmt = __m_infra_db.kvUpsertStmt;
+const loadScheduleSnapshot = __m_infra_db.loadScheduleSnapshot;
 const log = __m_infra_db.log;
 const noteConflicts = __m_infra_db.noteConflicts;
 const one = __m_infra_db.one;
 const q = __m_infra_db.q;
 const rows = __m_infra_db.rows;
+const runBatch = __m_infra_db.runBatch;
 const setSetting = __m_infra_db.setSetting;
 const cancelRun = __m_infra_github.cancelRun;
 const dispatchCollect = __m_infra_github.dispatchCollect;
@@ -1070,7 +1111,7 @@ const gh = __m_infra_github.gh;
 const installationToken = __m_infra_github.installationToken;
 const ownerPaused = __m_infra_github.ownerPaused;
 const syncFork = __m_infra_github.syncFork;
-// Scheduler, stuck-state recovery, collect queue management, and D1 pruning (Layer 3).
+// Scheduler, stuck-state recovery, collect queue management, and D1 v2 batched dispatch (Layer 3).
 
 
 
@@ -1082,25 +1123,23 @@ const PAUSE_RETRY_MS = 6 * 3600 * 1000;
 const COLLECT_RETRY_MS = 20 * 60 * 1000;
 const MAX_COLLECT_DISPATCHES = 3;
 const MAX_COLLECT_IN_FLIGHT = 2;
+const MAX_DISPATCH_PER_PASS = 10;
 const STUCK_MS = 30 * 60 * 1000;
 // range_quorum: a range collected this recently is not given out for its second run, because
 // status.json may not show that run yet.
 const PENDING_SETTLE_MS = 15 * 60 * 1000;
 
 async function drainCollectQueue(env) {
-  const activeRow = await one(env, `SELECT COUNT(*) AS n FROM collecting WHERE dispatches > 0`);
-  const inFlight = Number(activeRow?.n) || 0;
+  const collecting = await rows(env, `SELECT * FROM active_runs WHERE state = 'collecting' ORDER BY collect_dispatched ASC`);
+  const inFlight = collecting.filter(a => (Number(a.collect_attempts) || 0) > 0).length;
   if (inFlight >= MAX_COLLECT_IN_FLIGHT) return 0;
-  const queued = await rows(env, `SELECT a.id, a.campaign, a.repo, a.wus, a.run_id
-                                  FROM collecting c JOIN assignments a ON a.id = c.assignment
-                                  WHERE c.dispatches = 0 AND a.state = 'collecting'
-                                  ORDER BY c.since ASC LIMIT ?`, MAX_COLLECT_IN_FLIGHT - inFlight);
+  const queued = collecting.filter(a => (Number(a.collect_attempts) || 0) === 0).slice(0, MAX_COLLECT_IN_FLIGHT - inFlight);
   let started = 0;
   for (const a of queued) {
-    await exec(env, 'UPDATE collecting SET since = ?, dispatches = 1 WHERE assignment = ?', iso(now(env)), a.id);
+    await exec(env, 'UPDATE active_runs SET collect_dispatched = ?, collect_attempts = 1 WHERE id = ?', iso(now(env)), a.id);
     const status = await dispatchCollect(env, a, a.run_id);
     if (status !== 204) {
-      await finish(env, a.id, 'failed', { reason: `collect dispatch status ${status}` });
+      await finish(env, a, 'failed', { reason: `collect dispatch status ${status}` });
       await log(env, 'error', `could not start queued vol-collect for ${a.repo} (status ${status})`);
     } else {
       started++;
@@ -1111,9 +1150,10 @@ async function drainCollectQueue(env) {
 }
 
 async function runCompleted(env, a, run) {
-  await exec(env, 'UPDATE assignments SET run_id = ? WHERE id = ?', run.id, a.id);
+  const runObj = { ...a, run_id: run.id };
+  await exec(env, 'UPDATE active_runs SET run_id = ? WHERE id = ?', run.id, a.id);
   if (run.conclusion === 'skipped') {
-    await finish(env, a.id, 'failed', { reason: 'run skipped' });
+    await finish(env, runObj, 'failed', { reason: 'run skipped' });
     await log(env, 'run', `${a.repo}: run skipped`);
     return;
   }
@@ -1132,30 +1172,24 @@ async function runCompleted(env, a, run) {
     } catch { hasResult = false; }
     if (!hasResult) {
       const reason = run.conclusion === 'cancelled' ? 'run cancelled' : 'run failure (no result artifact)';
-      await finish(env, a.id, 'failed', { reason });
+      await finish(env, runObj, 'failed', { reason });
       await log(env, 'run', `${a.repo}: ${reason}`);
       return;
     }
   }
-  const activeRow = await one(env, `SELECT COUNT(*) AS n FROM collecting WHERE dispatches > 0`);
+  const activeRow = await one(env, `SELECT COUNT(*) AS n FROM active_runs WHERE state = 'collecting' AND collect_attempts > 0`);
   const inFlight = Number(activeRow?.n) || 0;
   if (inFlight >= MAX_COLLECT_IN_FLIGHT) {
-    await env.DB.batch([
-      q(env, `UPDATE assignments SET state = 'collecting' WHERE id = ?`, a.id),
-      q(env, `INSERT INTO collecting (assignment, since, dispatches) VALUES (?, ?, 0)
-              ON CONFLICT(assignment) DO UPDATE SET since = excluded.since, dispatches = 0`, a.id, iso(now(env))),
-    ]);
+    await exec(env, `UPDATE active_runs SET state = 'collecting', collect_dispatched = ?, collect_attempts = 0 WHERE id = ?`,
+      iso(now(env)), a.id);
     await log(env, 'run', `${a.repo}: run ${run.id} ended (${run.conclusion}), queued for collecting (${inFlight}/${MAX_COLLECT_IN_FLIGHT} in flight)`);
     return;
   }
-  await env.DB.batch([
-    q(env, `UPDATE assignments SET state = 'collecting' WHERE id = ?`, a.id),
-    q(env, `INSERT INTO collecting (assignment, since, dispatches) VALUES (?, ?, 1)
-            ON CONFLICT(assignment) DO UPDATE SET since = excluded.since, dispatches = 1`, a.id, iso(now(env))),
-  ]);
-  const status = await dispatchCollect(env, a, run.id);
+  await exec(env, `UPDATE active_runs SET state = 'collecting', collect_dispatched = ?, collect_attempts = 1 WHERE id = ?`,
+    iso(now(env)), a.id);
+  const status = await dispatchCollect(env, runObj, run.id);
   if (status !== 204) {
-    await finish(env, a.id, 'failed', { reason: `collect dispatch status ${status}` });
+    await finish(env, runObj, 'failed', { reason: `collect dispatch status ${status}` });
     await log(env, 'error', `could not start vol-collect for ${a.repo} (status ${status})`);
   } else {
     await log(env, 'run', `${a.repo}: run ${run.id} ended (${run.conclusion}), collecting`);
@@ -1163,93 +1197,85 @@ async function runCompleted(env, a, run) {
 }
 
 async function partCosts(env, campaign) {
-  const recentIds = (await rows(env, `SELECT id FROM assignments WHERE campaign = ? AND state IN ('done','running','collecting')
+  const activeIds = (await rows(env, `SELECT id FROM active_runs WHERE campaign = ? AND state IN ('running','collecting')
                                       ORDER BY created DESC LIMIT 10`, campaign)).map(x => x.id);
-  if (!recentIds.length) return [];
-  const ph = recentIds.map(() => '?').join(',');
+  const recentIds = activeIds.length < 10
+    ? (await rows(env, `SELECT id FROM recent_runs WHERE campaign = ? AND state = 'done'
+                        ORDER BY seq DESC LIMIT ?`, campaign, 10 - activeIds.length)).map(x => x.id)
+    : [];
+  const ids = [...activeIds, ...recentIds];
+  if (!ids.length) return [];
+  const ph = ids.map(() => '?').join(',');
   return (await rows(env, `SELECT R, seconds AS s FROM progress
-                           WHERE assignment IN (${ph}) AND state = 'done' AND seconds > 0 ORDER BY R LIMIT 500`, ...recentIds))
+                           WHERE assignment IN (${ph}) AND state = 'done' AND seconds > 0 ORDER BY R LIMIT 500`, ...ids))
     .map(x => [x.R, x.s]);
 }
 
-async function unstick(env, t) {
+async function unstick(env, t, activeRuns = null) {
+  const live = activeRuns ?? await rows(env, 'SELECT * FROM active_runs');
   const stuck = iso(t - STUCK_MS);
-  for (const a of await rows(env, `SELECT id, repo, run_id FROM assignments WHERE state = 'dispatched' AND created < ?`, stuck)) {
-    await finish(env, a.id, 'expired', { reason: 'the run did not start' });
-    await exec(env, `UPDATE forks SET state = 'paused', suspended_reason = ?, updated = ? WHERE lower(repo) = lower(?) AND state = 'active'`,
-      'the run did not start', iso(t), a.repo);
-    await log(env, 'expired', `${a.repo}: assignment ${a.id.slice(0, 8)} did not start within 30 minutes`);
-    await cancelRun(env, a);
-  }
-  for (const a of await rows(env, `SELECT id, campaign, repo, wus, run_id FROM assignments WHERE state = 'running' AND run_id IS NOT NULL AND created < ?`, stuck)) {
-    try {
-      const f = await one(env, 'SELECT installation_id FROM forks WHERE lower(repo) = lower(?)', a.repo);
-      if (!f) continue;
-      const r = await gh('GET', `/repos/${a.repo}/actions/runs/${a.run_id}`, await installationToken(env, f.installation_id));
-      if (r.status === 404) {
-        await finish(env, a.id, 'failed', { reason: 'the run is gone' });
-        await log(env, 'run', `${a.repo}: run ${a.run_id} is gone`);
-      } else if (r.status === 200 && r.data?.status === 'completed') {
-        await runCompleted(env, a, { id: a.run_id, conclusion: r.data.conclusion });
+  let changed = false;
+
+  for (const a of live) {
+    if (a.state === 'dispatched' && a.created < stuck) {
+      await finish(env, a, 'expired', { reason: 'the run did not start' }, [
+        q(env, `UPDATE forks SET state = 'paused', suspended_reason = ?, updated = ? WHERE lower(repo) = lower(?) AND state = 'active'`,
+          'the run did not start', iso(t), a.repo),
+      ]);
+      await log(env, 'expired', `${a.repo}: assignment ${a.id.slice(0, 8)} did not start within 30 minutes`);
+      await cancelRun(env, a);
+      changed = true;
+    } else if (a.state === 'running' && a.run_id && a.created < stuck) {
+      try {
+        const f = await one(env, 'SELECT installation_id FROM forks WHERE lower(repo) = lower(?)', a.repo);
+        if (!f) continue;
+        const r = await gh('GET', `/repos/${a.repo}/actions/runs/${a.run_id}`, await installationToken(env, f.installation_id));
+        if (r.status === 404) {
+          await finish(env, a, 'failed', { reason: 'the run is gone' });
+          await log(env, 'run', `${a.repo}: run ${a.run_id} is gone`);
+          changed = true;
+        } else if (r.status === 200 && r.data?.status === 'completed') {
+          await runCompleted(env, a, { id: a.run_id, conclusion: r.data.conclusion });
+          changed = true;
+        }
+      } catch { /* tried again at the next pass */ }
+    } else if (a.state === 'collecting') {
+      const attempts = Number(a.collect_attempts) || 0;
+      if (!a.collect_dispatched) {
+        await exec(env, 'UPDATE active_runs SET collect_dispatched = ?, collect_attempts = 1 WHERE id = ?', iso(t), a.id);
+        changed = true;
+        continue;
       }
-    } catch { /* tried again at the next pass */ }
-  }
-  const rowsC = await rows(env, `SELECT a.id, a.campaign, a.repo, a.wus, a.run_id, c.since, c.dispatches FROM assignments a
-                                 LEFT JOIN collecting c ON c.assignment = a.id WHERE a.state = 'collecting'`);
-  for (const a of rowsC) {
-    if (!a.since) {
-      await exec(env, 'INSERT OR IGNORE INTO collecting (assignment, since, dispatches) VALUES (?, ?, 1)', a.id, iso(t));
-      continue;
+      if (attempts === 0) continue;
+      if (t - Date.parse(a.collect_dispatched) < COLLECT_RETRY_MS) continue;
+      if (attempts >= MAX_COLLECT_DISPATCHES) {
+        await finish(env, a, 'failed', { reason: 'collect did not finish' });
+        await log(env, 'error', `${a.repo}: collect did not finish`);
+        changed = true;
+        continue;
+      }
+      await exec(env, 'UPDATE active_runs SET collect_dispatched = ?, collect_attempts = collect_attempts + 1 WHERE id = ?', iso(t), a.id);
+      const status = await dispatchCollect(env, a, a.run_id);
+      await log(env, 'run', `${a.repo}: collect started again (start ${attempts + 1} of ${MAX_COLLECT_DISPATCHES}, status ${status})`);
+      changed = true;
     }
-    if (a.dispatches === 0) continue;
-    if (t - Date.parse(a.since) < COLLECT_RETRY_MS) continue;
-    if (a.dispatches >= MAX_COLLECT_DISPATCHES) {
-      await finish(env, a.id, 'failed', { reason: 'collect did not finish' });
-      await log(env, 'error', `${a.repo}: collect did not finish`);
-      continue;
-    }
-    await exec(env, 'UPDATE collecting SET since = ?, dispatches = dispatches + 1 WHERE assignment = ?', iso(t), a.id);
-    const status = await dispatchCollect(env, a, a.run_id);
-    await log(env, 'run', `${a.repo}: collect started again (start ${a.dispatches + 1} of ${MAX_COLLECT_DISPATCHES}, status ${status})`);
   }
-  try { await drainCollectQueue(env); } catch { /* retried on next pass */ }
+  if (live.some(a => a.state === 'collecting' && (Number(a.collect_attempts) || 0) === 0)) {
+    try {
+      const dequeued = await drainCollectQueue(env);
+      if (dequeued > 0) changed = true;
+    } catch { /* retried on next pass */ }
+  }
+  return changed;
 }
 
-async function prune(env) {
-  const set = await getSettings(env);
-  const t = now(env);
-  const last = Date.parse(set.last_prune || '');
-  if (Number.isFinite(last) && t - last < PRUNE_EVERY_MS) return { skipped: true };
-  const watermark = set.last_pruned_finished || '';
-  const cutoff = iso(t - PRUNE_AFTER_MS);
-  const oldRows = await rows(env, `SELECT id, finished FROM assignments
-    WHERE state NOT IN (${LIVE_SQL}) AND finished IS NOT NULL AND finished > ? AND finished < ?
-    ORDER BY finished ASC LIMIT 500`, watermark, cutoff);
-  const stmts = [];
-  if (oldRows.length) {
-    const ph = oldRows.map(() => '?').join(',');
-    const ids = oldRows.map(r => r.id);
-    stmts.push(q(env, `DELETE FROM progress WHERE assignment IN (${ph})`, ...ids));
-    stmts.push(q(env, `DELETE FROM jobs WHERE assignment IN (${ph})`, ...ids));
-  }
-  stmts.push(q(env, 'DELETE FROM events WHERE rowid <= (SELECT COALESCE(MAX(rowid), 0) - 200 FROM events)'));
-  const asgCutoff = iso(t - 7 * 24 * 3600 * 1000);
-  stmts.push(q(env, `DELETE FROM assignments
-    WHERE state NOT IN (${LIVE_SQL}) AND finished IS NOT NULL AND finished < ?
-      AND id NOT IN (SELECT id FROM assignments ORDER BY created DESC LIMIT 100)`, asgCutoff));
-  await env.DB.batch(stmts);
-  if (oldRows.length) {
-    const nextWatermark = oldRows[oldRows.length - 1].finished;
-    if (nextWatermark && nextWatermark > watermark) {
-      await setSetting(env, 'last_pruned_finished', nextWatermark);
-    }
-  }
-  await setSetting(env, 'last_prune', iso(t));
-  return { skipped: false };
+/** D1 v2 is self-bounding (active_runs <= F, recent_runs <= 100, events_ring <= 50): 0-query no-op. */
+async function prune(_env) {
+  return { skipped: true };
 }
 
 async function schedule(env, opts = {}) {
-  const set = await getSettings(env);
+  let { kv: set, active, forks: allForks } = await loadScheduleSnapshot(env);
   const t = now(env);
   if ((opts.cron || opts.event) && set.paused === '1') return { assigned: 0, skipped: 'paused' };
   if (opts.cron) {
@@ -1257,12 +1283,19 @@ async function schedule(env, opts = {}) {
     const last = Date.parse(String(set.last_pass || '').split(' ')[0]);
     if (Number.isFinite(last) && t - last < every * 60 * 1000 - 30 * 1000) return { assigned: 0, skipped: 'interval' };
   }
-  try { await setSetting(env, 'last_pass', `${iso(t)} ${opts.cron ? 'cron' : 'manual'}`); } catch { /* old database */ }
+
+  let didWrite = false;
   const { campaignUrl, statusUrl } = campaignUrls(env, opts.campaign ? { campaign: opts.campaign } : set);
   let c, st;
   try { [c, st] = await Promise.all([getJson(campaignUrl, env), getJson(statusUrl, env)]); }
-  catch (e) { await log(env, 'error', `scheduler: ${e.message}`); return { assigned: 0, error: e.message }; }
-  if (!opts.dry && await noteConflicts(env, c.id, st.conflict_count, set)) return { assigned: 0, skipped: 'paused' };
+  catch (e) {
+    await log(env, 'error', `scheduler: ${e.message}`);
+    if (!opts.cron) await setSetting(env, 'last_pass', `${iso(t)} manual`);
+    return { assigned: 0, error: e.message };
+  }
+  if (!opts.dry && await noteConflicts(env, c.id, st.conflict_count, set)) {
+    return { assigned: 0, skipped: 'paused' };
+  }
   // range_quorum: need0 is always empty in range mode, and done means confirmed
   const allSettled = st.range_quorum === 2
     ? Boolean(st.complete)
@@ -1270,39 +1303,83 @@ async function schedule(env, opts = {}) {
   if (!opts.dry && allSettled && !set[`done_alerted:${c.id}`]) {
     await setSetting(env, `done_alerted:${c.id}`, iso(t));
     await log(env, 'campaign_done', `campaign ${c.id} has every work unit settled (${st.accepted} accepted)`);
+    didWrite = true;
   }
   if (!c.runner || !Array.isArray(st.need0)) {
     await log(env, 'error', 'scheduler: the campaign has no runner block');
+    if (!opts.cron) await setSetting(env, 'last_pass', `${iso(t)} manual`);
     return { assigned: 0, error: 'no runner block' };
   }
-  const heldRows = await rows(env, 'SELECT wu FROM accepted WHERE campaign = ?', c.id);
-  const held = new Set(heldRows.map(x => x.wu));
+
+  // Legacy WU-mode held set (stored in kv.accepted_wus:<camp>, 0 extra tables).
+  const accWusKey = `accepted_wus:${c.id}`;
+  let heldArr = [];
+  try { heldArr = JSON.parse(set[accWusKey] || '[]'); if (!Array.isArray(heldArr)) heldArr = []; } catch { heldArr = []; }
+  const held = new Set(heldArr);
   if (held.size > 0) {
-    await exec(env, 'DELETE FROM accepted WHERE campaign = ? AND wu NOT IN (SELECT value FROM json_each(?))', c.id, JSON.stringify(st.need0));
+    const need0Set = new Set(st.need0);
+    const trimmed = heldArr.filter(w => need0Set.has(w));
+    if (trimmed.length !== heldArr.length) {
+      await setSetting(env, accWusKey, trimmed.length ? JSON.stringify(trimmed) : '');
+      didWrite = true;
+    }
   }
+
   const r = { ...c.runner };
   const maxParts = Number(set.max_parts_per_run) >= 1 ? Math.min(Math.floor(Number(set.max_parts_per_run)), HARD_MAX_PARTS_PER_RUN) : DEFAULT_MAX_PARTS_PER_RUN;
   if (Number(set.assignment_wus) >= 1) r.assignment_wus = Math.min(Math.floor(Number(set.assignment_wus)), maxAssignmentWus(c, HARD_MAX_PARTS_PER_RUN));
   if (Number(set.deadline_hours) > 0) r.deadline_hours = Math.min(Number(set.deadline_hours), MAX_DEADLINE_HOURS);
 
-  for (const a of await rows(env, `SELECT id, repo, run_id FROM assignments WHERE state IN ('dispatched','running','collecting') AND deadline < ?`, iso(t))) {
-    await finish(env, a.id, 'expired', { reason: 'deadline passed' });
-    await log(env, 'expired', `${a.repo}: assignment ${a.id.slice(0, 8)} passed its deadline`);
-    await cancelRun(env, a);
+  const nowIso = iso(t);
+  const expiredIds = new Set();
+  for (const a of active) {
+    if (a.deadline && a.deadline < nowIso) {
+      await finish(env, a, 'expired', { reason: 'deadline passed' });
+      await log(env, 'expired', `${a.repo}: assignment ${a.id.slice(0, 8)} passed its deadline`);
+      await cancelRun(env, a);
+      expiredIds.add(a.id);
+      didWrite = true;
+    }
   }
-  await unstick(env, t);
-  await exec(env, `UPDATE forks SET state = 'active', suspended_reason = NULL, updated = ? WHERE state = 'paused' AND COALESCE(suspended_reason, '') NOT IN ('paused by admin', 'by the operator') AND updated < ?`, iso(t), iso(t - PAUSE_RETRY_MS));
-  await ensureOwnFork(env);
+  const remainingActive = expiredIds.size ? active.filter(a => !expiredIds.has(a.id)) : active;
+  if (await unstick(env, t, remainingActive)) didWrite = true;
 
-  const forks = await rows(env, `
-    SELECT f.installation_id, f.repo, f.state, f.default_branch,
-           f.ewma_campaign, f.ewma_tasks_ch, f.ewma_mnodes_cs, f.ewma_cv, f.ewma_eff, f.ewma_samples,
-           (SELECT MAX(created) FROM assignments a WHERE a.repo = f.repo) AS last_served,
-           (SELECT COUNT(*) FROM assignments a WHERE a.repo = f.repo AND a.created > ?) AS runs_today
-    FROM forks f
-    WHERE f.state IN ('active', 'needs_sync', 'owner_paused')
-      AND NOT EXISTS (SELECT 1 FROM assignments a WHERE a.repo = f.repo AND a.state IN ('dispatched','running','collecting'))
-    ORDER BY last_served IS NOT NULL, last_served, f.installation_id`, iso(t - 24 * 3600 * 1000));
+  const pauseCutoff = iso(t - PAUSE_RETRY_MS);
+  const toUnpause = allForks.filter(f =>
+    f.state === 'paused'
+    && !['paused by admin', 'by the operator'].includes(f.suspended_reason || '')
+    && f.updated && f.updated < pauseCutoff
+  );
+  if (toUnpause.length > 0) {
+    await exec(env, `UPDATE forks SET state = 'active', suspended_reason = NULL, updated = ? WHERE state = 'paused' AND COALESCE(suspended_reason, '') NOT IN ('paused by admin', 'by the operator') AND updated < ?`,
+      nowIso, pauseCutoff);
+    didWrite = true;
+  }
+
+  const hasOwnFork = env.REPO && allForks.some(f => String(f.repo).toLowerCase() === String(env.REPO).toLowerCase());
+  if (!hasOwnFork && !opts.cron) {
+    await ensureOwnFork(env);
+    const snap2 = await loadScheduleSnapshot(env);
+    set = snap2.kv; active = snap2.active; allForks = snap2.forks;
+  } else if (didWrite) {
+    const snap2 = await loadScheduleSnapshot(env);
+    set = snap2.kv; active = snap2.active; allForks = snap2.forks;
+  }
+
+  const liveRepos = new Set(active.map(a => a.repo));
+  const eligible = allForks
+    .filter(f => ['active', 'needs_sync', 'owner_paused'].includes(f.state) && !liveRepos.has(f.repo))
+    .sort((a, b) => {
+      const aHas = a.last_dispatched ? 1 : 0;
+      const bHas = b.last_dispatched ? 1 : 0;
+      if (aHas !== bHas) return aHas - bHas;
+      if (a.last_dispatched && b.last_dispatched && a.last_dispatched !== b.last_dispatched) {
+        return a.last_dispatched.localeCompare(b.last_dispatched);
+      }
+      return (a.installation_id || 0) - (b.installation_id || 0);
+    });
+  const forks = opts.only ? eligible : eligible.slice(0, MAX_DISPATCH_PER_PASS);
+
   let assigned = 0;
   const reasons = [];
   if (!forks.length) reasons.push('no idle active forks');
@@ -1314,9 +1391,9 @@ async function schedule(env, opts = {}) {
   const isQuorum = isRange && st.range_quorum === 2;
   let notForSecondRun = [];
   if (isRange) {
-    const liveRangeRows = await rows(env, `SELECT wus FROM assignments WHERE campaign = ? AND state IN (${LIVE_SQL})`, c.id);
     const liveIvs = [];
-    for (const row of liveRangeRows) {
+    for (const row of active) {
+      if (row.campaign !== c.id) continue;
       try { liveIvs.push(...parseRanges(JSON.parse(row.wus || '[]'))); } catch { /* ignore */ }
     }
     const accKey = `accepted_ranges:${c.id}`;
@@ -1325,17 +1402,27 @@ async function schedule(env, opts = {}) {
     const accActive = accRaw.length ? intersectRanges(accRaw, st.remaining || []) : [];
     if (accRaw.length && JSON.stringify(accActive) !== JSON.stringify(accRaw)) {
       await setSetting(env, accKey, accActive.length ? JSON.stringify(accActive) : '');
+      didWrite = true;
     }
     freeRangePool = subtractRanges(subtractRanges(st.remaining || [], liveIvs), accActive);
     if (isQuorum) {
       notForSecondRun = [...liveIvs];
-      const recent = await rows(env, `SELECT wus FROM assignments WHERE campaign = ? AND state = 'done' AND finished > ?`,
+      const recent = await rows(env, `SELECT wus FROM recent_runs WHERE campaign = ? AND state = 'done' AND finished > ? ORDER BY seq DESC LIMIT 100`,
         c.id, iso(t - PENDING_SETTLE_MS));
       for (const row of recent) {
         try { notForSecondRun.push(...parseRanges(JSON.parse(row.wus || '[]'))); } catch { /* ignore */ }
       }
     }
   }
+
+  // Fast exit when idle and no forks to consider: 0 D1 writes on idle cron ticks!
+  if (!forks.length) {
+    if (!opts.cron || didWrite) {
+      await setSetting(env, 'last_pass', `${iso(t)} ${opts.cron ? 'cron' : 'manual'}`);
+    }
+    return { assigned: 0, reasons };
+  }
+
   // tasks run so far, each run counted once (total_nodes counts both runs under range_quorum)
   const runTasks = isQuorum ? (st.covered_tasks ?? 0) + (st.done ?? 0) : st.done ?? st.covered_tasks ?? 0;
   let secondBudgets = null;
@@ -1344,36 +1431,32 @@ async function schedule(env, opts = {}) {
   const useStride = !isRange && !opts.only && !opts.dry && !(Array.isArray(opts.wus) && opts.wus.length);
   const targetMin = set.target_run_minutes === undefined || set.target_run_minutes === '' ? DEFAULT_TARGET_RUN_MIN : Number(set.target_run_minutes);
   const freeOpenCount = isRange ? freeRangePool.reduce((s, [a, b]) => s + (b - a), 0) : st.need0.filter(w => !taken.has(w) && !held.has(w)).length;
-  const totalActiveRow = await one(env, `SELECT COUNT(*) AS n FROM forks WHERE state IN ('active', 'needs_sync', 'owner_paused')`);
-  const totalActiveForks = Math.max(forks.length, Number(totalActiveRow?.n) || 0);
+  const totalActiveForks = Math.max(forks.length, allForks.filter(f => ['active', 'needs_sync', 'owner_paused'].includes(f.state)).length);
   const sizing = opts.dry || isRange
     ? { wus: r.assignment_wus }
     : await estimateAssignmentWus(env, c.id, c.wu_size, r.assignment_wus, targetMin, freeOpenCount, totalActiveForks, targetMin === 0 ? HARD_MAX_PARTS_PER_RUN : maxParts);
   r.assignment_wus = sizing.wus;
-  let remForks = (useStride || isRange) ? forks.length : 1;
+  let remForks = (useStride || isRange) ? eligible.length : 1;
   const rangeBudgets = isRange
     ? budgetForkSlices(
-        forks.map(fk => ({ ...fk, max_jobs: fk.max_jobs ?? r.max_jobs ?? 20 })),
+        eligible.map(fk => ({ ...fk, max_jobs: fk.max_jobs ?? r.max_jobs ?? 20 })),
         c.id,
         freeRangePool.reduce((s, [a, b]) => s + (b - a), 0),
         { done: runTasks, total_nodes: st.total_nodes ?? st.totals?.nodes ?? 0 },
       )
     : null;
 
+  // Pre-filter forks (backoff, ownerPaused, forkCurrent/syncFork)
+  const readyForks = [];
   for (const f of forks) {
     if (opts.only && f.repo.toLowerCase() !== String(opts.only).toLowerCase()) continue;
     const useFairDiv = useStride || isRange;
     const strideNow = useFairDiv ? Math.max(1, remForks) : 1;
     if (useFairDiv && remForks > 0) remForks--;
 
-    if (!opts.only && set[`backoff:${f.repo}`]) {
-      try {
-        const bo = JSON.parse(set[`backoff:${f.repo}`]);
-        if (bo.until && Date.parse(bo.until) > now(env)) {
-          reasons.push(`${f.repo}: backoff until ${bo.until}`);
-          continue;
-        }
-      } catch { /* ignore malformed backoff */ }
+    if (!opts.only && f.backoff_until && Date.parse(f.backoff_until) > now(env)) {
+      reasons.push(`${f.repo}: backoff until ${f.backoff_until}`);
+      continue;
     }
 
     const off = await ownerPaused(env, f);
@@ -1382,6 +1465,7 @@ async function schedule(env, opts = {}) {
         await exec(env, `UPDATE forks SET state = 'owner_paused', suspended_reason = ?, updated = ? WHERE installation_id = ?`,
           'paused by its owner (the vol-run workflow is disabled)', iso(now(env)), f.installation_id);
         await log(env, 'fork', `${f.repo} was paused by its owner`);
+        didWrite = true;
       }
       reasons.push(`${f.repo}: owner_paused`);
       continue;
@@ -1391,6 +1475,7 @@ async function schedule(env, opts = {}) {
       await exec(env, `UPDATE forks SET state = 'active', suspended_reason = NULL, updated = ? WHERE installation_id = ?`, iso(now(env)), f.installation_id);
       await log(env, 'fork', `${f.repo} was resumed by its owner`);
       f.state = 'active';
+      didWrite = true;
     }
 
     let cur = await forkCurrent(env, f, r.min_commit);
@@ -1402,6 +1487,7 @@ async function schedule(env, opts = {}) {
         await log(env, 'fork', `${f.repo}: auto-synced with upstream`);
         f.state = 'active';
         cur = true;
+        didWrite = true;
       } else {
         const why = sr.status === 403
           ? 'auto-sync denied (grant Contents+Workflows write on App) or press "Sync fork" on GitHub'
@@ -1416,6 +1502,7 @@ async function schedule(env, opts = {}) {
           await exec(env, `UPDATE forks SET suspended_reason = ?, updated = ? WHERE installation_id = ?`,
             why, iso(now(env)), f.installation_id);
         }
+        didWrite = true;
         reasons.push(`${f.repo}: needs_sync`);
         continue;
       }
@@ -1426,6 +1513,7 @@ async function schedule(env, opts = {}) {
         await exec(env, `UPDATE forks SET state = 'needs_sync', suspended_reason = ?, updated = ? WHERE installation_id = ?`,
           why, iso(now(env)), f.installation_id);
         await log(env, 'needs_sync', `${f.repo}: the fork has commits of its own; its owner must discard them`);
+        didWrite = true;
       }
       reasons.push(`${f.repo}: needs_sync`);
       continue;
@@ -1434,15 +1522,22 @@ async function schedule(env, opts = {}) {
       if (cur !== true) { reasons.push(`${f.repo}: needs_sync`); continue; }
       await exec(env, `UPDATE forks SET state = 'active', suspended_reason = NULL, updated = ? WHERE installation_id = ?`, iso(now(env)), f.installation_id);
       await log(env, 'fork', `${f.repo} is synced and active again`);
+      didWrite = true;
     }
 
-    let made = null;
-    if (isRange) {
+    readyForks.push({ f, strideNow });
+  }
+
+  const dispatchLogs = [];
+
+  if (isRange && readyForks.length > 0) {
+    // Prepare up to MAX_DISPATCH_PER_PASS slices and commit them in 1 single env.DB.batch!
+    const planned = [];
+    for (const { f, strideNow } of readyForks) {
       const remTasks = freeRangePool.reduce((s, [a, b]) => s + (b - a), 0);
       let slice, rest = freeRangePool;
       const second = remTasks <= 0 && isQuorum;
       if (second) {
-        // no never-run task is free: run another owner's unconfirmed chunks again
         const pendingLen = (st.pending || []).reduce((s, [a, b]) => s + (b - a), 0);
         if (secondBudgets === null) {
           secondBudgets = budgetForkSlices(forks.map(fk => ({ ...fk, max_jobs: fk.max_jobs ?? r.max_jobs ?? 20 })),
@@ -1459,16 +1554,103 @@ async function schedule(env, opts = {}) {
       const rangeTokens = slice.map(([a, b]) => `${a}:${b}`);
       const id = randomId();
       const created = iso(now(env));
-      try {
-        await exec(env, `INSERT INTO assignments (id, campaign, repo, wus, state, created, deadline, attempts, requests) VALUES (?, ?, ?, ?, 'dispatched', ?, ?, 1, 0)`,
-          id, c.id, f.repo, JSON.stringify(rangeTokens), created, iso(now(env) + r.deadline_hours * 3600 * 1000));
-        made = { id, wus: rangeTokens, tasks: slice.reduce((s, [a, b]) => s + (b - a), 0), second };
-        freeRangePool = rest;
-        if (second) notForSecondRun = [...notForSecondRun, ...slice];
-      } catch (e) {
-        reasons.push(`${f.repo}: range insert error (${String(e?.message || e).slice(0, 120)})`);
+      const deadline = iso(now(env) + r.deadline_hours * 3600 * 1000);
+      planned.push({
+        f,
+        made: { id, campaign: c.id, repo: f.repo, wus: JSON.stringify(rangeTokens), tokens: rangeTokens, created, deadline, tasks: slice.reduce((s, [a, b]) => s + (b - a), 0), second },
+      });
+      freeRangePool = rest;
+      if (second) notForSecondRun = [...notForSecondRun, ...slice];
+    }
+
+    const reserved = [];
+    if (planned.length > 0) {
+      const batchStmts = [];
+      for (const { f, made } of planned) {
+        batchStmts.push(q(env, `INSERT INTO active_runs (id, campaign, repo, wus, state, created, deadline, attempts, requests) VALUES (?, ?, ?, ?, 'dispatched', ?, ?, 1, 0)`,
+          made.id, c.id, f.repo, made.wus, made.created, made.deadline));
+        batchStmts.push(q(env, `UPDATE forks SET last_dispatched = ? WHERE installation_id = ?`, made.created, f.installation_id));
       }
-    } else {
+      try {
+        await env.DB.batch(batchStmts);
+        reserved.push(...planned);
+        didWrite = true;
+      } catch {
+        // Fallback to per-fork insert if a concurrent pass raced on one fork's UNIQUE(repo).
+        for (const item of planned) {
+          try {
+            await env.DB.batch([
+              q(env, `INSERT INTO active_runs (id, campaign, repo, wus, state, created, deadline, attempts, requests) VALUES (?, ?, ?, ?, 'dispatched', ?, ?, 1, 0)`,
+                item.made.id, c.id, item.f.repo, item.made.wus, item.made.created, item.made.deadline),
+              q(env, `UPDATE forks SET last_dispatched = ? WHERE installation_id = ?`, item.made.created, item.f.installation_id),
+            ]);
+            reserved.push(item);
+            didWrite = true;
+          } catch (e) {
+            reasons.push(`${item.f.repo}: range insert error (${String(e?.message || e).slice(0, 120)})`);
+          }
+        }
+      }
+    }
+
+    const clearBackoffStmts = [];
+    for (const { f, made } of reserved) {
+      const inputs = { assignment: made.id, campaign: c.id, wus: made.tokens.join(','), controller: env.CONTROLLER_URL };
+      const send = async () => {
+        try {
+          return await gh('POST', `/repos/${f.repo}/actions/workflows/vol-run.yml/dispatches`, await installationToken(env, f.installation_id),
+            { ref: f.default_branch || 'main', inputs });
+        } catch (e) { return { status: 0, data: { message: e.message }, retryAfterMs: 0 }; }
+      };
+      let res = await send();
+      if (res.status === 429 || res.status >= 500) res = await send();
+      if (res.status === 204) {
+        assigned++;
+        if (f.backoff_until || f.backoff_tries) {
+          clearBackoffStmts.push(q(env, `UPDATE forks SET backoff_until = NULL, backoff_tries = 0 WHERE installation_id = ?`, f.installation_id));
+        }
+        dispatchLogs.push({
+          t: iso(now(env)),
+          kind: 'dispatch',
+          detail: `${f.repo}: ${made.second ? 'second-run' : 'liquid'} slice ${made.tasks.toLocaleString()} tasks (1/${forks.length}: ${made.tokens.slice(0, 4).join(',')}${made.tokens.length > 4 ? ',…' : ''})`.slice(0, 300),
+        });
+      } else if (res.status === 429 || res.status >= 500) {
+        const tries = (Number(f.backoff_tries) || 0) + 1;
+        const baseMs = Math.min(3600 * 1000, 5 * 60 * 1000 * Math.pow(2, Math.min(tries - 1, 4)));
+        const waitMs = Math.max(baseMs, Number(res.retryAfterMs) || 0);
+        const until = iso(now(env) + waitMs);
+        await finish(env, made, 'failed', { reason: `transient GitHub error (${res.status}), retrying after ${until}` }, [
+          q(env, `UPDATE forks SET backoff_until = ?, backoff_tries = ? WHERE installation_id = ?`, until, tries, f.installation_id),
+        ]);
+        reasons.push(`${f.repo}: transient ${res.status} (backoff until ${until})`);
+      } else {
+        const msg = String(res.data?.message || '');
+        const why = res.status === 404
+          ? 'fork deleted or inaccessible (status 404): reinstall App or remove fork'
+          : res.status === 409
+            ? 'fork main has diverged (status 409): press "Sync fork" -> "Discard commits"'
+            : (res.status === 403 || /disabled|not enabled/i.test(msg))
+              ? `Actions are off in the fork (status ${res.status}): enable them on its Actions tab`
+              : `dispatch failed (status ${res.status}${msg ? ': ' + msg.slice(0, 100) : ''})`;
+        await finish(env, made, 'failed', { reason: why }, [
+          q(env, `UPDATE forks SET state = 'paused', suspended_reason = ?, updated = ? WHERE installation_id = ?`, why, iso(now(env)), f.installation_id),
+        ]);
+        await log(env, 'paused', `${f.repo}: ${why}`);
+        reasons.push(`${f.repo}: ${why}`);
+      }
+    }
+    if (clearBackoffStmts.length || dispatchLogs.length) {
+      const stmts = [...clearBackoffStmts];
+      if (dispatchLogs.length) {
+        const curRing = (await one(env, "SELECT v FROM kv WHERE k = 'events_ring'"))?.v;
+        stmts.push(kvUpsertStmt(env, 'events_ring', appendEventsRing(curRing, dispatchLogs)));
+      }
+      await env.DB.batch(stmts);
+    }
+  } else if (!isRange) {
+    // Legacy WU mode
+    for (const { f, strideNow } of readyForks) {
+      let made = null;
       for (let attempt = 0; attempt < 3 && !made; attempt++) {
         if (attempt > 0) taken = await readTaken();
         let wus = st.need0.filter(w => !taken.has(w) && !held.has(w)).sort((x, y) => x - y);
@@ -1482,6 +1664,7 @@ async function schedule(env, opts = {}) {
         if (!wus.length) { reasons.push(`${f.repo}: no open WUs left`); break; }
         const id = randomId();
         const created = iso(now(env));
+        const deadline = iso(now(env) + r.deadline_hours * 3600 * 1000);
         try {
           const liveStmts = [];
           for (let i = 0; i < wus.length; i += 30) {
@@ -1492,12 +1675,14 @@ async function schedule(env, opts = {}) {
             liveStmts.push(q(env, `INSERT INTO live_wus (campaign, wu, assignment) VALUES ${vals}`, ...args));
           }
           await env.DB.batch([
-            q(env, `INSERT INTO assignments (id, campaign, repo, wus, state, created, deadline, attempts, requests) VALUES (?, ?, ?, ?, 'dispatched', ?, ?, 1, 0)`,
-              id, c.id, f.repo, JSON.stringify(wus), created, iso(now(env) + r.deadline_hours * 3600 * 1000)),
+            q(env, `INSERT INTO active_runs (id, campaign, repo, wus, state, created, deadline, attempts, requests) VALUES (?, ?, ?, ?, 'dispatched', ?, ?, 1, 0)`,
+              id, c.id, f.repo, JSON.stringify(wus), created, deadline),
+            q(env, `UPDATE forks SET last_dispatched = ? WHERE installation_id = ?`, created, f.installation_id),
             ...liveStmts,
           ]);
-          made = { id, wus };
+          made = { id, campaign: c.id, repo: f.repo, wus: JSON.stringify(wus), list: wus, created, deadline };
           for (const w of wus) taken.add(w);
+          didWrite = true;
         } catch (e) {
           if (attempt === 2) {
             const msg = String(e?.message || e);
@@ -1506,58 +1691,67 @@ async function schedule(env, opts = {}) {
           }
         }
       }
-    }
-    if (!made) continue;
+      if (!made) continue;
 
-    let order = '';
-    if (!isRange) {
       if (costs === null) costs = await partCosts(env, c.id);
-      order = orderHint(partsOf(c, made.wus), costs);
-    }
-    const inputs = { assignment: made.id, campaign: c.id, wus: made.wus.join(','), controller: env.CONTROLLER_URL, ...(order ? { order } : {}) };
-    const send = async () => {
-      try {
-        return await gh('POST', `/repos/${f.repo}/actions/workflows/vol-run.yml/dispatches`, await installationToken(env, f.installation_id),
-          { ref: f.default_branch || 'main', inputs });
-      } catch (e) { return { status: 0, data: { message: e.message }, retryAfterMs: 0 }; }
-    };
-    let res = await send();
-    if (res.status === 429 || res.status >= 500) res = await send();
-    if (res.status === 204) {
-      assigned++;
-      if (set[`backoff:${f.repo}`]) await setSetting(env, `backoff:${f.repo}`, '');
-      if (isRange) {
-        await log(env, 'dispatch', `${f.repo}: ${made.second ? 'second-run' : 'liquid'} slice ${made.tasks.toLocaleString()} tasks (1/${forks.length}: ${made.wus.slice(0, 4).join(',')}${made.wus.length > 4 ? ',…' : ''})`);
+      const order = orderHint(partsOf(c, made.list), costs);
+      const inputs = { assignment: made.id, campaign: c.id, wus: made.list.join(','), controller: env.CONTROLLER_URL, ...(order ? { order } : {}) };
+      const send = async () => {
+        try {
+          return await gh('POST', `/repos/${f.repo}/actions/workflows/vol-run.yml/dispatches`, await installationToken(env, f.installation_id),
+            { ref: f.default_branch || 'main', inputs });
+        } catch (e) { return { status: 0, data: { message: e.message }, retryAfterMs: 0 }; }
+      };
+      let res = await send();
+      if (res.status === 429 || res.status >= 500) res = await send();
+      if (res.status === 204) {
+        assigned++;
+        if (f.backoff_until || f.backoff_tries) {
+          await exec(env, `UPDATE forks SET backoff_until = NULL, backoff_tries = 0 WHERE installation_id = ?`, f.installation_id);
+        }
+        dispatchLogs.push({
+          t: iso(now(env)),
+          kind: 'dispatch',
+          detail: `${f.repo}: ${opts.dry ? 'dry run, campaign ' + c.id + ', ' : ''}work units ${made.list.join(',')}`.slice(0, 300),
+        });
+      } else if (res.status === 429 || res.status >= 500) {
+        const tries = (Number(f.backoff_tries) || 0) + 1;
+        const baseMs = Math.min(3600 * 1000, 5 * 60 * 1000 * Math.pow(2, Math.min(tries - 1, 4)));
+        const waitMs = Math.max(baseMs, Number(res.retryAfterMs) || 0);
+        const until = iso(now(env) + waitMs);
+        await finish(env, made, 'failed', { reason: `transient GitHub error (${res.status}), retrying after ${until}` }, [
+          q(env, `UPDATE forks SET backoff_until = ?, backoff_tries = ? WHERE installation_id = ?`, until, tries, f.installation_id),
+        ]);
+        reasons.push(`${f.repo}: transient ${res.status} (backoff until ${until})`);
       } else {
-        await log(env, 'dispatch', `${f.repo}: ${opts.dry ? 'dry run, campaign ' + c.id + ', ' : ''}work units ${made.wus.join(',')}`);
+        const msg = String(res.data?.message || '');
+        const why = res.status === 404
+          ? 'fork deleted or inaccessible (status 404): reinstall App or remove fork'
+          : res.status === 409
+            ? 'fork main has diverged (status 409): press "Sync fork" -> "Discard commits"'
+            : (res.status === 403 || /disabled|not enabled/i.test(msg))
+              ? `Actions are off in the fork (status ${res.status}): enable them on its Actions tab`
+              : `dispatch failed (status ${res.status}${msg ? ': ' + msg.slice(0, 100) : ''})`;
+        await finish(env, made, 'failed', { reason: why }, [
+          q(env, `UPDATE forks SET state = 'paused', suspended_reason = ?, updated = ? WHERE installation_id = ?`, why, iso(now(env)), f.installation_id),
+        ]);
+        await log(env, 'paused', `${f.repo}: ${why}`);
+        reasons.push(`${f.repo}: ${why}`);
       }
-    } else if (res.status === 429 || res.status >= 500) {
-      const prev = (() => { try { return JSON.parse(set[`backoff:${f.repo}`] || '{}'); } catch { return {}; } })();
-      const tries = (Number(prev.tries) || 0) + 1;
-      const baseMs = Math.min(3600 * 1000, 5 * 60 * 1000 * Math.pow(2, Math.min(tries - 1, 4)));
-      const waitMs = Math.max(baseMs, Number(res.retryAfterMs) || 0);
-      const until = iso(now(env) + waitMs);
-      await finish(env, made.id, 'failed', { reason: `transient GitHub error (${res.status}), retrying after ${until}` });
-      await setSetting(env, `backoff:${f.repo}`, JSON.stringify({ tries, until }));
-      reasons.push(`${f.repo}: transient ${res.status} (backoff until ${until})`);
-    } else {
-      const msg = String(res.data?.message || '');
-      const why = res.status === 404
-        ? 'fork deleted or inaccessible (status 404): reinstall App or remove fork'
-        : res.status === 409
-          ? 'fork main has diverged (status 409): press "Sync fork" -> "Discard commits"'
-          : (res.status === 403 || /disabled|not enabled/i.test(msg))
-            ? `Actions are off in the fork (status ${res.status}): enable them on its Actions tab`
-            : `dispatch failed (status ${res.status}${msg ? ': ' + msg.slice(0, 100) : ''})`;
-      await finish(env, made.id, 'failed', { reason: why });
-      await exec(env, `UPDATE forks SET state = 'paused', suspended_reason = ?, updated = ? WHERE installation_id = ?`, why, iso(now(env)), f.installation_id);
-      await log(env, 'paused', `${f.repo}: ${why}`);
-      reasons.push(`${f.repo}: ${why}`);
     }
+    if (dispatchLogs.length) {
+      const curRing = (await one(env, "SELECT v FROM kv WHERE k = 'events_ring'"))?.v;
+      await exec(env, "INSERT INTO kv (k, v) VALUES ('events_ring', ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v",
+        appendEventsRing(curRing, dispatchLogs));
+    }
+  }
+
+  if (!opts.cron || didWrite) {
+    await setSetting(env, 'last_pass', `${iso(t)} ${opts.cron ? 'cron' : 'manual'}`);
   }
   return { assigned, reasons };
 }
-return { PAUSE_RETRY_MS: PAUSE_RETRY_MS, COLLECT_RETRY_MS: COLLECT_RETRY_MS, MAX_COLLECT_DISPATCHES: MAX_COLLECT_DISPATCHES, MAX_COLLECT_IN_FLIGHT: MAX_COLLECT_IN_FLIGHT, STUCK_MS: STUCK_MS, PENDING_SETTLE_MS: PENDING_SETTLE_MS, drainCollectQueue: drainCollectQueue, runCompleted: runCompleted, unstick: unstick, prune: prune, schedule: schedule };
+return { PAUSE_RETRY_MS: PAUSE_RETRY_MS, COLLECT_RETRY_MS: COLLECT_RETRY_MS, MAX_COLLECT_DISPATCHES: MAX_COLLECT_DISPATCHES, MAX_COLLECT_IN_FLIGHT: MAX_COLLECT_IN_FLIGHT, MAX_DISPATCH_PER_PASS: MAX_DISPATCH_PER_PASS, STUCK_MS: STUCK_MS, PENDING_SETTLE_MS: PENDING_SETTLE_MS, drainCollectQueue: drainCollectQueue, runCompleted: runCompleted, unstick: unstick, prune: prune, schedule: schedule };
 })();
 // --- handlers/webhooks.mjs ---
 const __m_handlers_webhooks = (() => {
@@ -1572,7 +1766,6 @@ const log = __m_infra_db.log;
 const one = __m_infra_db.one;
 const q = __m_infra_db.q;
 const rows = __m_infra_db.rows;
-const setSetting = __m_infra_db.setSetting;
 const WORKFLOW_PATH = __m_infra_github.WORKFLOW_PATH;
 const checkFork = __m_infra_github.checkFork;
 const syncFork = __m_infra_github.syncFork;
@@ -1587,7 +1780,6 @@ const schedule = __m_handlers_scheduler.schedule;
 
 
 const MAX_BODY = 1024 * 1024;
-const LAST_WEBHOOK_GAP_MS = 60 * 1000;
 
 async function registerInstallation(env, installationId, fullNames) {
   const t = iso(now(env));
@@ -1611,8 +1803,8 @@ async function registerInstallation(env, installationId, fullNames) {
 }
 
 async function releaseFork(env, repo, why) {
-  for (const a of await rows(env, `SELECT id FROM assignments WHERE repo = ? AND state IN ('dispatched','running','collecting')`, repo)) {
-    await finish(env, a.id, 'failed', { reason: why });
+  for (const a of await rows(env, `SELECT * FROM active_runs WHERE repo = ?`, repo)) {
+    await finish(env, a, 'failed', { reason: why });
   }
 }
 
@@ -1650,7 +1842,7 @@ async function onInstallationRepositories(env, p) {
 async function assignmentOfRun(env, run, repoFull) {
   const m = /^knot ([0-9a-f]{32})$/.exec(String(run.display_title || run.run_name || ''));
   if (!m) return null;
-  const a = await one(env, 'SELECT * FROM assignments WHERE id = ?', m[1]);
+  const a = await one(env, 'SELECT * FROM active_runs WHERE id = ?', m[1]);
   if (!a || String(a.repo).toLowerCase() !== String(repoFull).toLowerCase()) return null;
   return a;
 }
@@ -1670,27 +1862,14 @@ async function onWorkflowRun(env, p, ctx) {
   const a = await assignmentOfRun(env, run, repoFull);
   if (!a || !LIVE.includes(a.state) || !Number.isInteger(run.id)) return;
   if (a.state === 'collecting') return;
-  await exec(env, 'UPDATE assignments SET run_id = ? WHERE id = ?', run.id, a.id);
   if (p.action === 'in_progress') {
-    await exec(env, `UPDATE assignments SET state = 'running' WHERE id = ? AND state = 'dispatched'`, a.id);
+    await exec(env, `UPDATE active_runs SET run_id = ?, state = CASE WHEN state = 'dispatched' THEN 'running' ELSE state END WHERE id = ?`, run.id, a.id);
   } else if (p.action === 'completed') {
     await runCompleted(env, a, run);
     if (ctx?.waitUntil) ctx.waitUntil(schedule(env, { event: true }));
+  } else {
+    await exec(env, 'UPDATE active_runs SET run_id = ? WHERE id = ?', run.id, a.id);
   }
-}
-
-/** workflow_job webhooks are a fast 200 no-op to eliminate high-volume D1 writes. */
-async function onWorkflowJob(_env, _p) {
-  return;
-}
-
-async function noteWebhook(env, event) {
-  try {
-    const t = now(env);
-    const last = Date.parse(String((await one(env, 'SELECT v FROM settings WHERE k = ?', 'last_webhook'))?.v || '').split(' ')[0]);
-    if (Number.isFinite(last) && t - last < LAST_WEBHOOK_GAP_MS) return;
-    await setSetting(env, 'last_webhook', `${iso(t)} ${String(event).slice(0, 40)}`);
-  } catch { /* old database */ }
 }
 
 async function onPushMain(env) {
@@ -1722,8 +1901,8 @@ async function webhook(request, env, ctx) {
   let p;
   try { p = JSON.parse(dec.decode(raw)); } catch { return json({ error: 'bad json' }, 400); }
   const event = request.headers.get('X-GitHub-Event');
+  // workflow_job is a fast 200 no-op (0 D1 reads/writes); noteWebhook() removed in D1 v2.
   if (event === 'workflow_job') return json({ ok: true });
-  await noteWebhook(env, event);
   const soon = () => { if (ctx?.waitUntil) ctx.waitUntil(schedule(env, { event: true })); };
   if (event === 'installation') { await onInstallation(env, p); if (p.action === 'created' || p.action === 'unsuspend') soon(); }
   else if (event === 'installation_repositories') { await onInstallationRepositories(env, p); if ((p.repositories_added || []).length) soon(); }
@@ -1749,6 +1928,7 @@ const alert = __m_infra_db.alert;
 const exec = __m_infra_db.exec;
 const finish = __m_infra_db.finish;
 const getSettings = __m_infra_db.getSettings;
+const kvUpsertStmt = __m_infra_db.kvUpsertStmt;
 const log = __m_infra_db.log;
 const noteConflicts = __m_infra_db.noteConflicts;
 const one = __m_infra_db.one;
@@ -1780,15 +1960,18 @@ async function progress(request, env) {
   let b;
   try { b = JSON.parse(text); } catch { return json({ error: 'bad json' }, 400); }
   if (!b || !ID_RE.test(String(b.assignment))) return json({ error: 'bad assignment' }, 400);
-  const a = await one(env, 'SELECT * FROM assignments WHERE id = ?', b.assignment);
-  if (!a) return json({ error: 'unknown assignment' }, 404);
+  const a = await one(env, 'SELECT * FROM active_runs WHERE id = ?', b.assignment);
+  if (!a) {
+    const past = await one(env, 'SELECT id, state FROM recent_runs WHERE id = ? ORDER BY seq DESC LIMIT 1', b.assignment);
+    return past ? json({ error: 'assignment is not live' }, 409) : json({ error: 'unknown assignment' }, 404);
+  }
   const repo = String(claims.repository || '').toLowerCase();
   const ref = String(claims.workflow_ref || '').toLowerCase();
   if (repo !== String(a.repo).toLowerCase()) return json({ error: 'wrong repository' }, 403);
   if (!ref.startsWith(`${repo}/${WORKFLOW_PATH}@`)) return json({ error: 'wrong workflow' }, 403);
   if (claims.runner_environment !== 'github-hosted') return json({ error: 'runner is not github-hosted' }, 403);
   if (!LIVE.includes(a.state)) return json({ error: 'assignment is not live' }, 409);
-  const used = await exec(env, 'UPDATE assignments SET requests = requests + 1 WHERE id = ? AND requests < ?', a.id, MAX_REQUESTS_PER_ASSIGNMENT);
+  const used = await exec(env, 'UPDATE active_runs SET requests = requests + 1 WHERE id = ? AND requests < ?', a.id, MAX_REQUESTS_PER_ASSIGNMENT);
   if (!used.meta?.changes) return json({ error: 'rate limit' }, 429);
 
   const t = iso(now(env));
@@ -1796,9 +1979,9 @@ async function progress(request, env) {
   const num = x => (typeof x === 'number' && Number.isFinite(x) && x >= 0 ? x : null);
   const int0 = x => (typeof x === 'number' && Number.isFinite(x) && x >= 0 ? Math.floor(x) : 0);
   if (b.event === 'built') {
-    await exec(env, `UPDATE assignments SET state = 'running' WHERE id = ? AND state = 'dispatched'`, a.id);
+    await exec(env, `UPDATE active_runs SET state = 'running' WHERE id = ? AND state = 'dispatched'`, a.id);
   } else if (b.event === 'vm_done') {
-    await exec(env, `UPDATE assignments SET
+    await exec(env, `UPDATE active_runs SET
         vms_done = COALESCE(vms_done, 0) + 1,
         tasks_done = COALESCE(tasks_done, 0) + ?,
         nodes_done = COALESCE(nodes_done, 0) + ?,
@@ -1860,8 +2043,13 @@ async function collected(request, env, ctx) {
   let b;
   try { b = JSON.parse(await request.text()); } catch { return json({ error: 'bad json' }, 400); }
   if (!b || !ID_RE.test(String(b.assignment))) return json({ error: 'bad assignment' }, 400);
-  const a = await one(env, 'SELECT * FROM assignments WHERE id = ?', b.assignment);
-  if (!a) return json({ error: 'unknown assignment' }, 404);
+  const a = await one(env, 'SELECT * FROM active_runs WHERE id = ?', b.assignment);
+  if (!a) {
+    const past = await one(env, 'SELECT id, campaign, state FROM recent_runs WHERE id = ? ORDER BY seq DESC LIMIT 1', b.assignment);
+    if (!past) return json({ error: 'unknown assignment' }, 404);
+    if (Number.isInteger(b.conflicts) && b.conflicts > 0) await noteConflicts(env, past.campaign, b.conflicts, await getSettings(env));
+    return json({ ok: true, ignored: `assignment is ${past.state}` });
+  }
   if (Number.isInteger(b.conflicts) && b.conflicts > 0) await noteConflicts(env, a.campaign, b.conflicts, await getSettings(env));
   if (!LIVE.includes(a.state)) return json({ ok: true, ignored: `assignment is ${a.state}` });
   const list = x => (Array.isArray(x) ? x.filter(Number.isInteger) : []);
@@ -1881,15 +2069,15 @@ async function collected(request, env, ctx) {
     const rawWus = JSON.parse(a.wus || '[]');
     const isRangeAsg = Array.isArray(rawWus) && rawWus.some(x => typeof x === 'string' && x.includes(':'));
     if (isRangeAsg) {
+      const extra = [];
       if (rangesAcc.length) {
         const setKey = `accepted_ranges:${a.campaign}`;
         const curSet = await getSettings(env);
         let prev = [];
         try { prev = parseRanges(JSON.parse(curSet[setKey] || '[]')); } catch { prev = []; }
         const merged = parseRanges([...prev, ...rangesAcc]);
-        await setSetting(env, setKey, JSON.stringify(merged));
+        extra.push(kvUpsertStmt(env, setKey, JSON.stringify(merged)));
       }
-      const extra = [];
       try {
         const forkRow = await one(env, 'SELECT ewma_campaign, ewma_tasks_ch, ewma_mnodes_cs, ewma_cv, ewma_eff, ewma_samples FROM forks WHERE lower(repo) = lower(?)', a.repo);
         if (forkRow) {
@@ -1916,33 +2104,42 @@ async function collected(request, env, ctx) {
           }
         }
       } catch { /* never fail /collected on EWMA update error */ }
-      await finish(env, a.id, 'done', outcome, extra);
+      await finish(env, a, 'done', outcome, extra);
       await log(env, 'collected', `${a.repo}: ${tasksAcc.toLocaleString()} task(s) recorded across ${rangesAcc.length} range(s)`);
     } else {
       const mine = new Set(rawWus);
       outcome.wus_accepted = outcome.wus_accepted.filter(w => mine.has(w));
-      await finish(env, a.id, 'done', outcome,
-        outcome.wus_accepted.map(w => q(env, 'INSERT OR IGNORE INTO accepted (campaign, wu) VALUES (?, ?)', a.campaign, w)));
+      const extra = [];
+      if (outcome.wus_accepted.length) {
+        const accKey = `accepted_wus:${a.campaign}`;
+        const curRow = await one(env, 'SELECT v FROM kv WHERE k = ?', accKey);
+        let prev = [];
+        try { prev = JSON.parse(curRow?.v || '[]'); if (!Array.isArray(prev)) prev = []; } catch { prev = []; }
+        const merged = [...new Set([...prev, ...outcome.wus_accepted])].sort((x, y) => x - y);
+        extra.push(kvUpsertStmt(env, accKey, JSON.stringify(merged)));
+      }
+      await finish(env, a, 'done', outcome, extra);
       await log(env, 'collected', `${a.repo}: ${outcome.wus_accepted.length} work unit(s) recorded, ${outcome.wus_unfinished.length} unfinished`);
     }
   } else if (b.status === 'witness') {
-    await setSetting(env, 'paused', '1');
-    await finish(env, a.id, 'done', outcome);
+    await finish(env, a, 'done', outcome, [kvUpsertStmt(env, 'paused', '1')]);
     const msg = `WITNESS QUARANTINED from ${a.repo} (assignment ${a.id.slice(0, 8)}): ${outcome.reason || 'ok=false reported'}`;
     await log(env, 'witness', msg);
     try { await alert(env, 'witness', msg, true); } catch { /* never fail /collected on alert error */ }
   } else if (b.status === 'error' && b.kind === 'stale') {
-    await finish(env, a.id, 'failed', outcome);
-    await exec(env, `UPDATE forks SET state = 'needs_sync', suspended_reason = ?, updated = ? WHERE lower(repo) = lower(?) AND state IN ('active', 'paused', 'needs_sync')`,
-      'out of date: press "Sync fork" on GitHub', iso(now(env)), a.repo);
+    await finish(env, a, 'failed', outcome, [
+      q(env, `UPDATE forks SET state = 'needs_sync', suspended_reason = ?, updated = ? WHERE lower(repo) = lower(?) AND state IN ('active', 'paused', 'needs_sync')`,
+        'out of date: press "Sync fork" on GitHub', iso(now(env)), a.repo),
+    ]);
     await log(env, 'needs_sync', `${a.repo}: the signed commit is not between min_commit and main (${outcome.reason.slice(0, 120)})`);
   } else if (b.status === 'refused') {
-    await finish(env, a.id, 'failed', outcome);
-    await exec(env, `UPDATE forks SET state = 'suspended', suspended_reason = ?, updated = ? WHERE lower(repo) = lower(?)`,
-      outcome.reason || 'result refused', iso(now(env)), a.repo);
+    await finish(env, a, 'failed', outcome, [
+      q(env, `UPDATE forks SET state = 'suspended', suspended_reason = ?, updated = ? WHERE lower(repo) = lower(?)`,
+        outcome.reason || 'result refused', iso(now(env)), a.repo),
+    ]);
     await log(env, 'refused', `${a.repo}: ${outcome.reason}`);
   } else {
-    await finish(env, a.id, 'failed', outcome);
+    await finish(env, a, 'failed', outcome);
     await log(env, 'error', `${a.repo}: collection failed (${outcome.reason})`);
   }
   try { await drainCollectQueue(env); } catch { /* retried on next unstick/cron */ }
@@ -1958,11 +2155,13 @@ const iso = __m_lib_util.iso;
 const now = __m_lib_util.now;
 const DEFAULT_INTERVAL_MIN = __m_infra_db.DEFAULT_INTERVAL_MIN;
 const LIVE = __m_infra_db.LIVE;
-const LIVE_SQL = __m_infra_db.LIVE_SQL;
 const campaignUrls = __m_infra_db.campaignUrls;
+const getEvents = __m_infra_db.getEvents;
 const getSettings = __m_infra_db.getSettings;
-const one = __m_infra_db.one;
+const isRangeWus = __m_infra_db.isRangeWus;
+const q = __m_infra_db.q;
 const rows = __m_infra_db.rows;
+const runBatch = __m_infra_db.runBatch;
 const getJson = __m_infra_github.getJson;
 // Public GET /status, /badge/<owner>.svg, leaderboard, and campaign metadata caching (Layer 3).
 
@@ -2025,12 +2224,20 @@ function buildLeaderboard(st, liveRows = []) {
   }).sort((a, b) => b.tasks - a.tasks || b.nodes - a.nodes || a.owner.localeCompare(b.owner));
 }
 
-async function pace(env, totals) {
+async function pace(env, totals, recentList = null) {
   const since = iso(now(env) - 24 * 3600 * 1000);
-  const r = totals?.mode === 'range'
-    ? await one(env, `SELECT COALESCE(SUM(COALESCE(CAST(json_extract(outcome, '$.tasks_accepted') AS INTEGER), tasks_done, 0)), 0) AS n FROM assignments WHERE state = 'done' AND finished > ?`, since)
-    : await one(env, `SELECT COALESCE(SUM(json_array_length(wus)), 0) AS n FROM assignments WHERE state = 'done' AND finished > ?`, since);
-  const perDay = r?.n || 0;
+  const recent = recentList ?? await rows(env, `SELECT wus, state, outcome, tasks_done, finished FROM recent_runs ORDER BY seq DESC LIMIT 100`);
+  let perDay = 0;
+  for (const r of recent) {
+    if (r.state !== 'done' || !r.finished || r.finished <= since) continue;
+    if (totals?.mode === 'range') {
+      let ta = null;
+      try { const o = JSON.parse(r.outcome || '{}'); if (Number.isFinite(Number(o.tasks_accepted))) ta = Number(o.tasks_accepted); } catch {}
+      perDay += ta ?? (Number(r.tasks_done) || 0);
+    } else {
+      try { perDay += JSON.parse(r.wus || '[]').length; } catch {}
+    }
+  }
   const left = totals && Number.isFinite(totals.n_wus) ? Math.max(0, totals.n_wus - (totals.accepted || 0)) : null;
   return { wus_per_day: perDay, eta_hours: perDay && left !== null ? Math.round((left / perDay) * 24 * 10) / 10 : null };
 }
@@ -2054,43 +2261,49 @@ async function campaignInfo(env, set) {
 }
 
 async function status(env) {
-  const forks = await rows(env, `SELECT owner, repo, state, suspended_reason FROM forks WHERE state != 'removed' ORDER BY owner`);
-  const as = await rows(env, `SELECT id, campaign, repo, wus, state, created, deadline, run_id, finished,
-                                     COALESCE(vms_done, 0) AS vms_done, COALESCE(tasks_done, 0) AS tasks_done,
-                                     COALESCE(nodes_done, 0) AS nodes_done, COALESCE(cpu_secs, 0) AS cpu_secs
-                              FROM assignments
-                              WHERE state IN (${LIVE_SQL})
-                                 OR id IN (SELECT id FROM assignments WHERE state NOT IN (${LIVE_SQL}) ORDER BY created DESC LIMIT ?)
-                              ORDER BY created DESC`, FINISHED_SHOWN);
-  const liveRows = as.filter(a => LIVE.includes(a.state));
-  const liveIds = liveRows.map(a => a.id);
-  const liveIdsJson = JSON.stringify(liveIds);
-  const partRows = liveIds.length
+  const [forksRes, activeRes, recentRes, kvRes] = await runBatch(env, [
+    q(env, `SELECT owner, repo, state, suspended_reason FROM forks WHERE state != 'removed' ORDER BY owner`),
+    q(env, `SELECT id, campaign, repo, wus, state, created, deadline, run_id,
+                   COALESCE(vms_done, 0) AS vms_done, COALESCE(tasks_done, 0) AS tasks_done,
+                   COALESCE(nodes_done, 0) AS nodes_done, COALESCE(cpu_secs, 0) AS cpu_secs
+            FROM active_runs ORDER BY created DESC`),
+    q(env, `SELECT id, campaign, repo, wus, state, outcome, run_id, tasks_done, created, finished
+            FROM recent_runs ORDER BY seq DESC LIMIT 100`),
+    q(env, `SELECT k, v FROM kv`),
+  ]);
+  const forks = forksRes?.results || [];
+  const liveRows = activeRes?.results || [];
+  const allRecent = recentRes?.results || [];
+  const recentRows = allRecent.slice(0, FINISHED_SHOWN);
+  const set = Object.fromEntries((kvRes?.results || []).map(r => [r.k, r.v]));
+
+  const wuLiveIds = liveRows.filter(a => !isRangeWus(a.wus)).map(a => a.id);
+  const partRows = wuLiveIds.length
     ? await rows(env, `SELECT assignment, R, state, seconds, nodes, updated FROM progress
-                       WHERE assignment IN (SELECT value FROM json_each(?)) ORDER BY R`, liveIdsJson)
+                       WHERE assignment IN (SELECT value FROM json_each(?)) ORDER BY R`, JSON.stringify(wuLiveIds))
     : [];
-  const jobRows = liveIds.length
-    ? await rows(env, `SELECT assignment, status, COUNT(*) AS n FROM jobs
-                       WHERE assignment IN (SELECT value FROM json_each(?)) GROUP BY assignment, status`, liveIdsJson)
-    : [];
-  const partsOfId = new Map(), jobsOfId = new Map();
+  const partsOfId = new Map();
   for (const p of partRows) {
     if (!partsOfId.has(p.assignment)) partsOfId.set(p.assignment, {});
     partsOfId.get(p.assignment)[p.R] = { state: p.state, seconds: p.seconds, nodes: p.nodes, since: p.updated };
   }
-  for (const j of jobRows) {
-    if (!jobsOfId.has(j.assignment)) jobsOfId.set(j.assignment, { queued: 0, in_progress: 0, completed: 0 });
-    jobsOfId.get(j.assignment)[j.status] = j.n;
-  }
-  const out = as.map(a => ({
+
+  const combined = [
+    ...liveRows,
+    ...recentRows.map(r => ({
+      ...r, deadline: null, vms_done: 0, nodes_done: 0, cpu_secs: 0,
+    })),
+  ].sort((a, b) => String(b.created || '').localeCompare(String(a.created || '')));
+
+  const out = combined.map(a => ({
     id: a.id, owner: a.repo.split('/')[0], repo: a.repo, campaign: a.campaign, run_id: a.run_id || null,
     wus: JSON.parse(a.wus), state: a.state, created: a.created, deadline: a.deadline, finished: a.finished || null,
-    vms_done: a.vms_done, tasks_done: a.tasks_done, nodes_done: a.nodes_done, cpu_secs: a.cpu_secs,
-    parts: partsOfId.get(a.id) || {}, jobs: jobsOfId.get(a.id) || { queued: 0, in_progress: 0, completed: 0 },
+    vms_done: a.vms_done || 0, tasks_done: a.tasks_done || 0, nodes_done: a.nodes_done || 0, cpu_secs: a.cpu_secs || 0,
+    parts: partsOfId.get(a.id) || {}, jobs: { queued: 0, in_progress: 0, completed: 0 },
   }));
-  const events = await rows(env, 'SELECT t, kind, detail FROM events ORDER BY rowid DESC LIMIT 40');
+  const events = await getEvents(env, 40, set);
+
   let campaign = null, progressTotals = null, leaderboard = [];
-  const set = await getSettings(env);
   try {
     const s = await getJson(campaignUrls(env, set).statusUrl, env);
     campaign = s.campaign || null;
@@ -2114,7 +2327,7 @@ async function status(env) {
       parts_running: live.reduce((n, a) => n + Object.values(a.parts).filter(p => p.state === 'running').length, 0),
       parts_done: count('done'),
       campaign: progressTotals,
-      ...(await pace(env, progressTotals)),
+      ...(await pace(env, progressTotals, allRecent)),
       every_min: Math.max(5, Number(set.interval_min) || DEFAULT_INTERVAL_MIN),
       paused: set.paused === '1',
     },
@@ -2144,7 +2357,7 @@ async function badge(env, owner) {
 
 async function cachedStatus(request, env, ctx) {
   const t = now(env);
-  const headers = { ...CORS, 'Cache-Control': `public, max-age=${STATUS_CACHE_S}, s-maxage=120, stale-while-revalidate=300` };
+  const headers = { ...CORS, 'Cache-Control': `public, max-age=${STATUS_CACHE_S}, s-maxage=120, stale-while-revalidate=600` };
   if (statusMemo && statusMemo.db === env.DB && t - statusMemo.t < STATUS_CACHE_S * 1000) {
     return new Response(statusMemo.body, { status: 200, headers: { 'Content-Type': 'application/json', ...headers } });
   }
@@ -2176,7 +2389,7 @@ const ownToken = __m_infra_github.ownToken;
 
 
 
-const TABLES = ['forks', 'assignments', 'live_wus', 'accepted', 'collecting', 'progress', 'jobs', 'events', 'settings'];
+const TABLES = ['forks', 'active_runs', 'recent_runs', 'kv'];
 
 async function selfCheck(env, origin) {
   const out = [];
@@ -2274,7 +2487,7 @@ async function selfCheck(env, origin) {
   const tnow = env.CLOCK ? env.CLOCK() : Date.now();
   add(2, 'Scheduler', set.paused === '1' ? null : !!lastPass && tnow - age < (every + 10) * 60 * 1000,
     set.paused === '1' ? 'paused on this page' : lastPass ? `last pass ${lastPass}` : 'no pass yet',
-    'Add the cron trigger */5 * * * * (Settings > Triggers), or press "Run the scheduler now".');
+    'Add the cron trigger */15 * * * * (Settings > Triggers), or press "Run the scheduler now".');
   add(6, 'Alerts', env.ALERT_WEBHOOK ? true : null, env.ALERT_WEBHOOK ? 'ALERT_WEBHOOK is set; use "Send a test alert"' : 'no ALERT_WEBHOOK: problems show only on this page');
   const fk = await rows(env, `SELECT state, COUNT(*) AS n FROM forks GROUP BY state`);
   const nActive = fk.find(x => x.state === 'active')?.n || 0;
@@ -2298,8 +2511,11 @@ const HARD_MAX_PARTS_PER_RUN = __m_lib_sizing.HARD_MAX_PARTS_PER_RUN;
 const estimateAssignmentWus = __m_lib_sizing.estimateAssignmentWus;
 const LIVE = __m_infra_db.LIVE;
 const campaignUrls = __m_infra_db.campaignUrls;
-const getSettings = __m_infra_db.getSettings;
+const getEvents = __m_infra_db.getEvents;
+const isRangeWus = __m_infra_db.isRangeWus;
+const q = __m_infra_db.q;
 const rows = __m_infra_db.rows;
+const runBatch = __m_infra_db.runBatch;
 const setSetting = __m_infra_db.setSetting;
 const getJson = __m_infra_github.getJson;
 const gh = __m_infra_github.gh;
@@ -2392,16 +2608,29 @@ async function fetchCiRuns(env) {
 }
 
 async function state(env) {
-  const set = await getSettings(env);
   const t = now(env);
   const dayAgo = iso(t - 24 * 3600 * 1000);
   const weekAgo = iso(t - 7 * 24 * 3600 * 1000);
-  const rawForks = await rows(env, `SELECT installation_id, repo, state, suspended_reason, budget_runs_per_day, updated
-      FROM forks WHERE state != 'removed' ORDER BY repo`);
-  const recentAsg = await rows(env, `SELECT id, repo, campaign, wus, state, created, deadline, run_id, outcome, finished,
-      COALESCE(vms_done, 0) AS vms_done, COALESCE(tasks_done, 0) AS tasks_done,
-      COALESCE(nodes_done, 0) AS nodes_done, COALESCE(cpu_secs, 0) AS cpu_secs
-      FROM assignments ORDER BY created DESC LIMIT 100`);
+  const [kvRes, forksRes, activeRes, recentRes] = await runBatch(env, [
+    q(env, `SELECT k, v FROM kv`),
+    q(env, `SELECT installation_id, repo, state, suspended_reason, budget_runs_per_day, updated, last_dispatched, fail_24h
+            FROM forks WHERE state != 'removed' ORDER BY repo`),
+    q(env, `SELECT id, repo, campaign, wus, state, created, deadline, run_id,
+                   COALESCE(vms_done, 0) AS vms_done, COALESCE(tasks_done, 0) AS tasks_done,
+                   COALESCE(nodes_done, 0) AS nodes_done, COALESCE(cpu_secs, 0) AS cpu_secs
+            FROM active_runs ORDER BY created DESC`),
+    q(env, `SELECT id, repo, campaign, wus, state, created, run_id, outcome, finished, tasks_done
+            FROM recent_runs ORDER BY seq DESC LIMIT 100`),
+  ]);
+  const set = Object.fromEntries((kvRes?.results || []).map(r => [r.k, r.v]));
+  const rawForks = forksRes?.results || [];
+  const activeRuns = activeRes?.results || [];
+  const recentRuns = (recentRes?.results || []).map(r => ({
+    ...r, deadline: null, vms_done: 0, nodes_done: 0, cpu_secs: 0,
+  }));
+  const recentAsg = [...activeRuns, ...recentRuns]
+    .sort((a, b) => String(b.created || '').localeCompare(String(a.created || '')))
+    .slice(0, 100);
   const assignments = recentAsg.slice(0, 40);
   const statsByRepo = new Map();
   let wus24h = 0;
@@ -2445,8 +2674,8 @@ async function state(env) {
       last_state,
     };
   });
-  const events = await rows(env, 'SELECT t, kind, detail FROM events ORDER BY rowid DESC LIMIT 50');
-  const liveAssignments = assignments.filter(a => LIVE.includes(a.state));
+  const events = await getEvents(env, 50, set);
+  const liveAssignments = activeRuns;
   let pace = null;
   let sizing = null;
   let activeCamp = null;
@@ -2517,12 +2746,15 @@ async function state(env) {
   if (liveIds.length) {
     const campWuSize = Number(activeCamp?.wu_size) >= 1 ? Number(activeCamp.wu_size) : 0;
     const campM = Number(activeCamp?.M) >= 1 ? Number(activeCamp.M) : 0;
-    const placeholders = liveIds.map(() => '?').join(',');
+    const wuLiveIds = liveAssignments.filter(a => !isRangeWus(a.wus)).map(a => a.id);
     const progMap = new Map();
-    for (const row of await rows(env, `SELECT assignment, COUNT(*) AS total_parts,
-        SUM(CASE WHEN state = 'done' THEN 1 ELSE 0 END) AS done_parts
-        FROM progress WHERE assignment IN (${placeholders}) GROUP BY assignment`, ...liveIds)) {
-      progMap.set(row.assignment, { total_parts: Number(row.total_parts) || 0, done_parts: Number(row.done_parts) || 0 });
+    if (wuLiveIds.length) {
+      const placeholders = wuLiveIds.map(() => '?').join(',');
+      for (const row of await rows(env, `SELECT assignment, COUNT(*) AS total_parts,
+          SUM(CASE WHEN state = 'done' THEN 1 ELSE 0 END) AS done_parts
+          FROM progress WHERE assignment IN (${placeholders}) GROUP BY assignment`, ...wuLiveIds)) {
+        progMap.set(row.assignment, { total_parts: Number(row.total_parts) || 0, done_parts: Number(row.done_parts) || 0 });
+      }
     }
     for (const a of liveAssignments) {
       const pRow = progMap.get(a.id) || { total_parts: 0, done_parts: 0 };
@@ -2760,13 +2992,14 @@ async function command(env, who, body) {
     }
     case 'assignment': {
       if (!ID_RE.test(body.id || '')) return { error: 'bad assignment id' };
-      const a = await one(env, 'SELECT id, campaign, repo, state, run_id, wus FROM assignments WHERE id = ?', body.id);
+      const a = await one(env, 'SELECT id, campaign, repo, state, run_id, wus, created, tasks_done FROM active_runs WHERE id = ?', body.id)
+        ?? await one(env, 'SELECT id, campaign, repo, state, run_id, wus, created, tasks_done FROM recent_runs WHERE id = ? ORDER BY seq DESC LIMIT 1', body.id);
       if (!a) return { error: 'no such assignment' };
       const f = await one(env, 'SELECT installation_id FROM forks WHERE lower(repo) = lower(?)', a.repo);
       if (body.action === 'cancel') {
         if (!LIVE.includes(a.state)) return { error: `the assignment is ${a.state}` };
         if (a.run_id && f) { try { await gh('POST', `/repos/${a.repo}/actions/runs/${a.run_id}/cancel`, await installationToken(env, f.installation_id)); } catch { /* gone */ } }
-        await finish(env, a.id, 'failed', { reason: 'cancelled by the operator' });
+        await finish(env, a, 'failed', { reason: 'cancelled by the operator' });
         await say(`cancelled assignment ${a.id.slice(0, 8)} of ${a.repo}`);
         return { ok: true };
       }
@@ -2868,7 +3101,7 @@ async function command(env, who, body) {
     }
     case 'cancel-all': {
       await setSetting(env, 'paused', '1');
-      const live = await rows(env, `SELECT id, repo, run_id, state FROM assignments WHERE state IN ('dispatched', 'running', 'collecting')`);
+      const live = await rows(env, `SELECT * FROM active_runs`);
       let cancelled = 0;
       for (const a of live) {
         if (a.run_id) {
@@ -2877,7 +3110,7 @@ async function command(env, who, body) {
             if (f) await gh('POST', `/repos/${a.repo}/actions/runs/${a.run_id}/cancel`, await installationToken(env, f.installation_id));
           } catch { /* dead/deleted fork must not block cancelling the rest */ }
         }
-        await finish(env, a.id, 'failed', { reason: 'cancelled by operator (cancel all)' });
+        await finish(env, a, 'failed', { reason: 'cancelled by operator (cancel all)' });
         cancelled++;
       }
       await say(`cancel-all: paused scheduler and cancelled ${cancelled} active assignment(s)`);
@@ -3045,8 +3278,8 @@ tbody tr:hover{background:var(--sub)}
       <span class="pill mute" id="who">…</span>
     </div>
     <div class="top-actions">
-      <button id="autotog" class="sm active-toggle" title="Toggle 30-second auto-refresh while tab is visible">
-        <span class="dot live" id="livedot"></span><span id="autotxt">Auto-refresh (30s)</span>
+      <button id="autotog" class="sm active-toggle" title="Toggle 60-second auto-refresh while tab is visible">
+        <span class="dot live" id="livedot"></span><span id="autotxt">Auto-refresh (60s)</span>
       </button>
       <span class="mute" style="font-size:12px" id="lastupd">—</span>
       <button id="refreshbtn" class="sm">Refresh</button>
@@ -3374,7 +3607,7 @@ let lastRefreshAt = 0;
 let autoOn = true;
 let schedPaused = false;
 let qsPreset = { id: 'N36', N: 36, P: 0, wu_size: 8, assignment_wus: 10 };
-const AUTO_MS = 30000;
+const AUTO_MS = 60000;
 
 const curTargetCamp = () => $('cfcamp').value || savedCampaign || $('campaign').value;
 function campaignCmd(spec, text, btn) {
@@ -3929,7 +4162,7 @@ $('autotog').onclick = () => {
   autoOn = !autoOn;
   $('autotog').className = 'sm' + (autoOn ? ' active-toggle' : '');
   $('livedot').className = 'dot' + (autoOn ? ' live' : '');
-  $('autotxt').textContent = autoOn ? 'Auto-refresh (30s)' : 'Auto-refresh off';
+  $('autotxt').textContent = autoOn ? 'Auto-refresh (60s)' : 'Auto-refresh off';
 };
 $('refreshbtn').onclick = async () => {
   $('refreshbtn').disabled = true;
@@ -3973,7 +4206,10 @@ $('newdry').onclick = () => campaignCmd({
 updateStartLabel();
 checks();
 refresh();
-setInterval(() => { if (autoOn && !document.hidden) refresh(); }, AUTO_MS);
+setInterval(() => { if (autoOn && document.visibilityState === 'visible') refresh(); }, AUTO_MS);
+document.addEventListener('visibilitychange', () => {
+  if (autoOn && document.visibilityState === 'visible' && Date.now() - lastRefreshAt >= AUTO_MS) refresh();
+});
 setInterval(updateLastUpdated, 1000);
 </script></body></html>`;
 return { PAGE: PAGE };
@@ -4108,7 +4344,6 @@ return { resetAdminCaches: resetAdminCaches, admin: admin };
 const __m_worker = (() => {
 const CORS = __m_lib_util.CORS;
 const json = __m_lib_util.json;
-const ensureIndexes = __m_infra_db.ensureIndexes;
 const resetDbCaches = __m_infra_db.resetDbCaches;
 const resetGithubCaches = __m_infra_github.resetGithubCaches;
 const resetAuthCaches = __m_infra_auth.resetAuthCaches;
@@ -4158,7 +4393,6 @@ const __default = {
     try {
       if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
       if (pathname === '/admin' || pathname.startsWith('/admin/')) {
-        await ensureIndexes(env);
         return await admin(request, env);
       }
       if (pathname === '/status' && request.method === 'GET') {
@@ -4167,7 +4401,7 @@ const __default = {
       const b = /^\/badge\/([A-Za-z0-9-]{1,39})\.svg$/.exec(pathname);
       if (b && request.method === 'GET') return await badge(env, b[1]);
       if (request.method !== 'POST') return json({ error: 'not found' }, 404);
-      if (pathname === '/webhook') { await ensureIndexes(env); return await webhook(request, env, ctx); }
+      if (pathname === '/webhook') return await webhook(request, env, ctx);
       if (pathname === '/progress') return await progress(request, env);
       if (pathname === '/collected') return await collected(request, env, ctx);
       return json({ error: 'not found' }, 404);
@@ -4178,8 +4412,6 @@ const __default = {
   },
   async scheduled(_event, env, ctx) {
     ctx.waitUntil((async () => {
-      await ensureIndexes(env);
-      try { await prune(env); } catch (e) { console.error('prune failed:', e && e.message); }
       await schedule(env, { cron: true });
     })());
   },

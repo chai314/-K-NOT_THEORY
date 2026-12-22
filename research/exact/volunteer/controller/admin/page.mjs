@@ -145,8 +145,8 @@ tbody tr:hover{background:var(--sub)}
       <span class="pill mute" id="who">…</span>
     </div>
     <div class="top-actions">
-      <button id="autotog" class="sm active-toggle" title="Toggle 30-second auto-refresh while tab is visible">
-        <span class="dot live" id="livedot"></span><span id="autotxt">Auto-refresh (30s)</span>
+      <button id="autotog" class="sm active-toggle" title="Toggle 60-second auto-refresh while tab is visible">
+        <span class="dot live" id="livedot"></span><span id="autotxt">Auto-refresh (60s)</span>
       </button>
       <span class="mute" style="font-size:12px" id="lastupd">—</span>
       <button id="refreshbtn" class="sm">Refresh</button>
@@ -474,7 +474,7 @@ let lastRefreshAt = 0;
 let autoOn = true;
 let schedPaused = false;
 let qsPreset = { id: 'N36', N: 36, P: 0, wu_size: 8, assignment_wus: 10 };
-const AUTO_MS = 30000;
+const AUTO_MS = 60000;
 
 const curTargetCamp = () => $('cfcamp').value || savedCampaign || $('campaign').value;
 function campaignCmd(spec, text, btn) {
@@ -1029,7 +1029,7 @@ $('autotog').onclick = () => {
   autoOn = !autoOn;
   $('autotog').className = 'sm' + (autoOn ? ' active-toggle' : '');
   $('livedot').className = 'dot' + (autoOn ? ' live' : '');
-  $('autotxt').textContent = autoOn ? 'Auto-refresh (30s)' : 'Auto-refresh off';
+  $('autotxt').textContent = autoOn ? 'Auto-refresh (60s)' : 'Auto-refresh off';
 };
 $('refreshbtn').onclick = async () => {
   $('refreshbtn').disabled = true;
@@ -1073,6 +1073,9 @@ $('newdry').onclick = () => campaignCmd({
 updateStartLabel();
 checks();
 refresh();
-setInterval(() => { if (autoOn && !document.hidden) refresh(); }, AUTO_MS);
+setInterval(() => { if (autoOn && document.visibilityState === 'visible') refresh(); }, AUTO_MS);
+document.addEventListener('visibilitychange', () => {
+  if (autoOn && document.visibilityState === 'visible' && Date.now() - lastRefreshAt >= AUTO_MS) refresh();
+});
 setInterval(updateLastUpdated, 1000);
 </script></body></html>`;

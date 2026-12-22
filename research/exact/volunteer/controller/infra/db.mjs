@@ -1,4 +1,4 @@
-// D1 database helpers, settings, event logging, alerts, and assignment completion (Layer 2).
+// D1 v2 database helpers, KV settings, 50-item events ring, alerts, and atomic run completion (Layer 2).
 
 import { CAMPAIGN_ID_RE, iso, now } from '../lib/util.mjs';
 
@@ -8,6 +8,9 @@ export const MAX_DEADLINE_HOURS = 24;
 export const DEFAULT_INTERVAL_MIN = 5;
 export const PRUNE_AFTER_MS = 6 * 3600 * 1000;
 export const PRUNE_EVERY_MS = 6 * 3600 * 1000;
+export const RECENT_RUNS_LIMIT = 100;
+export const EVENTS_RING_LIMIT = 50;
+export const SCAN_WARN_THRESHOLD = 500;
 export const ALERT_KINDS = new Set(['error', 'expired', 'paused', 'refused', 'needs_sync', 'campaign_done', 'witness', 'test']);
 export const ALERT_GAP_MS = 15 * 60 * 1000;
 
@@ -15,73 +18,82 @@ export const q = (env, sql, ...args) => env.DB.prepare(sql).bind(...args);
 export const one = (env, sql, ...args) => q(env, sql, ...args).first();
 export const rows = async (env, sql, ...args) => {
   const res = await q(env, sql, ...args).all();
-  if (res?.meta?.rows_read > 500) {
+  if (res?.meta?.rows_read > SCAN_WARN_THRESHOLD) {
     console.warn(`D1 high scan: ${res.meta.rows_read} rows_read on ${String(sql).slice(0, 100)}`);
   }
   return res.results || [];
 };
 export const exec = (env, sql, ...args) => q(env, sql, ...args).run();
 
-let indexedDbs = new WeakSet();
-
-export function resetDbCaches() {
-  indexedDbs = new WeakSet();
+export async function runBatch(env, stmts, onWarn) {
+  const results = await env.DB.batch(stmts);
+  for (const r of results) {
+    if (r?.meta?.rows_read > SCAN_WARN_THRESHOLD) {
+      const msg = `D1 high scan: ${r.meta.rows_read} rows_read`;
+      console.warn(msg);
+      if (onWarn) onWarn(msg);
+    }
+  }
+  return results;
 }
 
-/** Ensure secondary indexes and range-counter columns exist once per isolate (idempotent). */
-export async function ensureIndexes(env) {
-  if (!env?.DB || typeof env.DB.batch !== 'function' || indexedDbs.has(env.DB)) return;
-  let ok = true;
-  try {
-    await env.DB.batch([
-      q(env, 'CREATE INDEX IF NOT EXISTS idx_assignments_campaign_created ON assignments(campaign, created DESC)'),
-      q(env, 'CREATE INDEX IF NOT EXISTS idx_assignments_campaign_state ON assignments(campaign, state)'),
-      q(env, 'CREATE INDEX IF NOT EXISTS idx_assignments_created ON assignments(created DESC)'),
-      q(env, 'CREATE INDEX IF NOT EXISTS idx_assignments_repo_created ON assignments(repo, created DESC)'),
-      q(env, 'CREATE INDEX IF NOT EXISTS idx_assignments_state_created ON assignments(state, created)'),
-      q(env, 'CREATE INDEX IF NOT EXISTS idx_assignments_state_finished ON assignments(state, finished)'),
-      q(env, 'CREATE INDEX IF NOT EXISTS idx_assignments_run_id ON assignments(run_id)'),
-      q(env, 'CREATE INDEX IF NOT EXISTS idx_live_wus_assignment ON live_wus(assignment)'),
-      q(env, 'DROP INDEX IF EXISTS idx_progress_state_updated'),
-      q(env, 'CREATE INDEX IF NOT EXISTS idx_progress_asg_state ON progress(assignment, state)'),
-      q(env, 'CREATE INDEX IF NOT EXISTS idx_forks_state ON forks(state)'),
-    ]);
-  } catch { ok = false; }
-  for (const col of [
-    'vms_done INTEGER DEFAULT 0',
-    'tasks_done INTEGER DEFAULT 0',
-    'nodes_done INTEGER DEFAULT 0',
-    'cpu_secs INTEGER DEFAULT 0',
-  ]) {
-    try { await exec(env, `ALTER TABLE assignments ADD COLUMN ${col}`); }
-    catch (e) {
-      if (!/duplicate column/i.test(String(e?.message || e))) ok = false;
-    }
-  }
-  for (const col of [
-    'ewma_campaign TEXT',
-    'ewma_tasks_ch REAL',
-    'ewma_mnodes_cs REAL',
-    'ewma_cv REAL',
-    'ewma_eff REAL',
-    'ewma_samples INTEGER DEFAULT 0',
-  ]) {
-    try { await exec(env, `ALTER TABLE forks ADD COLUMN ${col}`); }
-    catch (e) {
-      if (!/duplicate column/i.test(String(e?.message || e))) ok = false;
-    }
-  }
-  if (ok) indexedDbs.add(env.DB);
+export function resetDbCaches() {
+  // No runtime DDL cache in D1 v2; schema is applied at deploy time.
+}
+
+/** No-op in D1 v2: schema and indexes are applied at deploy time via schema.sql (0 cold-start DDL queries). */
+export async function ensureIndexes(_env) {
+  return;
+}
+
+/** Load entire scheduling state in 1 round-trip (<= 2F + 15 rows read forever). */
+export async function loadScheduleSnapshot(env) {
+  const [kvRes, activeRes, forksRes] = await runBatch(env, [
+    q(env, 'SELECT k, v FROM kv'),
+    q(env, 'SELECT * FROM active_runs'),
+    q(env, 'SELECT * FROM forks'),
+  ]);
+  const kv = Object.fromEntries((kvRes?.results || []).map(r => [r.k, r.v]));
+  return { kv, active: activeRes?.results || [], forks: forksRes?.results || [] };
 }
 
 export async function getSettings(env) {
-  try { return Object.fromEntries((await rows(env, 'SELECT k, v FROM settings')).map(r => [r.k, r.v])); }
+  try { return Object.fromEntries((await rows(env, 'SELECT k, v FROM kv')).map(r => [r.k, r.v])); }
   catch { return {}; }
 }
 
 export async function setSetting(env, k, v) {
-  if (v === null || v === undefined || v === '') await exec(env, 'DELETE FROM settings WHERE k = ?', k);
-  else await exec(env, 'INSERT INTO settings (k, v) VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v', k, String(v));
+  if (v === null || v === undefined || v === '') await exec(env, 'DELETE FROM kv WHERE k = ?', k);
+  else await exec(env, 'INSERT INTO kv (k, v) VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v', k, String(v));
+}
+
+export function kvUpsertStmt(env, k, v) {
+  if (v === null || v === undefined || v === '') return q(env, 'DELETE FROM kv WHERE k = ?', k);
+  return q(env, 'INSERT INTO kv (k, v) VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v', k, String(v));
+}
+
+export function parseEventsRing(raw) {
+  if (!raw) return [];
+  try {
+    const arr = JSON.parse(raw);
+    return Array.isArray(arr) ? arr : [];
+  } catch {
+    return [];
+  }
+}
+
+export function appendEventsRing(raw, entries) {
+  const list = parseEventsRing(raw);
+  for (const e of entries) list.push(e);
+  const trimmed = list.length > EVENTS_RING_LIMIT ? list.slice(list.length - EVENTS_RING_LIMIT) : list;
+  return JSON.stringify(trimmed);
+}
+
+/** Return up to `limit` most-recent events (newest first) from kv.events_ring. */
+export async function getEvents(env, limit = EVENTS_RING_LIMIT, kvObj = null) {
+  const raw = kvObj ? kvObj.events_ring : (await one(env, "SELECT v FROM kv WHERE k = 'events_ring'"))?.v;
+  const arr = parseEventsRing(raw);
+  return arr.slice(-limit).reverse();
 }
 
 export function campaignUrls(env, settings) {
@@ -108,8 +120,10 @@ export async function alert(env, kind, detail, force = false) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ content: text, text }),
   });
-  await setSetting(env, `alert_at:${kind}`, iso(now(env)));
-  await setSetting(env, `alert_held:${kind}`, '');
+  await env.DB.batch([
+    kvUpsertStmt(env, `alert_at:${kind}`, iso(now(env))),
+    kvUpsertStmt(env, `alert_held:${kind}`, ''),
+  ]);
   return r.ok;
 }
 
@@ -118,28 +132,50 @@ export async function alert(env, kind, detail, force = false) {
 export async function noteConflicts(env, campaign, count, set) {
   const key = `conflicts_seen:${campaign}`;
   if (!Number.isInteger(count) || count <= Number(set[key] || 0)) return false;
-  await setSetting(env, key, count);
-  await setSetting(env, 'paused', '1');
+  await env.DB.batch([
+    kvUpsertStmt(env, key, count),
+    kvUpsertStmt(env, 'paused', '1'),
+  ]);
   const msg = `QUORUM CONFLICT: ${count} range(s) of campaign ${campaign} have two different answers; scheduler paused (see conflicts.ndjson)`;
   await log(env, 'conflict', msg);
   try { await alert(env, 'conflict', msg, true); } catch { /* an alert never stops the controller */ }
   return true;
 }
 
+/** Append an event to the 50-item ring buffer in kv.events_ring (1 read + 1 write). */
 export async function log(env, kind, detail) {
-  await exec(env, 'INSERT INTO events (t, kind, detail) VALUES (?, ?, ?)', iso(now(env)), kind, String(detail).slice(0, 300));
+  const row = await one(env, "SELECT v FROM kv WHERE k = 'events_ring'");
+  const next = appendEventsRing(row?.v, [{ t: iso(now(env)), kind, detail: String(detail).slice(0, 300) }]);
+  await exec(env, "INSERT INTO kv (k, v) VALUES ('events_ring', ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v", next);
   if (ALERT_KINDS.has(kind)) {
     try { await alert(env, kind, detail); } catch { /* an alert never stops the controller */ }
   }
 }
 
-/** Close an assignment and immediately free its live_wus, collecting, and progress rows. */
-export async function finish(env, id, state, outcome, extra = []) {
-  await env.DB.batch([
-    q(env, 'UPDATE assignments SET state = ?, outcome = ?, finished = ? WHERE id = ?', state, JSON.stringify(outcome || {}), iso(now(env)), id),
-    q(env, 'DELETE FROM live_wus WHERE assignment = ?', id),
-    q(env, 'DELETE FROM collecting WHERE assignment = ?', id),
-    q(env, 'DELETE FROM progress WHERE assignment = ?', id),
-    ...extra,
-  ]);
+export function isRangeWus(wusText) {
+  return typeof wusText === 'string' && /:\d/.test(wusText);
+}
+
+/** Atomically move a run from active_runs -> recent_runs (trimmed to <= 100 rows),
+ *  freeing any legacy WU-mode live_wus/progress rows and running extra statements in one batch. */
+export async function finish(env, runOrId, state, outcome, extra = []) {
+  const run = typeof runOrId === 'string'
+    ? await one(env, 'SELECT * FROM active_runs WHERE id = ?', runOrId)
+    : runOrId;
+  if (!run) return;
+  const finished = iso(now(env));
+  const stmts = [
+    q(env, 'DELETE FROM active_runs WHERE id = ?', run.id),
+    q(env, `INSERT INTO recent_runs (id, campaign, repo, wus, state, outcome, run_id, tasks_done, created, finished)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      run.id, run.campaign, run.repo, run.wus, state, JSON.stringify(outcome || {}),
+      run.run_id ?? null, Number(run.tasks_done) || 0, run.created || finished, finished),
+    q(env, `DELETE FROM recent_runs WHERE seq <= (SELECT COALESCE(MAX(seq), 0) - ? FROM recent_runs)`, RECENT_RUNS_LIMIT),
+  ];
+  if (!isRangeWus(run.wus)) {
+    stmts.push(q(env, 'DELETE FROM live_wus WHERE assignment = ?', run.id));
+    stmts.push(q(env, 'DELETE FROM progress WHERE assignment = ?', run.id));
+  }
+  stmts.push(...extra);
+  await env.DB.batch(stmts);
 }

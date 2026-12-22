@@ -87,39 +87,36 @@ def check_workflows() -> bool:
 
 
 def check_d1_migrations() -> bool:
-    print("\n==> Checking D1 schema.sql <-> infra/db.mjs auto-migration parity")
+    print("\n==> Checking D1 v2 bounded schema invariants (schema.sql <-> infra/db.mjs)")
     schema_text = (CTRL / "schema.sql").read_text(encoding="utf-8")
     db_text = (CTRL / "infra" / "db.mjs").read_text(encoding="utf-8")
 
-    # Columns introduced post-initial-schema that must exist in ensureIndexes() ALTER TABLEs
-    expected_alters = [
-        ("forks", "ewma_campaign"),
-        ("forks", "ewma_tasks_ch"),
-        ("forks", "ewma_mnodes_cs"),
-        ("forks", "ewma_cv"),
-        ("forks", "ewma_eff"),
-        ("forks", "ewma_samples"),
-        ("assignments", "vms_done"),
-        ("assignments", "tasks_done"),
-        ("assignments", "nodes_done"),
-        ("assignments", "cpu_secs"),
-    ]
-    # db.mjs also adds columns in a loop: for (const col of ['name TYPE', ..]) { ALTER TABLE t ADD COLUMN ${col} }
-    looped = {
-        (table.lower(), item.split()[0].lower())
-        for items, table in re.findall(
-            r"for \(const col of \[([^\]]*)\]\)\s*\{\s*try\s*\{[^}]*?ALTER TABLE (\w+) ADD COLUMN \$\{col\}", db_text)
-        for item in re.findall(r"'([^']+)'", items)
-    }
     ok = True
-    for table, col in expected_alters:
-        if col in schema_text:
-            pat = rf"ALTER\s+TABLE\s+{table}\s+ADD\s+COLUMN\s+{col}\b"
-            if (table, col) not in looped and not re.search(pat, db_text, re.IGNORECASE):
-                print(f"[FAIL] Column `{table}.{col}` is in schema.sql but missing ALTER TABLE in infra/db.mjs")
-                ok = False
+    # 1. Core v2 bounded tables must exist in schema.sql
+    for tbl in ("forks", "active_runs", "recent_runs", "kv"):
+        if not re.search(rf"CREATE\s+TABLE\s+IF\s+NOT\s+EXISTS\s+{tbl}\b", schema_text, re.IGNORECASE):
+            print(f"[FAIL] D1 v2 table `{tbl}` missing from schema.sql")
+            ok = False
+
+    # 2. Legacy unbounded tables must not reappear in schema.sql
+    for legacy in ("assignments", "collecting", "events", "jobs", "accepted", "settings"):
+        if re.search(rf"CREATE\s+TABLE\s+IF\s+NOT\s+EXISTS\s+{legacy}\b", schema_text, re.IGNORECASE):
+            print(f"[FAIL] Legacy unbounded table `{legacy}` still present in schema.sql")
+            ok = False
+
+    # 3. Exactly 1 explicit secondary index (idx_active_run_id)
+    indexes = re.findall(r"CREATE\s+(?:UNIQUE\s+)?INDEX\s+IF\s+NOT\s+EXISTS\s+(\w+)", schema_text, re.IGNORECASE)
+    if indexes != ["idx_active_run_id"]:
+        print(f"[FAIL] Expected single secondary index ['idx_active_run_id'], found {indexes}")
+        ok = False
+
+    # 4. No runtime ALTER TABLE / CREATE INDEX DDL in infra/db.mjs
+    if re.search(r"ALTER\s+TABLE|CREATE\s+INDEX", db_text, re.IGNORECASE):
+        print("[FAIL] infra/db.mjs must not run runtime DDL (ALTER TABLE / CREATE INDEX) in D1 v2")
+        ok = False
+
     if ok:
-        print("[PASS] D1 auto-migration parity")
+        print("[PASS] D1 v2 bounded schema invariants")
     return ok
 
 

@@ -6,7 +6,7 @@ import {
   DEFAULT_MAX_PARTS_PER_RUN, DEFAULT_RANGE_BOOTSTRAP_BUDGET, DEFAULT_TARGET_RUN_MIN,
   HARD_MAX_PARTS_PER_RUN, estimateAssignmentWus,
 } from '../lib/sizing.mjs';
-import { LIVE, campaignUrls, getSettings, rows, setSetting } from '../infra/db.mjs';
+import { LIVE, campaignUrls, getEvents, isRangeWus, q, rows, runBatch, setSetting } from '../infra/db.mjs';
 import { getJson, gh, installationToken, ownToken } from '../infra/github.mjs';
 import { buildLeaderboard } from '../handlers/status.mjs';
 
@@ -88,16 +88,29 @@ export async function fetchCiRuns(env) {
 }
 
 export async function state(env) {
-  const set = await getSettings(env);
   const t = now(env);
   const dayAgo = iso(t - 24 * 3600 * 1000);
   const weekAgo = iso(t - 7 * 24 * 3600 * 1000);
-  const rawForks = await rows(env, `SELECT installation_id, repo, state, suspended_reason, budget_runs_per_day, updated
-      FROM forks WHERE state != 'removed' ORDER BY repo`);
-  const recentAsg = await rows(env, `SELECT id, repo, campaign, wus, state, created, deadline, run_id, outcome, finished,
-      COALESCE(vms_done, 0) AS vms_done, COALESCE(tasks_done, 0) AS tasks_done,
-      COALESCE(nodes_done, 0) AS nodes_done, COALESCE(cpu_secs, 0) AS cpu_secs
-      FROM assignments ORDER BY created DESC LIMIT 100`);
+  const [kvRes, forksRes, activeRes, recentRes] = await runBatch(env, [
+    q(env, `SELECT k, v FROM kv`),
+    q(env, `SELECT installation_id, repo, state, suspended_reason, budget_runs_per_day, updated, last_dispatched, fail_24h
+            FROM forks WHERE state != 'removed' ORDER BY repo`),
+    q(env, `SELECT id, repo, campaign, wus, state, created, deadline, run_id,
+                   COALESCE(vms_done, 0) AS vms_done, COALESCE(tasks_done, 0) AS tasks_done,
+                   COALESCE(nodes_done, 0) AS nodes_done, COALESCE(cpu_secs, 0) AS cpu_secs
+            FROM active_runs ORDER BY created DESC`),
+    q(env, `SELECT id, repo, campaign, wus, state, created, run_id, outcome, finished, tasks_done
+            FROM recent_runs ORDER BY seq DESC LIMIT 100`),
+  ]);
+  const set = Object.fromEntries((kvRes?.results || []).map(r => [r.k, r.v]));
+  const rawForks = forksRes?.results || [];
+  const activeRuns = activeRes?.results || [];
+  const recentRuns = (recentRes?.results || []).map(r => ({
+    ...r, deadline: null, vms_done: 0, nodes_done: 0, cpu_secs: 0,
+  }));
+  const recentAsg = [...activeRuns, ...recentRuns]
+    .sort((a, b) => String(b.created || '').localeCompare(String(a.created || '')))
+    .slice(0, 100);
   const assignments = recentAsg.slice(0, 40);
   const statsByRepo = new Map();
   let wus24h = 0;
@@ -141,8 +154,8 @@ export async function state(env) {
       last_state,
     };
   });
-  const events = await rows(env, 'SELECT t, kind, detail FROM events ORDER BY rowid DESC LIMIT 50');
-  const liveAssignments = assignments.filter(a => LIVE.includes(a.state));
+  const events = await getEvents(env, 50, set);
+  const liveAssignments = activeRuns;
   let pace = null;
   let sizing = null;
   let activeCamp = null;
@@ -213,12 +226,15 @@ export async function state(env) {
   if (liveIds.length) {
     const campWuSize = Number(activeCamp?.wu_size) >= 1 ? Number(activeCamp.wu_size) : 0;
     const campM = Number(activeCamp?.M) >= 1 ? Number(activeCamp.M) : 0;
-    const placeholders = liveIds.map(() => '?').join(',');
+    const wuLiveIds = liveAssignments.filter(a => !isRangeWus(a.wus)).map(a => a.id);
     const progMap = new Map();
-    for (const row of await rows(env, `SELECT assignment, COUNT(*) AS total_parts,
-        SUM(CASE WHEN state = 'done' THEN 1 ELSE 0 END) AS done_parts
-        FROM progress WHERE assignment IN (${placeholders}) GROUP BY assignment`, ...liveIds)) {
-      progMap.set(row.assignment, { total_parts: Number(row.total_parts) || 0, done_parts: Number(row.done_parts) || 0 });
+    if (wuLiveIds.length) {
+      const placeholders = wuLiveIds.map(() => '?').join(',');
+      for (const row of await rows(env, `SELECT assignment, COUNT(*) AS total_parts,
+          SUM(CASE WHEN state = 'done' THEN 1 ELSE 0 END) AS done_parts
+          FROM progress WHERE assignment IN (${placeholders}) GROUP BY assignment`, ...wuLiveIds)) {
+        progMap.set(row.assignment, { total_parts: Number(row.total_parts) || 0, done_parts: Number(row.done_parts) || 0 });
+      }
     }
     for (const a of liveAssignments) {
       const pRow = progMap.get(a.id) || { total_parts: 0, done_parts: 0 };

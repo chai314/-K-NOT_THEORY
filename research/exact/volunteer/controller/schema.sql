@@ -1,8 +1,9 @@
--- D1 tables of the PanDMONium controller (FORKS.md, section 6.2).
--- The controller's state is a schedule, not a record. The ledger on the vol/ledger branch is the record.
+-- PanDMONium D1 Schema v2 — Strictly Bounded Hot Working Set (FORKS.md, section 6.2).
+-- The controller's state is a disposable schedule; `vol/ledger` on GitHub is the permanent record.
+-- Every table here has a hard upper bound independent of campaign duration.
 
--- One row per volunteer fork with the App installed on it.
--- state: active, paused, suspended, removed.
+-- One row per volunteer fork with the App installed on it (<= F rows).
+-- state: active, paused, owner_paused, needs_sync, suspended, removed.
 CREATE TABLE IF NOT EXISTS forks (
   installation_id INTEGER PRIMARY KEY,
   repo TEXT UNIQUE,
@@ -11,45 +12,74 @@ CREATE TABLE IF NOT EXISTS forks (
   budget_runs_per_day INTEGER DEFAULT 0, -- 0 = unlimited
   suspended_reason TEXT,
   created TEXT,
-  default_branch TEXT DEFAULT 'main',  -- the branch the workflow is started on
-  updated TEXT,                        -- last change of state (a paused fork is tried again after 6 hours)
-  ewma_campaign TEXT,                  -- campaign id for ewma_tasks_ch / ewma_samples
-  ewma_tasks_ch REAL,                  -- per-fork EWMA tasks / core-hour on ewma_campaign
-  ewma_mnodes_cs REAL,                 -- campaign-invariant hardware speed (Mnodes / core-sec)
-  ewma_cv REAL,                        -- within-sprint VM-to-VM speed CV [0.03, 0.35]
-  ewma_eff REAL,                       -- effective compute uptime fraction [0.50, 0.98]
-  ewma_samples INTEGER DEFAULT 0       -- completed sprints on ewma_campaign
+  default_branch TEXT DEFAULT 'main',    -- the branch the workflow is started on
+  updated TEXT,                          -- last change of state (a paused fork is tried again after 6 hours)
+  last_dispatched TEXT,                  -- ISO timestamp of last dispatch (replaces MAX(created) scan)
+  fail_24h INTEGER DEFAULT 0,            -- rolling 24h failure count
+  fail_window TEXT,                      -- ISO timestamp of 24h failure window start
+  backoff_until TEXT,                    -- ISO timestamp for transient 429/5xx exponential backoff
+  backoff_tries INTEGER DEFAULT 0,       -- consecutive transient dispatch errors
+  max_jobs INTEGER DEFAULT 20,           -- fork concurrency cap
+  ewma_campaign TEXT,                    -- campaign id for ewma_tasks_ch / ewma_samples
+  ewma_tasks_ch REAL,                    -- per-fork EWMA tasks / core-hour on ewma_campaign
+  ewma_mnodes_cs REAL,                   -- campaign-invariant hardware speed (Mnodes / core-sec)
+  ewma_cv REAL,                          -- within-sprint VM-to-VM speed CV [0.03, 0.35]
+  ewma_eff REAL,                         -- effective compute uptime fraction [0.50, 0.98]
+  ewma_samples INTEGER DEFAULT 0         -- completed sprints on ewma_campaign
 );
 
--- One row per set of work units given to a fork.
--- state: dispatched, running, collecting, done, failed, expired.
-CREATE TABLE IF NOT EXISTS assignments (
-  id TEXT PRIMARY KEY,                 -- random 128-bit hex string
-  campaign TEXT,
-  repo TEXT,
-  wus TEXT,                            -- JSON list of work units
-  state TEXT,
-  created TEXT,
+-- Hot in-flight runs ONLY (strictly <= active forks F; absorbs `collecting`).
+-- UNIQUE(repo) enforces at most one live assignment per fork at the database level.
+-- state: dispatched, running, collecting.
+CREATE TABLE IF NOT EXISTS active_runs (
+  id TEXT PRIMARY KEY,                   -- random 128-bit hex string
+  campaign TEXT NOT NULL,
+  repo TEXT NOT NULL UNIQUE,
+  wus TEXT NOT NULL,                     -- JSON list of work units or range tokens ("lo:hi")
+  state TEXT NOT NULL,                   -- dispatched | running | collecting
+  created TEXT NOT NULL,
   deadline TEXT,
   run_id INTEGER,
-  attempts INTEGER,
-  outcome TEXT,                        -- JSON, set when the collector has answered
-  finished TEXT,
-  requests INTEGER DEFAULT 0,          -- progress calls so far (limit 600)
-  vms_done INTEGER DEFAULT 0,          -- range-mode atomic counter: completed VMs
-  tasks_done INTEGER DEFAULT 0,        -- range-mode atomic counter: completed tasks
-  nodes_done INTEGER DEFAULT 0,        -- range-mode atomic counter: total nodes
-  cpu_secs INTEGER DEFAULT 0           -- range-mode atomic counter: total elapsed seconds
+  attempts INTEGER DEFAULT 1,
+  collect_dispatched TEXT,               -- ISO timestamp when queued or last vol-collect dispatched
+  collect_attempts INTEGER DEFAULT 0,    -- 0 = queued for collect, 1..3 = vol-collect dispatches
+  requests INTEGER DEFAULT 0,            -- progress calls so far (limit 5000)
+  vms_done INTEGER DEFAULT 0,            -- range-mode atomic counter: completed VMs
+  tasks_done INTEGER DEFAULT 0,          -- range-mode atomic counter: completed tasks
+  nodes_done INTEGER DEFAULT 0,          -- range-mode atomic counter: total nodes
+  cpu_secs INTEGER DEFAULT 0             -- range-mode atomic counter: total elapsed seconds
+);
+CREATE INDEX IF NOT EXISTS idx_active_run_id ON active_runs(run_id);
+
+-- Strict 100-row rolling history for UI display & 24h pace (0 secondary indexes).
+-- `ORDER BY seq DESC LIMIT N` walks the INTEGER PRIMARY KEY B-tree in N reads forever.
+CREATE TABLE IF NOT EXISTS recent_runs (
+  seq INTEGER PRIMARY KEY AUTOINCREMENT,
+  id TEXT NOT NULL,
+  campaign TEXT NOT NULL,
+  repo TEXT NOT NULL,
+  wus TEXT NOT NULL,
+  state TEXT NOT NULL,                   -- done | failed | expired
+  outcome TEXT,                          -- JSON, set when the collector has answered
+  run_id INTEGER,
+  tasks_done INTEGER DEFAULT 0,
+  created TEXT NOT NULL,
+  finished TEXT NOT NULL
 );
 
--- A fork has at most one live assignment. The database enforces it, so that two cron runs
--- at the same time cannot give one fork two assignments.
-CREATE UNIQUE INDEX IF NOT EXISTS one_live_assignment_per_fork ON assignments(repo)
-  WHERE state IN ('dispatched', 'running', 'collecting');
+-- Compact KV store (~15 rows):
+--   campaign, paused, interval_min, target_run_minutes, max_parts_per_run, assignment_wus,
+--   deadline_hours, last_pass, pending_ci, done_alerted:<camp>, conflicts_seen:<camp>,
+--   events_ring (JSON array of last 50 events — 1 read / 1 write!),
+--   accepted_ranges:<camp> (JSON merged intervals covering raw.githubusercontent CDN lag),
+--   accepted_wus:<camp> (JSON array of accepted WUs for legacy WU mode CDN lag).
+CREATE TABLE IF NOT EXISTS kv (
+  k TEXT PRIMARY KEY,
+  v TEXT NOT NULL
+);
 
--- A work unit is in at most one live assignment. The assignment row and its live_wus rows are
--- inserted in one batch, so a duplicate work unit makes the whole batch fail and nothing is inserted.
--- The rows are deleted when the assignment ends (done, failed, expired, fork removed).
+-- Legacy WU-mode auxiliary tables (0 rows, 0 queries, 0 secondary indexes in range mode).
+-- Bounded strictly by live WU-mode assignments; deleted atomically when an assignment ends.
 CREATE TABLE IF NOT EXISTS live_wus (
   campaign TEXT,
   wu INTEGER,
@@ -57,26 +87,6 @@ CREATE TABLE IF NOT EXISTS live_wus (
   PRIMARY KEY (campaign, wu)
 );
 
--- Work units that a fork got accepted (filled by POST /collected). The scheduler does not give them out
--- again while status.json, which can lag behind the ledger by minutes, still lists them as open.
--- A row is deleted when status.json no longer lists its work unit as open. Only the work units that were
--- really accepted are held, not the whole assignment.
-CREATE TABLE IF NOT EXISTS accepted (
-  campaign TEXT,
-  wu INTEGER,
-  PRIMARY KEY (campaign, wu)
-);
-
--- One row per assignment that waits for vol-collect.yml: when the collect was started last and how many
--- times it has been started. The scheduler starts it again after 20 minutes without an answer, at most
--- twice; then the assignment fails with "collect did not finish". Deleted when the assignment ends.
-CREATE TABLE IF NOT EXISTS collecting (
-  assignment TEXT PRIMARY KEY,
-  since TEXT,
-  dispatches INTEGER
-);
-
--- One row per part of an assignment. state: pending, running, done, failed.
 CREATE TABLE IF NOT EXISTS progress (
   assignment TEXT,
   R INTEGER,
@@ -86,38 +96,3 @@ CREATE TABLE IF NOT EXISTS progress (
   updated TEXT,
   PRIMARY KEY (assignment, R)
 );
-
--- The jobs of a run, from the workflow_job webhook (only for a run whose id is known from the workflow_run webhook). status: queued, in_progress, completed.
-CREATE TABLE IF NOT EXISTS jobs (
-  assignment TEXT,
-  job_id INTEGER,
-  status TEXT,
-  PRIMARY KEY (assignment, job_id)
-);
-
--- The log shown on the page. Only the last 1000 rows are kept.
-CREATE TABLE IF NOT EXISTS events (
-  t TEXT,
-  kind TEXT,
-  detail TEXT
-);
-
--- Operator settings, set on the /admin page: paused, interval_min, campaign, assignment_wus,
--- deadline_hours; and what the controller last saw: last_pass, last_webhook (at most once a minute),
--- last_prune (the daily deletion of old progress and jobs rows).
-CREATE TABLE IF NOT EXISTS settings (
-  k TEXT PRIMARY KEY,
-  v TEXT
-);
-
--- Secondary indexes to prevent full-table scans on D1 (assignments, progress, live_wus).
-CREATE INDEX IF NOT EXISTS idx_assignments_campaign_created ON assignments(campaign, created DESC);
-CREATE INDEX IF NOT EXISTS idx_assignments_campaign_state ON assignments(campaign, state);
-CREATE INDEX IF NOT EXISTS idx_assignments_created ON assignments(created DESC);
-CREATE INDEX IF NOT EXISTS idx_assignments_repo_created ON assignments(repo, created DESC);
-CREATE INDEX IF NOT EXISTS idx_assignments_state_created ON assignments(state, created);
-CREATE INDEX IF NOT EXISTS idx_assignments_state_finished ON assignments(state, finished);
-CREATE INDEX IF NOT EXISTS idx_assignments_run_id ON assignments(run_id);
-CREATE INDEX IF NOT EXISTS idx_live_wus_assignment ON live_wus(assignment);
-CREATE INDEX IF NOT EXISTS idx_progress_asg_state ON progress(assignment, state);
-CREATE INDEX IF NOT EXISTS idx_forks_state ON forks(state);

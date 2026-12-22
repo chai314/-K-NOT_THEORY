@@ -230,12 +230,14 @@ class WordsFiles(TempDirCase):
 
 
 class QuorumDefault(unittest.TestCase):
-    def test_range_campaign_with_quorum_2_is_not_single_pass_by_omission(self):
+    def test_range_quorum_is_strictly_explicit_opt_in(self):
         from volunteer.campaign import range_quorum_of
-        self.assertEqual(range_quorum_of({"mode": "range", "quorum": 2}), 2)
+        self.assertEqual(range_quorum_of({"mode": "range", "quorum": 2, "range_quorum": 2}), 2)
+        self.assertEqual(range_quorum_of({"mode": "range", "quorum": 2}), 1)
         self.assertEqual(range_quorum_of({"mode": "range", "quorum": 2, "range_quorum": 1}), 1)
         self.assertEqual(range_quorum_of({"mode": "range", "quorum": 1}), 1)
         self.assertEqual(range_quorum_of({"quorum": 2}), 1)
+        self.assertEqual(range_quorum_of({}), 1)
 
 
 if __name__ == "__main__":

@@ -3,7 +3,7 @@
 import { DEFAULT_INTERVAL_MIN, campaignUrls, getSettings, rows } from '../infra/db.mjs';
 import { appJwt, getJson, gh, ownToken } from '../infra/github.mjs';
 
-const TABLES = ['forks', 'assignments', 'live_wus', 'accepted', 'collecting', 'progress', 'jobs', 'events', 'settings'];
+const TABLES = ['forks', 'active_runs', 'recent_runs', 'kv'];
 
 export async function selfCheck(env, origin) {
   const out = [];
@@ -101,7 +101,7 @@ export async function selfCheck(env, origin) {
   const tnow = env.CLOCK ? env.CLOCK() : Date.now();
   add(2, 'Scheduler', set.paused === '1' ? null : !!lastPass && tnow - age < (every + 10) * 60 * 1000,
     set.paused === '1' ? 'paused on this page' : lastPass ? `last pass ${lastPass}` : 'no pass yet',
-    'Add the cron trigger */5 * * * * (Settings > Triggers), or press "Run the scheduler now".');
+    'Add the cron trigger */15 * * * * (Settings > Triggers), or press "Run the scheduler now".');
   add(6, 'Alerts', env.ALERT_WEBHOOK ? true : null, env.ALERT_WEBHOOK ? 'ALERT_WEBHOOK is set; use "Send a test alert"' : 'no ALERT_WEBHOOK: problems show only on this page');
   const fk = await rows(env, `SELECT state, COUNT(*) AS n FROM forks GROUP BY state`);
   const nActive = fk.find(x => x.state === 'active')?.n || 0;

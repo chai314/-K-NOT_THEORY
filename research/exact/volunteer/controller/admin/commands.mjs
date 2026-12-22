@@ -134,13 +134,14 @@ export async function command(env, who, body) {
     }
     case 'assignment': {
       if (!ID_RE.test(body.id || '')) return { error: 'bad assignment id' };
-      const a = await one(env, 'SELECT id, campaign, repo, state, run_id, wus FROM assignments WHERE id = ?', body.id);
+      const a = await one(env, 'SELECT id, campaign, repo, state, run_id, wus, created, tasks_done FROM active_runs WHERE id = ?', body.id)
+        ?? await one(env, 'SELECT id, campaign, repo, state, run_id, wus, created, tasks_done FROM recent_runs WHERE id = ? ORDER BY seq DESC LIMIT 1', body.id);
       if (!a) return { error: 'no such assignment' };
       const f = await one(env, 'SELECT installation_id FROM forks WHERE lower(repo) = lower(?)', a.repo);
       if (body.action === 'cancel') {
         if (!LIVE.includes(a.state)) return { error: `the assignment is ${a.state}` };
         if (a.run_id && f) { try { await gh('POST', `/repos/${a.repo}/actions/runs/${a.run_id}/cancel`, await installationToken(env, f.installation_id)); } catch { /* gone */ } }
-        await finish(env, a.id, 'failed', { reason: 'cancelled by the operator' });
+        await finish(env, a, 'failed', { reason: 'cancelled by the operator' });
         await say(`cancelled assignment ${a.id.slice(0, 8)} of ${a.repo}`);
         return { ok: true };
       }
@@ -242,7 +243,7 @@ export async function command(env, who, body) {
     }
     case 'cancel-all': {
       await setSetting(env, 'paused', '1');
-      const live = await rows(env, `SELECT id, repo, run_id, state FROM assignments WHERE state IN ('dispatched', 'running', 'collecting')`);
+      const live = await rows(env, `SELECT * FROM active_runs`);
       let cancelled = 0;
       for (const a of live) {
         if (a.run_id) {
@@ -251,7 +252,7 @@ export async function command(env, who, body) {
             if (f) await gh('POST', `/repos/${a.repo}/actions/runs/${a.run_id}/cancel`, await installationToken(env, f.installation_id));
           } catch { /* dead/deleted fork must not block cancelling the rest */ }
         }
-        await finish(env, a.id, 'failed', { reason: 'cancelled by operator (cancel all)' });
+        await finish(env, a, 'failed', { reason: 'cancelled by operator (cancel all)' });
         cancelled++;
       }
       await say(`cancel-all: paused scheduler and cancelled ${cancelled} active assignment(s)`);

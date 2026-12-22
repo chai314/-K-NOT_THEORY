@@ -19,24 +19,40 @@ const CONTROLLER = 'https://pandmonium-controller.example.workers.dev';
 // --- fake D1 -------------------------------------------------------------------------------------
 
 class Stmt {
-  constructor(db, sql, args = []) { this.db = db; this.sql = sql; this.args = args; }
-  bind(...args) { return new Stmt(this.db, this.sql, args); }
+  constructor(db, sql, args = [], onWrite = null) { this.db = db; this.sql = sql; this.args = args; this.onWrite = onWrite; }
+  bind(...args) { return new Stmt(this.db, this.sql, args, this.onWrite); }
   async first() { const r = this.db.prepare(this.sql).get(...this.args); return r ? { ...r } : null; }
   async all() { return { results: this.db.prepare(this.sql).all(...this.args).map(r => ({ ...r })) }; }
-  async run() { const r = this.db.prepare(this.sql).run(...this.args); return { success: true, meta: { changes: r.changes } }; }
+  async run() {
+    if (this.onWrite && !/^\s*SELECT\b/i.test(this.sql)) this.onWrite(this.sql);
+    const r = this.db.prepare(this.sql).run(...this.args);
+    return { success: true, meta: { changes: r.changes } };
+  }
 }
 function fakeD1() {
   const db = new DatabaseSync(':memory:');
   db.exec(SCHEMA);
-  return {
+  const d1 = {
     raw: db,
-    prepare: sql => new Stmt(db, sql),
+    writes: 0,
+    prepare: sql => new Stmt(db, sql, [], () => { d1.writes++; }),
     async batch(stmts) {   // one transaction: all or nothing, as in D1
       db.exec('BEGIN');
-      try { const out = stmts.map(s => s.db.prepare(s.sql).run(...s.args)); db.exec('COMMIT'); return out; }
-      catch (e) { db.exec('ROLLBACK'); throw e; }
+      try {
+        const out = stmts.map(s => {
+          if (/^\s*SELECT\b/i.test(s.sql)) {
+            return { results: s.db.prepare(s.sql).all(...s.args).map(r => ({ ...r })), success: true, meta: { changes: 0 } };
+          }
+          d1.writes++;
+          const r = s.db.prepare(s.sql).run(...s.args);
+          return { results: [], success: true, meta: { changes: r.changes } };
+        });
+        db.exec('COMMIT');
+        return out;
+      } catch (e) { db.exec('ROLLBACK'); throw e; }
     },
   };
+  return d1;
 }
 
 // --- keys ----------------------------------------------------------------------------------------
@@ -118,7 +134,7 @@ beforeEach(() => {
   resetCaches();
   const db = fakeD1();
   // Legacy unit tests expect fixed CAMPAIGN.runner.assignment_wus (3); dynamic 5h sizing is tested explicitly below.
-  db.raw.prepare(`INSERT INTO settings (k, v) VALUES ('target_run_minutes', '0')`).run();
+  db.raw.prepare(`INSERT INTO kv (k, v) VALUES ('target_run_minutes', '0')`).run();
   env = {
     DB: db, REPO, CAMPAIGN_URL: 'https://raw.example/campaign.json', STATUS_URL: 'https://raw.example/status.json',
     CONTROLLER_URL: CONTROLLER, APP_ID: '12345', WEBHOOK_SECRET: 'whsec', COLLECTOR_TOKEN: 'collector-secret',
@@ -144,7 +160,10 @@ async function addFork(id, name) {
   const r = await hook('installation', installed(id, [name]));
   assert.equal(r.status, 200);
 }
-const events = () => all('SELECT kind, detail FROM events ORDER BY rowid');
+const events = () => {
+  const row = env.DB.raw.prepare(`SELECT v FROM kv WHERE k = 'events_ring'`).get();
+  return row ? JSON.parse(row.v) : [];
+};
 
 // --- webhook signature ---------------------------------------------------------------------------------
 
@@ -209,10 +228,11 @@ test('an installation with several repositories uses the first fork and lists th
 test('removing the installation marks the fork removed and its live assignment fails', async () => {
   await addFork(7, 'alice/-K-NOT_THEORY');
   await schedule(env);
-  assert.equal(all(`SELECT * FROM assignments WHERE state = 'dispatched'`).length, 1);
+  assert.equal(all(`SELECT * FROM active_runs WHERE state = 'dispatched'`).length, 1);
   await hook('installation', installed(7, [], 'deleted'));
   assert.equal(forks()[0].state, 'removed');
-  assert.equal(all(`SELECT * FROM assignments WHERE state = 'failed'`).length, 1);
+  assert.equal(all(`SELECT * FROM active_runs`).length, 0);
+  assert.equal(all(`SELECT * FROM recent_runs WHERE state = 'failed'`).length, 1);
   assert.equal(all('SELECT * FROM live_wus').length, 0);
 });
 
@@ -266,7 +286,7 @@ test('the App JWT is RS256, verifies with the public key, has iss = APP_ID and a
 test('two cron runs at the same time give disjoint work units', async () => {
   for (let i = 1; i <= 6; i++) await addFork(i, `u${i}/-K-NOT_THEORY`);
   await Promise.all([schedule(env), schedule(env)]);
-  const as = all(`SELECT repo, wus FROM assignments`);
+  const as = all(`SELECT repo, wus FROM active_runs`);
   const wus = as.flatMap(a => JSON.parse(a.wus));
   assert.equal(new Set(wus).size, wus.length, 'a work unit is in two assignments');
   assert.equal(new Set(as.map(a => a.repo)).size, as.length, 'a fork has two assignments');
@@ -278,11 +298,15 @@ test('two cron runs at the same time give disjoint work units', async () => {
 function interleave() {
   const slow = () => new Promise(r => setImmediate(r));
   const orig = env.DB.prepare;
+  const origBatch = env.DB.batch;
   env.DB.prepare = sql => {
     const s = orig(sql);
-    const all_ = s.all.bind(s);
     s.bind = (...args) => { const b = Stmt.prototype.bind.call(s, ...args); b.all = async () => { await slow(); return Stmt.prototype.all.call(b); }; return b; };
     return s;
+  };
+  env.DB.batch = async stmts => {
+    if (stmts.every(s => /^\s*SELECT\b/i.test(s.sql))) await slow();
+    return origBatch(stmts);
   };
 }
 
@@ -293,19 +317,19 @@ test('interleaved passes: both read the same free work units, the second batch f
   await addFork(8, 'bob/-K-NOT_THEORY');
   interleave();
   await Promise.all([schedule(env), schedule(env)]);
-  const as = all('SELECT repo, wus FROM assignments');
+  const as = all('SELECT repo, wus FROM active_runs');
   const wus = as.flatMap(a => JSON.parse(a.wus)).sort();
   assert.deepEqual(wus, [0, 1, 2, 3, 4, 5]);               // no work unit twice, none lost
   assert.equal(new Set(as.map(a => a.repo)).size, as.length);
   assert.equal(all('SELECT * FROM live_wus').length, 6);
   // a batch with one duplicate work unit inserts nothing at all
-  const before = all('SELECT * FROM assignments').length;
+  const before = all('SELECT * FROM active_runs').length;
   await assert.rejects(env.DB.batch([
-    env.DB.prepare(`INSERT INTO assignments (id, campaign, repo, wus, state) VALUES ('z', 'C', 'carol/x', '[]', 'dispatched')`),
+    env.DB.prepare(`INSERT INTO active_runs (id, campaign, repo, wus, state, created) VALUES ('z', 'C', 'carol/x', '[]', 'dispatched', '2026-12-02T12:00:00Z')`),
     env.DB.prepare(`INSERT INTO live_wus (campaign, wu, assignment) VALUES ('C', 99, 'z')`),
     env.DB.prepare(`INSERT INTO live_wus (campaign, wu, assignment) VALUES ('C', 0, 'z')`),
   ]));
-  assert.equal(all('SELECT * FROM assignments').length, before);
+  assert.equal(all('SELECT * FROM active_runs').length, before);
   assert.equal(all('SELECT * FROM live_wus WHERE wu = 99').length, 0);
 });
 
@@ -315,7 +339,7 @@ test('a webhook-triggered pass and the cron pass at the same time do not share w
   await addFork(8, 'bob/-K-NOT_THEORY');
   await addFork(9, 'carol/-K-NOT_THEORY');
   await schedule(env);                                           // alice, bob and carol hold work units 0-8
-  const id = all(`SELECT id FROM assignments WHERE repo = 'alice/-K-NOT_THEORY'`)[0].id;
+  const id = all(`SELECT id FROM active_runs WHERE repo = 'alice/-K-NOT_THEORY'`)[0].id;
   gh.status.need0 = [0, 1, 2, 9, 10, 11, 12, 13, 14];          // alice's units are free again once her run ends
   interleave();
   const waiting = [];
@@ -324,7 +348,7 @@ test('a webhook-triggered pass and the cron pass at the same time do not share w
     method: 'POST', body, headers: { 'X-Hub-Signature-256': sign(body), 'X-GitHub-Event': 'workflow_run' } }), env, { waitUntil: p => waiting.push(p) });
   await Promise.all([webhookPass, schedule(env)]);
   await Promise.all(waiting);
-  const wus = all(`SELECT wus FROM assignments WHERE state IN ('dispatched','running','collecting')`).flatMap(a => JSON.parse(a.wus));
+  const wus = all(`SELECT wus FROM active_runs`).flatMap(a => JSON.parse(a.wus));
   assert.equal(new Set(wus).size, wus.length, 'a work unit is in two live assignments');
   assert.equal(all('SELECT * FROM live_wus').length, wus.length);
 });
@@ -333,14 +357,14 @@ test('the database itself refuses a work unit in two live assignments and a seco
   await addFork(7, 'alice/-K-NOT_THEORY');
   await schedule(env);
   assert.throws(() => env.DB.raw.exec(`INSERT INTO live_wus (campaign, wu, assignment) VALUES ('C', 0, 'x')`));
-  assert.throws(() => env.DB.raw.exec(`INSERT INTO assignments (id, campaign, repo, wus, state) VALUES ('y', 'C', 'alice/-K-NOT_THEORY', '[]', 'running')`));
+  assert.throws(() => env.DB.raw.exec(`INSERT INTO active_runs (id, campaign, repo, wus, state, created) VALUES ('y', 'C', 'alice/-K-NOT_THEORY', '[]', 'running', '2026-12-02T12:00:00Z')`));
 });
 
 test('work units are taken lowest first and settled ones are never given out', async () => {
   gh.status.need0 = [5, 9, 3, 12, 20];
   await addFork(7, 'alice/-K-NOT_THEORY');
   await schedule(env);
-  assert.deepEqual(JSON.parse(all('SELECT wus FROM assignments')[0].wus), [3, 5, 9]);
+  assert.deepEqual(JSON.parse(all('SELECT wus FROM active_runs')[0].wus), [3, 5, 9]);
 });
 
 test('need1 and disputed work units are not assigned', async () => {
@@ -349,14 +373,14 @@ test('need1 and disputed work units are not assigned', async () => {
   gh.status.disputed = [6];
   await addFork(7, 'alice/-K-NOT_THEORY');
   assert.equal((await schedule(env)).assigned, 0);
-  assert.equal(all('SELECT * FROM assignments').length, 0);
+  assert.equal(all('SELECT * FROM active_runs').length, 0);
 });
 
 test('a fork with a live assignment gets no second one, and there is no daily budget cap', async () => {
   await addFork(7, 'alice/-K-NOT_THEORY');
   await schedule(env);
   assert.equal((await schedule(env)).assigned, 0);
-  env.DB.raw.exec(`UPDATE assignments SET state = 'done'`);
+  env.DB.raw.exec(`DELETE FROM active_runs; DELETE FROM live_wus;`);
   env.DB.raw.exec(`UPDATE forks SET budget_runs_per_day = 1`);
   assert.equal((await schedule(env)).assigned, 1);
 });
@@ -366,9 +390,9 @@ test('the fork served least recently comes first', async () => {
   gh.campaign.runner.assignment_wus = 3;
   await addFork(7, 'alice/-K-NOT_THEORY');
   await addFork(8, 'bob/-K-NOT_THEORY');
-  env.DB.raw.exec(`INSERT INTO assignments (id, campaign, repo, wus, state, created, deadline) VALUES ('old', 'C', 'alice/-K-NOT_THEORY', '[]', 'done', '2026-12-02T08:00:00Z', 'x')`);
+  env.DB.raw.exec(`UPDATE forks SET last_dispatched = '2026-12-02T08:00:00Z' WHERE repo = 'alice/-K-NOT_THEORY'`);
   await schedule(env);
-  const created = all(`SELECT repo, wus FROM assignments WHERE id != 'old'`);
+  const created = all(`SELECT repo, wus FROM active_runs ORDER BY rowid`);
   assert.deepEqual(created.map(a => a.repo), ['bob/-K-NOT_THEORY', 'alice/-K-NOT_THEORY']);
   assert.deepEqual(JSON.parse(created[0].wus), [0, 2]);
   assert.deepEqual(JSON.parse(created[1].wus), [1]);
@@ -377,15 +401,16 @@ test('the fork served least recently comes first', async () => {
 test('deadline expiry: the assignment expires, its run is cancelled and its work units return', async () => {
   await addFork(7, 'alice/-K-NOT_THEORY');
   await schedule(env);
-  env.DB.raw.exec(`UPDATE assignments SET run_id = 555, state = 'running'`);
+  env.DB.raw.exec(`UPDATE active_runs SET run_id = 555, state = 'running'`);
   env.CLOCK = () => T0 + 7 * 3600e3;   // deadline_hours is 6
   gh.calls.length = 0;
   await schedule(env);
-  const as = all('SELECT state, wus FROM assignments ORDER BY created');
-  assert.equal(as[0].state, 'expired');
+  const past = all('SELECT state, wus FROM recent_runs ORDER BY seq');
+  const live = all('SELECT state, wus FROM active_runs');
+  assert.equal(past[0].state, 'expired');
   assert.ok(gh.calls.some(c => c.method === 'POST' && /alice\/-K-NOT_THEORY\/actions\/runs\/555\/cancel$/.test(c.url)));
-  assert.equal(as.length, 2);                    // the fork got a new assignment in the same run of the scheduler
-  assert.deepEqual(JSON.parse(as[1].wus), [0, 1, 2]);   // the same work units again
+  assert.equal(live.length, 1);                    // the fork got a new assignment in the same run of the scheduler
+  assert.deepEqual(JSON.parse(live[0].wus), [0, 1, 2]);   // the same work units again
 });
 
 test('a dispatch error pauses the fork and the work units return to the pool', async () => {
@@ -396,11 +421,12 @@ test('a dispatch error pauses the fork and the work units return to the pool', a
   assert.equal(f.state, 'paused');
   assert.match(f.suspended_reason, /422/);
   assert.equal(all('SELECT * FROM live_wus').length, 0);
-  assert.equal(all('SELECT state FROM assignments')[0].state, 'failed');
+  assert.equal(all('SELECT * FROM active_runs').length, 0);
+  assert.equal(all('SELECT state FROM recent_runs')[0].state, 'failed');
   await addFork(8, 'bob/-K-NOT_THEORY');
   gh.dispatchStatus = 204;
   await schedule(env);
-  assert.deepEqual(JSON.parse(all(`SELECT wus FROM assignments WHERE repo = 'bob/-K-NOT_THEORY'`)[0].wus), [0, 1, 2]);
+  assert.deepEqual(JSON.parse(all(`SELECT wus FROM active_runs WHERE repo = 'bob/-K-NOT_THEORY'`)[0].wus), [0, 1, 2]);
 });
 
 test('a paused fork is tried again after six hours', async () => {
@@ -411,7 +437,7 @@ test('a paused fork is tried again after six hours', async () => {
   env.CLOCK = () => T0 + 7 * 3600e3;
   await schedule(env);
   assert.equal(forks()[0].state, 'active');
-  assert.equal(all(`SELECT * FROM assignments WHERE state = 'dispatched'`).length, 1);
+  assert.equal(all(`SELECT * FROM active_runs WHERE state = 'dispatched'`).length, 1);
 });
 
 test('the scheduler stops with a log line when the campaign has no runner block', async () => {
@@ -433,18 +459,18 @@ function runEvent(action, id, over = {}) {
 async function oneAssignment() {
   await addFork(7, 'alice/-K-NOT_THEORY');
   await schedule(env);
-  return all('SELECT id FROM assignments')[0].id;
+  return all('SELECT id FROM active_runs')[0].id;
 }
 
 test('workflow_run: requested, in_progress and completed move the assignment and start vol-collect', async () => {
   const id = await oneAssignment();
   await hook('workflow_run', runEvent('requested', id));
-  assert.equal(all('SELECT run_id, state FROM assignments')[0].run_id, 4242);
+  assert.equal(all('SELECT run_id, state FROM active_runs')[0].run_id, 4242);
   await hook('workflow_run', runEvent('in_progress', id));
-  assert.equal(all('SELECT state FROM assignments')[0].state, 'running');
+  assert.equal(all('SELECT state FROM active_runs')[0].state, 'running');
   gh.calls.length = 0;
   await hook('workflow_run', runEvent('completed', id));
-  assert.equal(all('SELECT state FROM assignments')[0].state, 'collecting');
+  assert.equal(all('SELECT state FROM active_runs')[0].state, 'collecting');
   const d = gh.calls.find(c => /vol-collect.yml\/dispatches$/.test(c.url));
   assert.ok(d.url.includes(`/repos/${REPO}/`));
   assert.deepEqual(d.body, { ref: 'main', inputs: { fork: 'alice/-K-NOT_THEORY', run_id: '4242', assignment: id, campaign: 'C', wus: '0,1,2' } });
@@ -455,26 +481,28 @@ test('workflow_run: a run of another workflow, another repository or a bad name 
   await hook('workflow_run', runEvent('completed', id, { path: '.github/workflows/other.yml' }));
   await hook('workflow_run', { ...runEvent('completed', id), repository: { full_name: 'mallory/-K-NOT_THEORY' } });
   await hook('workflow_run', runEvent('completed', id, { display_title: 'knot ' + 'f'.repeat(32) }));
-  assert.equal(all('SELECT state FROM assignments')[0].state, 'dispatched');
+  assert.equal(all('SELECT state FROM active_runs')[0].state, 'dispatched');
   assert.equal(gh.calls.filter(c => /vol-collect/.test(c.url)).length, 0);
 });
 
 test('workflow_run: a cancelled run fails the assignment without collecting', async () => {
   const id = await oneAssignment();
   await hook('workflow_run', runEvent('completed', id, { conclusion: 'cancelled' }));
-  assert.equal(all('SELECT state FROM assignments')[0].state, 'failed');
+  assert.equal(all('SELECT * FROM active_runs').length, 0);
+  assert.equal(all('SELECT state FROM recent_runs')[0].state, 'failed');
   assert.equal(gh.calls.filter(c => /vol-collect/.test(c.url)).length, 0);
 });
 
-test('workflow_job webhook is a fast 200 no-op (zero D1 writes to jobs)', async () => {
+test('workflow_job webhook is a fast 200 no-op (zero D1 writes)', async () => {
   const id = await oneAssignment();
   await hook('workflow_run', runEvent('requested', id));
+  const writesBefore = env.DB.writes;
   const job = (job_id, status) => ({ repository: { full_name: 'alice/-K-NOT_THEORY' }, workflow_job: { id: job_id, run_id: 4242, status } });
   const r1 = await hook('workflow_job', job(1, 'queued'));
   assert.equal(r1.status, 200);
   await hook('workflow_job', job(2, 'queued'));
   await hook('workflow_job', job(1, 'in_progress'));
-  assert.equal(all('SELECT * FROM jobs').length, 0);
+  assert.equal(env.DB.writes, writesBefore);
 });
 
 function progressReq(token, body) {
@@ -483,14 +511,16 @@ function progressReq(token, body) {
   }), env);
 }
 
-test('workflow_job: never writes to jobs table even when run_id matches', async () => {
+test('workflow_job: never writes to D1 even when run_id matches', async () => {
   const id = await oneAssignment();
   const job = (job_id, run_id) => ({ repository: { full_name: 'alice/-K-NOT_THEORY' }, workflow_job: { id: job_id, run_id, status: 'queued' } });
+  const w0 = env.DB.writes;
   await hook('workflow_job', job(1, 4242));
-  assert.equal(all('SELECT * FROM jobs').length, 0);
+  assert.equal(env.DB.writes, w0);
   await hook('workflow_run', runEvent('requested', id));
+  const w1 = env.DB.writes;
   await hook('workflow_job', job(3, 4242));
-  assert.equal(all('SELECT * FROM jobs').length, 0);
+  assert.equal(env.DB.writes, w1);
 });
 
 test('progress: a good token updates the part', async () => {
@@ -500,7 +530,7 @@ test('progress: a good token updates the part', async () => {
   assert.equal((await progressReq(await oidc(), { assignment: id, event: 'done', R: 1, seconds: 12.5, nodes: 99 })).status, 200);
   assert.deepEqual(all('SELECT state, seconds, nodes FROM progress WHERE R = 1')[0], { state: 'done', seconds: 12.5, nodes: 99 });
   assert.equal((await progressReq(await oidc(), { assignment: id, event: 'built' })).status, 200);
-  assert.equal(all('SELECT state FROM assignments')[0].state, 'running');
+  assert.equal(all('SELECT state FROM active_runs')[0].state, 'running');
   assert.equal((await progressReq(await oidc(), { assignment: id, event: 'done', R: 9999, seconds: 1 })).status, 200);   // lazy upsert creates the row
   assert.equal(all('SELECT * FROM progress').length, 2);
 });
@@ -565,7 +595,7 @@ test('progress: wrong audience, wrong repository, wrong workflow, self-hosted ru
 
 test('progress: 5000 requests per assignment, then 429', async () => {
   const id = await oneAssignment();
-  env.DB.raw.exec(`UPDATE assignments SET requests = 4999`);
+  env.DB.raw.exec(`UPDATE active_runs SET requests = 4999`);
   assert.equal((await progressReq(await oidc(), { assignment: id, event: 'started', R: 0 })).status, 200);
   assert.equal((await progressReq(await oidc(), { assignment: id, event: 'started', R: 0 })).status, 429);
 });
@@ -585,28 +615,28 @@ test('collected: needs the shared secret', async () => {
 test('collected: accepted work units are held until status.json stops listing them; unfinished ones are free again', async () => {
   const id = await oneAssignment();
   assert.equal((await collectedReq({ assignment: id, status: 'accepted', wus_accepted: [0, 1], wus_unfinished: [2] })).status, 200);
-  assert.equal(all('SELECT state FROM assignments')[0].state, 'done');
+  assert.equal(all('SELECT * FROM active_runs').length, 0);
+  assert.equal(all('SELECT state FROM recent_runs')[0].state, 'done');
   assert.equal(all('SELECT * FROM live_wus').length, 0);
-  assert.deepEqual(all('SELECT campaign, wu FROM accepted ORDER BY wu'), [{ campaign: 'C', wu: 0 }, { campaign: 'C', wu: 1 }]);   // not 2
+  assert.deepEqual(JSON.parse(all(`SELECT v FROM kv WHERE k = 'accepted_wus:C'`)[0].v), [0, 1]);   // not 2
   await schedule(env);
   // status.json is stale and still lists 0 and 1 as open: they are held, however late the answer comes.
   // Work unit 2 was not accepted, so it is given out again.
-  assert.deepEqual(JSON.parse(all(`SELECT wus FROM assignments WHERE state != 'done'`)[0].wus), [2, 3, 4]);
+  assert.deepEqual(JSON.parse(all(`SELECT wus FROM active_runs`)[0].wus), [2, 3, 4]);
   env.CLOCK = () => T0 + 3 * 3600e3;   // hours later: the old DONE_GRACE would be long over, the hold is not
-  env.DB.raw.exec(`UPDATE assignments SET state = 'done' WHERE state != 'done'`);
-  env.DB.raw.exec('DELETE FROM live_wus');
+  env.DB.raw.exec(`DELETE FROM active_runs; DELETE FROM live_wus;`);
   await schedule(env);
-  assert.ok(!JSON.parse(all(`SELECT wus FROM assignments WHERE state = 'dispatched'`)[0].wus).some(w => w < 2));
+  assert.ok(!JSON.parse(all(`SELECT wus FROM active_runs WHERE state = 'dispatched'`)[0].wus).some(w => w < 2));
   // status.json catches up (0 and 1 are no longer open): the hold is dropped
   gh.status.need0 = gh.status.need0.filter(w => w > 1);
   await schedule(env);
-  assert.equal(all('SELECT * FROM accepted').length, 0);
+  assert.equal(all(`SELECT v FROM kv WHERE k = 'accepted_wus:C'`).length, 0);
 });
 
 test('collected: only work units of the assignment are held', async () => {
   const id = await oneAssignment();
   await collectedReq({ assignment: id, status: 'accepted', wus_accepted: [0, 31] });
-  assert.deepEqual(all('SELECT wu FROM accepted'), [{ wu: 0 }]);
+  assert.deepEqual(JSON.parse(all(`SELECT v FROM kv WHERE k = 'accepted_wus:C'`)[0].v), [0]);
 });
 
 test('collected: a fork that is out of date (kind stale) is held as needs_sync, not suspended', async () => {
@@ -614,9 +644,9 @@ test('collected: a fork that is out of date (kind stale) is held as needs_sync, 
   await collectedReq({ assignment: id, status: 'error', kind: 'stale', reason: 'commit x is not an ancestor of our main' });
   assert.equal(forks()[0].state, 'needs_sync');
   assert.match(forks()[0].suspended_reason, /Sync fork/);
-  assert.equal(all('SELECT state FROM assignments')[0].state, 'failed');
+  assert.equal(all('SELECT state FROM recent_runs')[0].state, 'failed');
   assert.equal(all('SELECT * FROM live_wus').length, 0);
-  assert.equal(all('SELECT * FROM accepted').length, 0);
+  assert.equal(all(`SELECT v FROM kv WHERE k = 'accepted_wus:C'`).length, 0);
   assert.ok(events().some(e => e.kind === 'needs_sync'));
   const st = await (await worker.fetch(new Request('https://c.example/status'), env)).json();
   assert.equal(st.forks[0].need, 'sync');
@@ -635,16 +665,16 @@ test('collected: refused suspends the fork and its work units return', async () 
   assert.equal(forks()[0].state, 'suspended');
   assert.match(forks()[0].suspended_reason, /part 3/);
   assert.equal(all('SELECT * FROM live_wus').length, 0);
-  assert.equal(all('SELECT state FROM assignments')[0].state, 'failed');
+  assert.equal(all('SELECT state FROM recent_runs')[0].state, 'failed');
   await schedule(env);
-  assert.equal(all('SELECT * FROM assignments').length, 1);   // a suspended fork gets nothing more
+  assert.equal(all('SELECT * FROM active_runs').length, 0);   // a suspended fork gets nothing more
 });
 
 test('collected: our own error does not suspend the fork', async () => {
   const id = await oneAssignment();
   await collectedReq({ assignment: id, status: 'error', reason: 'the compare call to GitHub failed' });
   assert.equal(forks()[0].state, 'active');
-  assert.equal(all('SELECT state FROM assignments')[0].state, 'failed');
+  assert.equal(all('SELECT state FROM recent_runs')[0].state, 'failed');
 });
 
 // --- status ---------------------------------------------------------------------------------------------------
@@ -749,10 +779,10 @@ test('admin: the self-check passes on a complete setup and names what is missing
   const failed = checks.filter(c => c.ok === false).map(c => c.name);
   assert.deepEqual(failed, []);
   delete env.WEBHOOK_SECRET;
-  env.DB.raw.exec('DROP TABLE jobs');
+  env.DB.raw.exec('DROP TABLE recent_runs');
   ({ checks } = await (await adminReq('/admin/api/check')).json());
   assert.deepEqual(checks.filter(c => c.ok === false).map(c => c.name), ['Worker secrets', 'Database tables']);
-  assert.match(checks.find(c => c.name === 'Database tables').detail, /jobs/);
+  assert.match(checks.find(c => c.name === 'Database tables').detail, /recent_runs/);
 });
 
 test('admin: the self-check says whether check42 is built once (pinned) or built in each fork', async () => {
@@ -777,7 +807,7 @@ test('admin: settings pause the cron, set its interval, and override the assignm
   assert.equal((await schedule(env, { cron: true })).skipped, 'paused');
   await adminReq('/admin/api/command', { method: 'POST', body: { cmd: 'settings', settings: { paused: false, interval_min: 60, assignment_wus: 2 } } });
   assert.equal((await schedule(env, { cron: true })).assigned, 1);
-  assert.deepEqual(JSON.parse(all('SELECT wus FROM assignments')[0].wus), [0, 1]);
+  assert.deepEqual(JSON.parse(all('SELECT wus FROM active_runs')[0].wus), [0, 1]);
   assert.equal((await schedule(env, { cron: true })).skipped, 'interval');   // less than 60 minutes later
   r = await (await adminReq('/admin/api/command', { method: 'POST', body: { cmd: 'settings', settings: { interval_min: 2 } } })).json();
   assert.match(r.error, /interval/);
@@ -791,7 +821,7 @@ test('admin: a manual dispatch serves one fork with the named open work units, p
   env.DB.raw.exec("UPDATE forks SET budget_runs_per_day = 0 WHERE repo = 'bob/-K-NOT_THEORY'");
   const r = await (await adminReq('/admin/api/command', { method: 'POST', body: { cmd: 'dispatch', repo: 'bob/-K-NOT_THEORY', wus: '9,10' } })).json();
   assert.equal(r.assigned, 1);
-  assert.deepEqual(all('SELECT repo, wus FROM assignments'), [{ repo: 'bob/-K-NOT_THEORY', wus: '[9,10]' }]);
+  assert.deepEqual(all('SELECT repo, wus FROM active_runs'), [{ repo: 'bob/-K-NOT_THEORY', wus: '[9,10]' }]);
   const again = await (await adminReq('/admin/api/command', { method: 'POST', body: { cmd: 'dispatch', repo: 'bob/-K-NOT_THEORY' } })).json();
   assert.match(again.error, /nothing sent/);   // bob already has a live assignment
 });
@@ -800,9 +830,10 @@ test('admin: cancel frees the work units; fork pause, resume and budget', async 
   withAdmin();
   await addFork(7, 'alice/-K-NOT_THEORY');
   await schedule(env, {});
-  const id = all('SELECT id FROM assignments')[0].id;
+  const id = all('SELECT id FROM active_runs')[0].id;
   await adminReq('/admin/api/command', { method: 'POST', body: { cmd: 'assignment', id, action: 'cancel' } });
-  assert.equal(all('SELECT state FROM assignments')[0].state, 'failed');
+  assert.equal(all('SELECT * FROM active_runs').length, 0);
+  assert.equal(all('SELECT state FROM recent_runs')[0].state, 'failed');
   assert.equal(all('SELECT * FROM live_wus').length, 0);
   await adminReq('/admin/api/command', { method: 'POST', body: { cmd: 'fork', repo: 'alice/-K-NOT_THEORY', action: 'pause' } });
   assert.equal(forks()[0].state, 'paused');
@@ -910,7 +941,10 @@ test('alerts: posted to ALERT_WEBHOOK, at most one per kind in 15 minutes, the n
 test('pace: work units accepted in the last day and the hours left', async () => {
   await addFork(7, 'alice/-K-NOT_THEORY');
   await schedule(env, {});
-  env.DB.raw.exec(`UPDATE assignments SET state = 'done', finished = '${new Date(T0 - 3600e3).toISOString()}'`);
+  const a = all('SELECT * FROM active_runs')[0];
+  env.DB.raw.exec(`DELETE FROM active_runs`);
+  env.DB.raw.prepare(`INSERT INTO recent_runs (id, campaign, repo, wus, state, created, finished) VALUES (?, ?, ?, ?, 'done', ?, ?)`)
+    .run(a.id, a.campaign, a.repo, a.wus, a.created, new Date(T0 - 3600e3).toISOString());
   gh.status.accepted = 8;
   const st = await (await worker.fetch(new Request('https://c.example/status'), env)).json();
   assert.equal(st.totals.wus_per_day, 3);
@@ -928,7 +962,10 @@ test('admin: fork health, pace, test alert, webhook deliveries and redelivery', 
   ]);
   await addFork(7, 'alice/-K-NOT_THEORY');
   await schedule(env, {});
-  env.DB.raw.exec(`UPDATE assignments SET state = 'done', finished = '${new Date(T0).toISOString()}', created = '${new Date(T0 - 1800e3).toISOString()}'`);
+  const a = all('SELECT * FROM active_runs')[0];
+  env.DB.raw.exec(`DELETE FROM active_runs`);
+  env.DB.raw.prepare(`INSERT INTO recent_runs (id, campaign, repo, wus, state, created, finished) VALUES (?, ?, ?, ?, 'done', ?, ?)`)
+    .run(a.id, a.campaign, a.repo, a.wus, new Date(T0 - 1800e3).toISOString(), new Date(T0).toISOString());
   const s = await (await adminReq('/admin/api/state')).json();
   assert.equal(s.forks[0].done7, 1);
   assert.equal(Math.round(s.forks[0].minutes7), 30);
@@ -952,7 +989,7 @@ test('collecting: after 20 minutes vol-collect is started again, at most twice, 
   const id = await oneAssignment();
   await hook('workflow_run', runEvent('completed', id));
   assert.equal(collectCalls().length, 1);
-  assert.equal(all('SELECT dispatches FROM collecting')[0].dispatches, 1);
+  assert.equal(all('SELECT collect_attempts FROM active_runs')[0].collect_attempts, 1);
   env.CLOCK = () => T0 + 19 * 60e3;
   await schedule(env, {});
   assert.equal(collectCalls().length, 1, 'not before 20 minutes');
@@ -963,21 +1000,21 @@ test('collecting: after 20 minutes vol-collect is started again, at most twice, 
   env.CLOCK = () => T0 + 43 * 60e3;
   await schedule(env, {});
   assert.equal(collectCalls().length, 3);
-  assert.equal(all('SELECT state FROM assignments')[0].state, 'collecting');
+  assert.equal(all('SELECT state FROM active_runs')[0].state, 'collecting');
   env.CLOCK = () => T0 + 65 * 60e3;
   await schedule(env, {});
   assert.equal(collectCalls().length, 3, 'no fourth start');
-  const a = all('SELECT state, outcome FROM assignments ORDER BY created')[0];
+  const a = all('SELECT state, outcome FROM recent_runs ORDER BY seq')[0];
   assert.equal(a.state, 'failed');
   assert.equal(JSON.parse(a.outcome).reason, 'collect did not finish');
-  assert.equal(all('SELECT * FROM collecting').length, 0);
+  assert.equal(all(`SELECT * FROM active_runs WHERE state = 'collecting'`).length, 0);
 });
 
 test('collecting: an answer from the collector ends the retries', async () => {
   const id = await oneAssignment();
   await hook('workflow_run', runEvent('completed', id));
   await collectedReq({ assignment: id, status: 'accepted', wus_accepted: [0, 1, 2] });
-  assert.equal(all('SELECT * FROM collecting').length, 0);
+  assert.equal(all('SELECT * FROM active_runs').length, 0);
   env.CLOCK = () => T0 + 25 * 60e3;
   await schedule(env, {});
   assert.equal(collectCalls().length, 1);
@@ -987,16 +1024,16 @@ test('dispatched: a run that has not started after 30 minutes expires and the fo
   await oneAssignment();
   env.CLOCK = () => T0 + 29 * 60e3;
   await schedule(env, {});
-  assert.equal(all('SELECT state FROM assignments')[0].state, 'dispatched');
+  assert.equal(all('SELECT state FROM active_runs')[0].state, 'dispatched');
   env.CLOCK = () => T0 + 31 * 60e3;
   await schedule(env, {});
-  const a = all('SELECT state, outcome FROM assignments')[0];
+  const a = all('SELECT state, outcome FROM recent_runs')[0];
   assert.equal(a.state, 'expired');
   assert.equal(JSON.parse(a.outcome).reason, 'the run did not start');
   assert.equal(forks()[0].state, 'paused');
   assert.equal(forks()[0].suspended_reason, 'the run did not start');
   assert.equal(all('SELECT * FROM live_wus').length, 0);
-  assert.equal(all('SELECT id FROM assignments').length, 1, 'a paused fork gets no new assignment');
+  assert.equal(all('SELECT id FROM active_runs').length, 0, 'a paused fork gets no new assignment');
 });
 
 test('running: after 30 minutes the run is asked about once per pass; a completed run goes on as the webhook would', async () => {
@@ -1010,14 +1047,14 @@ test('running: after 30 minutes the run is asked about once per pass; a complete
   env.CLOCK = () => T0 + 31 * 60e3;
   await schedule(env, {});
   assert.equal(polls(), 1);
-  assert.equal(all('SELECT state FROM assignments')[0].state, 'running');
+  assert.equal(all('SELECT state FROM active_runs')[0].state, 'running');
   env.CLOCK = () => T0 + 36 * 60e3;
   await schedule(env, {});
   assert.equal(polls(), 2, 'once per pass');
   gh.runs['alice/-K-NOT_THEORY#4242'] = { id: 4242, status: 'completed', conclusion: 'success' };
   env.CLOCK = () => T0 + 41 * 60e3;
   await schedule(env, {});
-  assert.equal(all('SELECT state FROM assignments')[0].state, 'collecting');
+  assert.equal(all('SELECT state FROM active_runs')[0].state, 'collecting');
   assert.equal(collectCalls().length, 1);
   assert.equal(collectCalls()[0].body.inputs.wus, '0,1,2');
 });
@@ -1028,13 +1065,14 @@ test('running: a cancelled run fails the assignment; a run that is gone fails it
   gh.runs['alice/-K-NOT_THEORY#4242'] = { id: 4242, status: 'completed', conclusion: 'cancelled' };
   env.CLOCK = () => T0 + 31 * 60e3;
   await schedule(env, {});
-  assert.equal(all(`SELECT state FROM assignments WHERE id = '${id}'`)[0].state, 'failed');
+  assert.equal(all(`SELECT state FROM recent_runs WHERE id = '${id}'`)[0].state, 'failed');
   assert.equal(collectCalls().length, 0);
-  env.DB.raw.exec(`UPDATE assignments SET state = 'failed' WHERE id != '${id}'`);
-  env.DB.raw.exec('DELETE FROM live_wus');
-  env.DB.raw.exec(`UPDATE assignments SET state = 'running', run_id = 777 WHERE id = '${id}'`);
+  env.DB.raw.exec(`DELETE FROM active_runs; DELETE FROM live_wus;`);
+  const id2 = '1'.repeat(32);
+  env.DB.raw.prepare(`INSERT INTO active_runs (id, campaign, repo, wus, state, created, run_id) VALUES (?, 'C', 'alice/-K-NOT_THEORY', '[0]', 'running', ?, 777)`)
+    .run(id2, new Date(T0).toISOString());
   await schedule(env, {});
-  assert.ok(all(`SELECT outcome FROM assignments WHERE id = '${id}'`)[0].outcome.includes('the run is gone'));
+  assert.ok(all(`SELECT outcome FROM recent_runs WHERE id = '${id2}'`)[0].outcome.includes('the run is gone'));
 });
 
 test('dispatch: a 5xx answer is tried once more; two in a row back off without pausing the fork', async () => {
@@ -1043,14 +1081,13 @@ test('dispatch: a 5xx answer is tried once more; two in a row back off without p
   assert.equal((await schedule(env, {})).assigned, 1);
   assert.equal(dispatchesTo(/vol-run\.yml\/dispatches$/).length, 2);
   assert.equal(forks()[0].state, 'active');
-  env.DB.raw.exec(`UPDATE assignments SET state = 'failed'`);
-  env.DB.raw.exec('DELETE FROM live_wus');
+  env.DB.raw.exec(`DELETE FROM active_runs; DELETE FROM live_wus;`);
   gh.dispatchSeq = [502, 500];
   gh.calls.length = 0;
   assert.equal((await schedule(env, { only: 'alice/-K-NOT_THEORY' })).assigned, 0);
   assert.equal(dispatchesTo(/vol-run\.yml\/dispatches$/).length, 2);
   assert.equal(forks()[0].state, 'active');
-  assert.equal(all(`SELECT v FROM settings WHERE k = 'backoff:alice/-K-NOT_THEORY'`).length, 1);
+  assert.ok(all(`SELECT backoff_until, backoff_tries FROM forks WHERE repo = 'alice/-K-NOT_THEORY'`)[0].backoff_until);
   gh.dispatchSeq = [422, 204];
   gh.calls.length = 0;
   await schedule(env, { only: 'alice/-K-NOT_THEORY' });
@@ -1058,22 +1095,11 @@ test('dispatch: a 5xx answer is tried once more; two in a row back off without p
   assert.equal(forks()[0].state, 'paused');
 });
 
-test('webhook: last_webhook is written at most once a minute', async () => {
-  const stored = () => env.DB.raw.prepare(`SELECT v FROM settings WHERE k = 'last_webhook'`).get()?.v;
-  let n = 0;
-  const orig = env.DB.prepare;
-  env.DB.prepare = sql => { if (/INSERT INTO settings/.test(sql)) n++; return orig(sql); };
+test('webhook: ping and workflow_job perform 0 D1 writes (noteWebhook removed in D1 v2)', async () => {
+  const before = env.DB.writes;
   await hook('ping', {});
-  assert.equal(n, 1);
-  assert.equal(stored(), '2026-12-02T12:00:00Z ping');
-  env.CLOCK = () => T0 + 30e3;
-  await hook('push', {});
-  await hook('push', {});
-  assert.equal(n, 1);
-  env.CLOCK = () => T0 + 61e3;
-  await hook('push', {});
-  assert.equal(n, 2);
-  assert.equal(stored(), '2026-12-02T12:01:01Z push');
+  await hook('workflow_job', { repository: { full_name: 'alice/-K-NOT_THEORY' }, workflow_job: { id: 1, run_id: 99, status: 'queued' } });
+  assert.equal(env.DB.writes, before);
 });
 
 test('a new fork is served at once, without waiting for the next tick; a paused scheduler is respected', async () => {
@@ -1086,13 +1112,13 @@ test('a new fork is served at once, without waiting for the next tick; a paused 
   };
   await reg(7, 'alice/-K-NOT_THEORY');
   await Promise.all(waiting);
-  assert.equal(all('SELECT repo FROM assignments').length, 1);
+  assert.equal(all('SELECT repo FROM active_runs').length, 1);
   assert.equal(dispatchesTo(/vol-run\.yml\/dispatches$/).length, 1);
-  await env.DB.prepare(`INSERT INTO settings (k, v) VALUES ('paused', '1')`).run();
+  await env.DB.prepare(`INSERT INTO kv (k, v) VALUES ('paused', '1')`).run();
   waiting.length = 0;
   await reg(8, 'bob/-K-NOT_THEORY');
   await Promise.all(waiting);
-  assert.equal(all('SELECT repo FROM assignments').length, 1, 'paused: bob waits');
+  assert.equal(all('SELECT repo FROM active_runs').length, 1, 'paused: bob waits');
 });
 
 test('the default interval is 5 minutes', async () => {
@@ -1106,33 +1132,37 @@ test('the default interval is 5 minutes', async () => {
   assert.equal(st.totals.every_min, 5);
 });
 
-test('schedule: the taken and accepted work units are read once per pass, not once per fork', async () => {
+test('schedule: the taken work units are read once per pass, not once per fork', async () => {
   for (let i = 1; i <= 6; i++) await addFork(i, `u${i}/-K-NOT_THEORY`);
-  let taken = 0, held = 0;
+  let taken = 0;
   const orig = env.DB.prepare;
-  env.DB.prepare = sql => { if (/SELECT wu FROM live_wus/.test(sql)) taken++; if (/SELECT wu FROM accepted/.test(sql)) held++; return orig(sql); };
+  env.DB.prepare = sql => { if (/SELECT wu FROM live_wus/.test(sql)) taken++; return orig(sql); };
   assert.equal((await schedule(env)).assigned, 6);
   assert.equal(taken, 1);
-  assert.equal(held, 1);
 });
 
 test('/status: all live assignments and the 20 latest finished ones, in few database reads', async () => {
   const pad = n => String(n).padStart(32, '0');
-  const ins = (id, repo, state, created) => env.DB.raw.exec(`INSERT INTO assignments (id, campaign, repo, wus, state, created, deadline, finished) VALUES
-    ('${id}', 'C', '${repo}', '[1]', '${state}', '${created}', 'x', '${created}')`);
-  for (let i = 0; i < 50; i++) ins(pad(i), `old${i}/x`, 'done', new Date(T0 - (100 + i) * 3600e3).toISOString());
+  for (let i = 49; i >= 0; i--) {
+    const ts = new Date(T0 - (100 + i) * 3600e3).toISOString();
+    env.DB.raw.exec(`INSERT INTO recent_runs (id, campaign, repo, wus, state, created, finished) VALUES
+      ('${pad(i)}', 'C', 'old${i}/x', '[1]', 'done', '${ts}', '${ts}')`);
+  }
   // live ones, older than every finished one: the old LIMIT 40 by date would have hidden them
-  for (let i = 0; i < 3; i++) ins(pad(100 + i), `live${i}/x`, ['dispatched', 'running', 'collecting'][i], new Date(T0 - (1000 + i) * 3600e3).toISOString());
+  for (let i = 0; i < 3; i++) {
+    const ts = new Date(T0 - (1000 + i) * 3600e3).toISOString();
+    env.DB.raw.exec(`INSERT INTO active_runs (id, campaign, repo, wus, state, created, deadline) VALUES
+      ('${pad(100 + i)}', 'C', 'live${i}/x', '[1]', '${['dispatched', 'running', 'collecting'][i]}', '${ts}', 'x')`);
+  }
   for (let i = 0; i < 40; i++) {
     env.DB.raw.exec(`INSERT INTO progress (assignment, R, state) VALUES ('${pad(i)}', 1, 'done'), ('${pad(i)}', 2, 'pending')`);
-    env.DB.raw.exec(`INSERT INTO jobs (assignment, job_id, status) VALUES ('${pad(i)}', 1, 'completed')`);
   }
   env.DB.raw.exec(`INSERT INTO progress (assignment, R, state) VALUES ('${pad(101)}', 5, 'running')`);
   let reads = 0;
   const orig = env.DB.prepare;
   env.DB.prepare = sql => { reads++; return orig(sql); };
   const st = await (await worker.fetch(new Request('https://c.example/status'), env)).json();
-  assert.ok(reads <= 8, `${reads} database calls`);
+  assert.ok(reads <= 6, `${reads} database calls`);
   assert.equal(st.assignments.filter(a => ['dispatched', 'running', 'collecting'].includes(a.state)).length, 3);
   assert.equal(st.assignments.length, 23);
   assert.equal(st.assignments.filter(a => a.state === 'done').length, 20);
@@ -1177,39 +1207,19 @@ test('/status: kept for 60 seconds in the isolate and in caches.default', async 
   assert.ok(reads > n);
 });
 
-test('prune: progress and jobs of assignments that ended more than 6 hours ago are deleted, every 6 hours', async () => {
+test('prune: D1 v2 is self-bounding (0-write no-op)', async () => {
   const { prune } = mod;
-  const hr = 3600e3;
-  const ins = (id, state, ago) => {
-    env.DB.raw.exec(`INSERT INTO assignments (id, campaign, repo, wus, state, created, finished) VALUES ('${id}', 'C', 'r/${id}', '[1]', '${state}', 'x', '${new Date(T0 - ago).toISOString()}')`);
-    env.DB.raw.exec(`INSERT INTO progress (assignment, R, state) VALUES ('${id}', 1, 'done')`);
-    env.DB.raw.exec(`INSERT INTO jobs (assignment, job_id, status) VALUES ('${id}', 1, 'completed')`);
-  };
-  ins('old', 'done', 8 * hr);
-  ins('oldfail', 'failed', 30 * 24 * hr);
-  ins('recent', 'done', 2 * hr);
-  ins('live', 'running', 30 * 24 * hr);       // live: never pruned
-  assert.deepEqual(await prune(env), { skipped: false });
-  assert.deepEqual(all('SELECT DISTINCT assignment FROM progress ORDER BY 1').map(r => r.assignment), ['live', 'recent']);
-  assert.deepEqual(all('SELECT DISTINCT assignment FROM jobs ORDER BY 1').map(r => r.assignment), ['live', 'recent']);
-  assert.equal(all('SELECT * FROM assignments').length, 4, 'the assignments themselves stay');
-  ins('x', 'done', 1 * hr);                     // newer than watermark, aged out after next 6h window
+  const before = env.DB.writes;
   assert.deepEqual(await prune(env), { skipped: true });
-  assert.equal(all(`SELECT * FROM progress WHERE assignment = 'x'`).length, 1);
-  env.CLOCK = () => T0 + 6 * hr + 1000;
-  assert.deepEqual(await prune(env), { skipped: false });
-  assert.equal(all(`SELECT * FROM progress WHERE assignment = 'x'`).length, 0);
-  assert.deepEqual(all('SELECT DISTINCT assignment FROM progress ORDER BY 1').map(r => r.assignment), ['live']);
-  assert.equal(all(`SELECT v FROM settings WHERE k = 'last_pruned_finished'`).length, 1);
+  assert.equal(env.DB.writes, before);
 });
 
-test('the cron entry runs the prune and then the scheduler', async () => {
+test('the cron entry runs the scheduler', async () => {
   await addFork(7, 'alice/-K-NOT_THEORY');
   const waiting = [];
   await worker.scheduled({}, env, { waitUntil: p => waiting.push(p) });
   await Promise.all(waiting);
-  assert.equal(all(`SELECT v FROM settings WHERE k = 'last_prune'`).length, 1);
-  assert.equal(all('SELECT * FROM assignments').length, 1);
+  assert.equal(all('SELECT * FROM active_runs').length, 1);
 });
 
 test('admin: work units per assignment are limited by the campaign (min(2048 / wu_size, 512)); the deadline is at most 24 hours', async () => {
@@ -1230,11 +1240,11 @@ test('admin: work units per assignment are limited by the campaign (min(2048 / w
   // a stored value that is too large for the campaign is cut by the scheduler
   await addFork(7, 'alice/-K-NOT_THEORY');
   gh.campaign.wu_size = 8;
-  env.DB.raw.exec(`DELETE FROM settings`);
-  env.DB.raw.exec(`INSERT INTO settings (k, v) VALUES ('target_run_minutes', '0'), ('assignment_wus', '400'), ('deadline_hours', '72')`);
+  env.DB.raw.exec(`DELETE FROM kv`);
+  env.DB.raw.exec(`INSERT INTO kv (k, v) VALUES ('target_run_minutes', '0'), ('assignment_wus', '400'), ('deadline_hours', '72')`);
   gh.status.need0 = Array.from({ length: 400 }, (_, i) => i);
   await schedule(env, {});
-  const a = all('SELECT wus, deadline FROM assignments')[0];
+  const a = all('SELECT wus, deadline FROM active_runs')[0];
   assert.equal(JSON.parse(a.wus).length, 256);
   assert.equal(Date.parse(a.deadline), T0 + 24 * 3600e3);
 });
@@ -1272,7 +1282,7 @@ test('admin: an unknown Access key id forces a refetch of the keys at most once 
 test('admin: recollect passes the work units of the assignment', async () => {
   withAdmin();
   const id = await oneAssignment();
-  env.DB.raw.exec(`UPDATE assignments SET run_id = 4242`);
+  env.DB.raw.exec(`UPDATE active_runs SET run_id = 4242`);
   gh.calls.length = 0;
   const r = await (await adminReq('/admin/api/command', { method: 'POST', body: { cmd: 'assignment', id, action: 'recollect' } })).json();
   assert.equal(r.ok, true);
@@ -1382,8 +1392,8 @@ test('start-search: dispatches vol-build when campaign is missing/unpinned, sche
   assert.ok(buildCall, 'expected vol-build.yml dispatch');
   const spec = JSON.parse(buildCall.body.inputs.create_spec);
   assert.deepEqual(spec, { id: 'N42', N: 42, P: 0, wu_size: 16, assignment_wus: 8, mode: 'range' });
-  assert.equal(all(`SELECT v FROM settings WHERE k = 'campaign'`)[0].v, 'N42');
-  assert.equal(all(`SELECT v FROM settings WHERE k = 'paused'`)[0]?.v || '', '');
+  assert.equal(all(`SELECT v FROM kv WHERE k = 'campaign'`)[0].v, 'N42');
+  assert.equal(all(`SELECT v FROM kv WHERE k = 'paused'`)[0]?.v || '', '');
 
   // Case 2: campaign already exists, open=true, pinned check42 -> fast path schedules immediately
   const pinnedCamp = {
@@ -1419,7 +1429,7 @@ test('webhook: successful vol-build.yml completion triggers schedule immediately
   }), env, { waitUntil: p => waiting.push(p) });
   assert.equal(res.status, 200);
   await Promise.all(waiting);
-  assert.equal(all('SELECT repo FROM assignments').length, 1);
+  assert.equal(all('SELECT repo FROM active_runs').length, 1);
   assert.ok(dispatchesTo(/vol-run\.yml\/dispatches$/).length >= 1);
 });
 
@@ -1432,7 +1442,7 @@ test('main repo (env.REPO): accepted as a contributing fork, auto-registered, di
   assert.equal(dispatchesTo(/chai314\/-K-NOT_THEORY\/actions\/workflows\/vol-run\.yml\/dispatches$/).length, 1);
 
   // 2. vol-run.yml completion on env.REPO dispatches vol-collect.yml (not ignored!)
-  const a = all('SELECT * FROM assignments')[0];
+  const a = all('SELECT * FROM active_runs')[0];
   gh.calls.length = 0;
   const runBody = JSON.stringify({
     action: 'completed',
@@ -1463,12 +1473,12 @@ test('budget: 0 means unlimited (default), positive value caps runs_today; /admi
   // Seed 8 finished runs today; unlimited (0) still dispatches!
   for (let i = 0; i < 8; i++) {
     const id = String(i + 1).padStart(32, '0');
-    env.DB.raw.exec(`INSERT INTO assignments (id, campaign, repo, wus, state, created, finished)
+    env.DB.raw.exec(`INSERT INTO recent_runs (id, campaign, repo, wus, state, created, finished)
       VALUES ('${id}', 'C', 'alice/-K-NOT_THEORY', '[${i}]', 'done', '${new Date(T0 - 60e3).toISOString()}', '${new Date(T0 - 30e3).toISOString()}')`);
   }
   assert.equal((await schedule(env, {})).assigned, 1);
   // Check live_progress is returned by /admin/api/state (computed from wus * wu_size even with lazy progress rows)
-  const live = all(`SELECT id FROM assignments WHERE state = 'dispatched'`)[0];
+  const live = all(`SELECT id FROM active_runs WHERE state = 'dispatched'`)[0];
   env.DB.raw.prepare(`INSERT INTO progress (assignment, R, state, seconds, nodes, updated) VALUES (?, 0, 'done', 12, 100, ?)`).run(live.id, new Date(T0).toISOString());
   const st = await (await adminReq('/admin/api/state')).json();
   assert.ok(st.live_progress && st.live_progress[live.id]);
@@ -1478,8 +1488,7 @@ test('budget: 0 means unlimited (default), positive value caps runs_today; /admi
   assert.equal(alice.recent_bad, 0);
   assert.equal(alice.last_state, 'done');
   // Finish that assignment; even with legacy budget_runs_per_day = 6 in D1, no cap is enforced
-  env.DB.raw.exec(`UPDATE assignments SET state = 'done', finished = '${new Date(T0).toISOString()}' WHERE id = '${live.id}'`);
-  env.DB.raw.exec(`DELETE FROM live_wus WHERE assignment = '${live.id}'`);
+  env.DB.raw.exec(`DELETE FROM active_runs WHERE id = '${live.id}'; DELETE FROM live_wus WHERE assignment = '${live.id}';`);
   await adminReq('/admin/api/command', { method: 'POST', body: { cmd: 'fork', repo: 'alice/-K-NOT_THEORY', action: 'budget', budget: 6 } });
   assert.equal((await schedule(env, {})).assigned, 1);
 });
@@ -1492,7 +1501,7 @@ test('/admin/api/state: ci_runs shows live step progress and pending_ci persists
   })).json();
   assert.equal(r.ok, true);
   assert.equal(r.fast, false);
-  const rawPending = all(`SELECT v FROM settings WHERE k = 'pending_ci'`)[0]?.v;
+  const rawPending = all(`SELECT v FROM kv WHERE k = 'pending_ci'`)[0]?.v;
   assert.ok(rawPending, 'expected pending_ci in settings');
   assert.equal(JSON.parse(rawPending).workflow, 'vol-build');
 
@@ -1547,8 +1556,8 @@ test('admin: rejects wu_size * assignment_wus > 2048; cancel-all pauses schedule
   r = await (await adminReq('/admin/api/command', { method: 'POST', body: { cmd: 'cancel-all' } })).json();
   assert.equal(r.ok, true);
   assert.equal(r.cancelled, 2);
-  assert.equal(all(`SELECT v FROM settings WHERE k = 'paused'`)[0].v, '1');
-  assert.equal(all(`SELECT * FROM assignments WHERE state IN ('dispatched','running','collecting')`).length, 0);
+  assert.equal(all(`SELECT v FROM kv WHERE k = 'paused'`)[0].v, '1');
+  assert.equal(all(`SELECT * FROM active_runs`).length, 0);
   assert.equal(all('SELECT * FROM live_wus').length, 0);
 });
 
@@ -1558,8 +1567,8 @@ test('/collected respects paused = 1; admin-paused fork stays paused past retry 
   await addFork(8, 'bob/-K-NOT_THEORY');
   // Dispatch 1 assignment to alice, then pause scheduler
   assert.equal((await schedule(env, { only: 'alice/-K-NOT_THEORY' })).assigned, 1);
-  const a = all('SELECT * FROM assignments')[0];
-  env.DB.raw.exec(`INSERT OR REPLACE INTO settings (k, v) VALUES ('paused', '1')`);
+  const a = all('SELECT * FROM active_runs')[0];
+  env.DB.raw.exec(`INSERT OR REPLACE INTO kv (k, v) VALUES ('paused', '1')`);
   const waiting = [];
   const res = await worker.fetch(new Request('https://c.example/collected', {
     method: 'POST',
@@ -1568,10 +1577,10 @@ test('/collected respects paused = 1; admin-paused fork stays paused past retry 
   }), env, { waitUntil: p => waiting.push(p) });
   assert.equal(res.status, 200);
   await Promise.all(waiting);
-  assert.equal(all(`SELECT * FROM assignments WHERE state IN ('dispatched','running','collecting')`).length, 0, 'paused scheduler must not dispatch on /collected');
+  assert.equal(all(`SELECT * FROM active_runs`).length, 0, 'paused scheduler must not dispatch on /collected');
 
   // Admin-paused fork stays paused past 6h; system-paused fork auto-resumes
-  env.DB.raw.exec(`DELETE FROM settings WHERE k = 'paused'`);
+  env.DB.raw.exec(`DELETE FROM kv WHERE k = 'paused'`);
   await adminReq('/admin/api/command', { method: 'POST', body: { cmd: 'fork', repo: 'alice/-K-NOT_THEORY', action: 'pause' } });
   const old = new Date(T0 - 8 * 3600e3).toISOString();
   env.DB.raw.exec(`UPDATE forks SET updated = '${old}' WHERE repo = 'alice/-K-NOT_THEORY'`);
@@ -1671,7 +1680,7 @@ test('strided WU dealing: interleaves open WUs evenly across multiple idle forks
   gh.status.need0 = Array.from({ length: 8 }, (_, i) => i);
   const r = await schedule(env, {});
   assert.equal(r.assigned, 2);
-  const asgs = all('SELECT repo, wus FROM assignments ORDER BY repo');
+  const asgs = all('SELECT repo, wus FROM active_runs ORDER BY repo');
   const aliceWus = JSON.parse(asgs.find(a => a.repo === 'alice/-K-NOT_THEORY').wus);
   const bobWus = JSON.parse(asgs.find(a => a.repo === 'bob/-K-NOT_THEORY').wus);
   assert.deepEqual(aliceWus, [0, 2, 4, 6]);
@@ -1682,7 +1691,7 @@ test('cancelled run: collects when a non-expired result artifact exists, fails i
   await addFork(7, 'alice/-K-NOT_THEORY');
   await addFork(8, 'bob/-K-NOT_THEORY');
   assert.equal((await schedule(env, {})).assigned, 2);
-  const asgs = all('SELECT * FROM assignments ORDER BY repo');
+  const asgs = all('SELECT * FROM active_runs ORDER BY repo');
   const alice = asgs.find(a => a.repo === 'alice/-K-NOT_THEORY');
   const bob = asgs.find(a => a.repo === 'bob/-K-NOT_THEORY');
   const baseFetch = globalThis.fetch;
@@ -1710,8 +1719,8 @@ test('cancelled run: collects when a non-expired result artifact exists, fails i
   };
   await sendCompleted('alice/-K-NOT_THEORY', 101, alice.id);
   await sendCompleted('bob/-K-NOT_THEORY', 102, bob.id);
-  const aliceAfter = all('SELECT id, state FROM assignments').find(x => x.id === alice.id);
-  const bobAfter = all('SELECT id, state, outcome FROM assignments').find(x => x.id === bob.id);
+  const aliceAfter = all('SELECT id, state FROM active_runs').find(x => x.id === alice.id);
+  const bobAfter = all('SELECT id, state, outcome FROM recent_runs').find(x => x.id === bob.id);
   assert.equal(aliceAfter.state, 'collecting', 'cancelled run with result artifact should trigger vol-collect');
   assert.equal(bobAfter.state, 'failed', 'cancelled run without result artifact should fail immediately');
   assert.equal(JSON.parse(bobAfter.outcome).reason, 'run cancelled');
@@ -1745,22 +1754,22 @@ test('getJson: prefers GitHub Contents API for raw.githubusercontent.com URLs an
   await addFork(7, 'alice/-K-NOT_THEORY');
   // 1. Contents API returns 200 -> uses fresh WUs ([5,6,7])
   await schedule(env, {});
-  let asg = all('SELECT wus FROM assignments')[0];
+  let asg = all('SELECT wus FROM active_runs')[0];
   assert.deepEqual(JSON.parse(asg.wus), [5, 6, 7]);
   // 2. Contents API returns 404 -> falls back cleanly to raw.githubusercontent.com ([1,2,3])
   contentsStatus = 404;
-  env.DB.raw.exec('DELETE FROM live_wus; DELETE FROM progress; DELETE FROM assignments;');
+  env.DB.raw.exec('DELETE FROM live_wus; DELETE FROM progress; DELETE FROM active_runs;');
   await schedule(env, {});
-  asg = all('SELECT wus FROM assignments')[0];
+  asg = all('SELECT wus FROM active_runs')[0];
   assert.deepEqual(JSON.parse(asg.wus), [1, 2, 3]);
 });
 
 test('dynamic sizing: auto-sizes fast/slow parts, respects cold-start fair-share, manual mode, and tail cap', async () => {
   withAdmin();
-  env.DB.raw.prepare(`DELETE FROM settings WHERE k = 'target_run_minutes'`).run();
+  env.DB.raw.prepare(`DELETE FROM kv WHERE k = 'target_run_minutes'`).run();
   const seedDoneParts = (secsList) => {
-    env.DB.raw.prepare(`INSERT INTO assignments (id, campaign, repo, wus, state, created, deadline, attempts, requests, finished)
-      VALUES ('aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', ?, 'seed/-K-NOT_THEORY', '[0]', 'done', '2026-12-01T00:00:00Z', '2026-12-01T06:00:00Z', 1, 0, '2026-12-01T01:00:00Z')`).run(gh.campaign.id);
+    env.DB.raw.prepare(`INSERT INTO recent_runs (id, campaign, repo, wus, state, created, finished)
+      VALUES ('aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', ?, 'seed/-K-NOT_THEORY', '[0]', 'done', '2026-12-01T00:00:00Z', '2026-12-01T01:00:00Z')`).run(gh.campaign.id);
     const ins = env.DB.raw.prepare(`INSERT INTO progress (assignment, R, state, seconds, nodes, updated) VALUES (?, ?, 'done', ?, 100, '2026-12-01T01:00:00Z')`);
     secsList.forEach((s, i) => ins.run('aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', i, s));
   };
@@ -1777,7 +1786,7 @@ test('dynamic sizing: auto-sizes fast/slow parts, respects cold-start fair-share
   assert.equal(st.sizing.computed_wus, 256);
 
   // 2. Fast parts (10s median, 300 min target => clamped to default 2048 parts/fork = 256 WUs)
-  env.DB.raw.exec(`DELETE FROM progress; DELETE FROM assignments;`);
+  env.DB.raw.exec(`DELETE FROM progress; DELETE FROM recent_runs;`);
   seedDoneParts([10, 10, 10, 10, 10]);
   st = await (await adminReq('/admin/api/state')).json();
   assert.equal(st.sizing.mode, 'auto');
@@ -1787,7 +1796,7 @@ test('dynamic sizing: auto-sizes fast/slow parts, respects cold-start fair-share
   assert.equal(st.sizing.computed_parts, 2048);
 
   // 3. Slow parts (3600s median, 300 min target => 400 parts => 50 WUs)
-  env.DB.raw.exec(`DELETE FROM progress; DELETE FROM assignments;`);
+  env.DB.raw.exec(`DELETE FROM progress; DELETE FROM recent_runs;`);
   seedDoneParts([3600, 3600, 3600, 3600]);
   st = await (await adminReq('/admin/api/state')).json();
   assert.equal(st.sizing.mode, 'auto');
@@ -1796,7 +1805,7 @@ test('dynamic sizing: auto-sizes fast/slow parts, respects cold-start fair-share
 
   // 4. Lowered max_parts_per_run=320 (600s median => 2400 parts => clamped to 320 parts = 40 WUs)
   await adminReq('/admin/api/command', { method: 'POST', body: { cmd: 'settings', settings: { max_parts_per_run: 320 } } });
-  env.DB.raw.exec(`DELETE FROM progress; DELETE FROM assignments;`);
+  env.DB.raw.exec(`DELETE FROM progress; DELETE FROM recent_runs;`);
   seedDoneParts([600, 600, 600, 600]);
   st = await (await adminReq('/admin/api/state')).json();
   assert.equal(st.sizing.mode, 'auto');
@@ -1810,21 +1819,21 @@ test('dynamic sizing: auto-sizes fast/slow parts, respects cold-start fair-share
   st = await (await adminReq('/admin/api/state')).json();
   assert.equal(st.sizing.computed_wus, 13);
   await schedule(env, {});
-  const dispatched = all(`SELECT repo, wus FROM assignments WHERE state = 'dispatched' ORDER BY repo`);
+  const dispatched = all(`SELECT repo, wus FROM active_runs WHERE state = 'dispatched' ORDER BY repo`);
   assert.equal(dispatched.length, 2);
   assert.equal(JSON.parse(dispatched[0].wus).length, 13);
   assert.equal(JSON.parse(dispatched[1].wus).length, 12);
 
   // 5b. Fair-share tail cap counts ALL active forks (busy + idle), not just idle ones
-  env.DB.raw.exec(`DELETE FROM live_wus; DELETE FROM assignments WHERE repo != 'seed/-K-NOT_THEORY';`);
+  env.DB.raw.exec(`DELETE FROM live_wus; DELETE FROM active_runs;`);
   await addFork(9, 'carol/-K-NOT_THEORY');
-  env.DB.raw.exec(`INSERT INTO assignments (id, campaign, repo, wus, state, created, deadline, attempts, requests)
+  env.DB.raw.exec(`INSERT INTO active_runs (id, campaign, repo, wus, state, created, deadline, attempts, requests)
     VALUES ('bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', '${gh.campaign.id}', 'alice/-K-NOT_THEORY', '[0]', 'running', '2026-12-01T00:00:00Z', '2026-12-01T06:00:00Z', 1, 0),
            ('cccccccccccccccccccccccccccccccc', '${gh.campaign.id}', 'bob/-K-NOT_THEORY', '[1]', 'running', '2026-12-01T00:00:00Z', '2026-12-01T06:00:00Z', 1, 0)`);
   env.DB.raw.exec(`INSERT INTO live_wus (campaign, wu, assignment) VALUES ('${gh.campaign.id}', 0, 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'), ('${gh.campaign.id}', 1, 'cccccccccccccccccccccccccccccccc')`);
   gh.status.need0 = Array.from({ length: 27 }, (_, i) => i); // 25 free open WUs, 3 total active forks (only carol idle) => ceil(25/3) = 9
   await schedule(env, {});
-  const carolAsg = all(`SELECT wus FROM assignments WHERE repo = 'carol/-K-NOT_THEORY' AND state = 'dispatched'`)[0];
+  const carolAsg = all(`SELECT wus FROM active_runs WHERE repo = 'carol/-K-NOT_THEORY' AND state = 'dispatched'`)[0];
   assert.equal(JSON.parse(carolAsg.wus).length, 9);
 
   // 6. Manual mode (target_run_minutes = 0): uses manual fixed assignment_wus
@@ -1840,7 +1849,7 @@ test('dynamic sizing: auto-sizes fast/slow parts, respects cold-start fair-share
 test('progress: bin_done batches multiple done and failed parts in one request', async () => {
   await addFork(7, 'alice/-K-NOT_THEORY');
   await schedule(env, {});
-  const id = all('SELECT id FROM assignments')[0].id;
+  const id = all('SELECT id FROM active_runs')[0].id;
   const r = await progressReq(await oidc(), {
     assignment: id,
     event: 'bin_done',
@@ -1856,7 +1865,7 @@ test('progress: bin_done batches multiple done and failed parts in one request',
     [2, 'done', 18, 3000],
     [3, 'failed', 5, null],
   ]);
-  assert.equal(all(`SELECT requests FROM assignments WHERE id = '${id}'`)[0].requests, 1);
+  assert.equal(all(`SELECT requests FROM active_runs WHERE id = '${id}'`)[0].requests, 1);
 });
 
 test('liquid range mode: divides remaining intervals evenly across F forks and banks partial ranges on collect', async () => {
@@ -1871,7 +1880,7 @@ test('liquid range mode: divides remaining intervals evenly across F forks and b
   await addFork(9, 'carol/-K-NOT_THEORY');
   const sr = await schedule(env, {});
   assert.equal(sr.assigned, 3);
-  const asgs = all(`SELECT id, repo, wus FROM assignments WHERE state = 'dispatched' ORDER BY repo`);
+  const asgs = all(`SELECT id, repo, wus FROM active_runs WHERE state = 'dispatched' ORDER BY repo`);
   assert.equal(asgs.length, 3);
   assert.deepEqual(JSON.parse(asgs[0].wus), ['0:334']);
   assert.deepEqual(JSON.parse(asgs[1].wus), ['334:668']);
@@ -1897,7 +1906,7 @@ test('liquid range mode: divides remaining intervals evenly across F forks and b
   // Next schedule gives Alice the uncovered tail [120, 334) without overlapping bob or carol.
   const sr2 = await schedule(env, {});
   assert.equal(sr2.assigned, 1);
-  const aliceNext = all(`SELECT wus FROM assignments WHERE repo = 'alice/-K-NOT_THEORY' AND state = 'dispatched'`)[0];
+  const aliceNext = all(`SELECT wus FROM active_runs WHERE repo = 'alice/-K-NOT_THEORY' AND state = 'dispatched'`)[0];
   assert.deepEqual(JSON.parse(aliceNext.wus), ['120:334']);
 });
 
@@ -1908,9 +1917,9 @@ test('collected: witness status auto-pauses controller and fires alert without s
   const id = await oneAssignment();
   const r = await collectedReq({ assignment: id, status: 'witness', kind: 'witness', reason: 'counterexample witness for 5_2' });
   assert.equal(r.status, 200);
-  assert.equal(all(`SELECT v FROM settings WHERE k = 'paused'`)[0].v, '1');
+  assert.equal(all(`SELECT v FROM kv WHERE k = 'paused'`)[0].v, '1');
   assert.equal(forks()[0].state, 'active');
-  assert.equal(all(`SELECT state FROM assignments WHERE id = '${id}'`)[0].state, 'done');
+  assert.equal(all(`SELECT state FROM recent_runs WHERE id = '${id}'`)[0].state, 'done');
   assert.ok(events().some(e => e.kind === 'witness' && /WITNESS QUARANTINED/.test(e.detail)));
   assert.ok(sent.length >= 1 && /witness/i.test(sent[0].content));
   delete env.ALERT_WEBHOOK;
@@ -1927,60 +1936,60 @@ test('PR2: accepted_ranges CDN-lag guard, collect cap=2, failure without artifac
   await addFork(8, 'bob/-K-NOT_THEORY');
   await addFork(9, 'carol/-K-NOT_THEORY');
   await schedule(env, {});
-  const asgs = all(`SELECT id, repo, wus FROM assignments ORDER BY repo`);
+  const asgs = all(`SELECT id, repo, wus FROM active_runs ORDER BY repo`);
   assert.equal(asgs.length, 3);
 
   // 1. Alice finishes [0, 100) while status.json still lags at [[0, 1000]].
   await collectedReq({ assignment: asgs[0].id, status: 'accepted', tasks_accepted: 100, ranges_accepted: [[0, 100]] });
-  const savedAcc = JSON.parse(all(`SELECT v FROM settings WHERE k = 'accepted_ranges:C'`)[0].v);
+  const savedAcc = JSON.parse(all(`SELECT v FROM kv WHERE k = 'accepted_ranges:C'`)[0].v);
   assert.deepEqual(savedAcc, [[0, 100]]);
   await schedule(env, {});
-  const aliceNext = all(`SELECT wus FROM assignments WHERE repo = 'alice/-K-NOT_THEORY' AND state = 'dispatched'`)[0];
+  const aliceNext = all(`SELECT wus FROM active_runs WHERE repo = 'alice/-K-NOT_THEORY' AND state = 'dispatched'`)[0];
   assert.deepEqual(JSON.parse(aliceNext.wus), ['100:334']);
 
   // Once status.json catches up past 100, accepted_ranges is trimmed automatically.
   gh.status.remaining = [[100, 1000]];
   await schedule(env, {});
-  assert.equal(all(`SELECT v FROM settings WHERE k = 'accepted_ranges:C'`).length, 0);
+  assert.equal(all(`SELECT v FROM kv WHERE k = 'accepted_ranges:C'`).length, 0);
 
-  // 2. Collect concurrency cap = 2: 3rd completed run queues with dispatches = 0, dequeues on /collected.
+  // 2. Collect concurrency cap = 2: 3rd completed run queues with collect_attempts = 0, dequeues on /collected.
   gh.calls.length = 0;
-  const aliceId = aliceNext ? all(`SELECT id FROM assignments WHERE repo = 'alice/-K-NOT_THEORY' AND state = 'dispatched'`)[0].id : asgs[0].id;
+  const aliceId = aliceNext ? all(`SELECT id FROM active_runs WHERE repo = 'alice/-K-NOT_THEORY' AND state = 'dispatched'`)[0].id : asgs[0].id;
   await hook('workflow_run', runEvent('completed', aliceId, { id: 1001 }));
   await hook('workflow_run', { ...runEvent('completed', asgs[1].id, { id: 1002 }), repository: { full_name: 'bob/-K-NOT_THEORY' } });
   await hook('workflow_run', { ...runEvent('completed', asgs[2].id, { id: 1003 }), repository: { full_name: 'carol/-K-NOT_THEORY' } });
   assert.equal(collectCalls().length, 2);
-  assert.equal(all(`SELECT dispatches FROM collecting WHERE assignment = '${asgs[2].id}'`)[0].dispatches, 0);
+  assert.equal(all(`SELECT collect_attempts FROM active_runs WHERE id = '${asgs[2].id}'`)[0].collect_attempts, 0);
   await collectedReq({ assignment: aliceId, status: 'accepted', tasks_accepted: 234, ranges_accepted: [[100, 334]] });
   assert.equal(collectCalls().length, 3);
-  assert.equal(all(`SELECT dispatches FROM collecting WHERE assignment = '${asgs[2].id}'`)[0].dispatches, 1);
+  assert.equal(all(`SELECT collect_attempts FROM active_runs WHERE id = '${asgs[2].id}'`)[0].collect_attempts, 1);
 
   // 3. Failure run with total_count: 0 skips vol-collect and fails immediately.
   extraRoutes([[/\/actions\/runs\/2001\/artifacts\?name=result/, () => reply({ total_count: 0, artifacts: [] })]]);
   gh.status.remaining = [[334, 1200]];
   await schedule(env, {});
-  const aliceFailId = all(`SELECT id FROM assignments WHERE repo = 'alice/-K-NOT_THEORY' AND state = 'dispatched'`)[0].id;
+  const aliceFailId = all(`SELECT id FROM active_runs WHERE repo = 'alice/-K-NOT_THEORY' AND state = 'dispatched'`)[0].id;
   const callsBefore = collectCalls().length;
   await hook('workflow_run', runEvent('completed', aliceFailId, { id: 2001, conclusion: 'failure' }));
   assert.equal(collectCalls().length, callsBefore);
-  assert.equal(all(`SELECT state, outcome FROM assignments WHERE id = '${aliceFailId}'`)[0].state, 'failed');
+  assert.equal(all(`SELECT state, outcome FROM recent_runs WHERE id = '${aliceFailId}'`)[0].state, 'failed');
 });
 
-test('PR3: vm_done atomically updates assignments counters with zero progress rows; /status has SWR cache header', async () => {
+test('PR3: vm_done atomically updates active_runs counters with zero progress rows; /status has SWR cache header', async () => {
   await addFork(7, 'alice/-K-NOT_THEORY');
   await schedule(env, {});
-  const id = all('SELECT id FROM assignments')[0].id;
+  const id = all('SELECT id FROM active_runs')[0].id;
   const r1 = await progressReq(await oidc(), { assignment: id, event: 'vm_done', tasks: 120, nodes: 50000, secs: 1800, failed_chunks: 0 });
   const r2 = await progressReq(await oidc(), { assignment: id, event: 'vm_done', tasks: 80, nodes: 30000, secs: 1200, failed_chunks: 1 });
   assert.equal(r1.status, 200);
   assert.equal(r2.status, 200);
   assert.equal(all(`SELECT * FROM progress WHERE assignment = '${id}'`).length, 0);
   assert.deepEqual(
-    all(`SELECT vms_done, tasks_done, nodes_done, cpu_secs FROM assignments WHERE id = '${id}'`)[0],
+    all(`SELECT vms_done, tasks_done, nodes_done, cpu_secs FROM active_runs WHERE id = '${id}'`)[0],
     { vms_done: 2, tasks_done: 200, nodes_done: 80000, cpu_secs: 3000 },
   );
   const stRes = await worker.fetch(new Request('https://c.example/status'), env);
-  assert.match(stRes.headers.get('Cache-Control'), /stale-while-revalidate=300/);
+  assert.match(stRes.headers.get('Cache-Control'), /stale-while-revalidate=600/);
 });
 
 test('PR3: transient 429/5xx triggers exponential backoff without pausing fork; 404/409 give actionable reason', async () => {
@@ -1988,8 +1997,9 @@ test('PR3: transient 429/5xx triggers exponential backoff without pausing fork; 
   gh.dispatchStatus = 500;
   await schedule(env, {});
   assert.equal(forks()[0].state, 'active'); // NOT paused on transient 500
-  const bo = JSON.parse(all(`SELECT v FROM settings WHERE k = 'backoff:alice/-K-NOT_THEORY'`)[0].v);
-  assert.equal(bo.tries, 1);
+  const fk = all(`SELECT backoff_until, backoff_tries FROM forks WHERE repo = 'alice/-K-NOT_THEORY'`)[0];
+  assert.equal(fk.backoff_tries, 1);
+  assert.ok(fk.backoff_until);
   // While backed off, next schedule skips the fork.
   gh.dispatchStatus = 204;
   const rSkip = await schedule(env, {});
@@ -2021,7 +2031,7 @@ test('range_quorum: with no never-run range free, pending chunks go to another o
   await addFork(7, 'alice/-K-NOT_THEORY');
   await addFork(8, 'bob/-K-NOT_THEORY');
   await schedule(env, {});
-  const got = Object.fromEntries(all(`SELECT repo, wus FROM assignments`).map(a => [a.repo.split('/')[0], JSON.parse(a.wus)]));
+  const got = Object.fromEntries(all(`SELECT repo, wus FROM active_runs`).map(a => [a.repo.split('/')[0], JSON.parse(a.wus)]));
   assert.deepEqual(got.alice, ['200:300']);
   assert.deepEqual(got.bob, ['0:100', '100:150']);   // half each; adjacent chunks stay separate tokens
   assert.ok(!events().some(e => e.kind === 'campaign_done'));
@@ -2031,14 +2041,14 @@ test('range_quorum: never-run ranges come first; a recently collected range is n
   quorumCampaign({ remaining: [[900, 1000]], covered_tasks: 900 });
   await addFork(8, 'bob/-K-NOT_THEORY');
   await schedule(env, {});
-  const first = all(`SELECT id, wus FROM assignments`)[0];
+  const first = all(`SELECT id, wus FROM active_runs`)[0];
   assert.deepEqual(JSON.parse(first.wus), ['900:1000']);
   await collectedReq({ assignment: first.id, status: 'accepted', tasks_accepted: 100, ranges_accepted: [[900, 1000]] });
   gh.status.remaining = [];
-  env.DB.raw.prepare(`INSERT INTO assignments (id, campaign, repo, wus, state, created, finished) VALUES (?, 'C', 'x/y', '["0:100"]', 'done', ?, ?)`)
+  env.DB.raw.prepare(`INSERT INTO recent_runs (id, campaign, repo, wus, state, created, finished) VALUES (?, 'C', 'x/y', '["0:100"]', 'done', ?, ?)`)
     .run('f'.repeat(32), new Date(T0 - 60e3).toISOString(), new Date(T0 - 60e3).toISOString().replace('.000Z', 'Z'));
   await schedule(env, {});
-  assert.deepEqual(JSON.parse(all(`SELECT wus FROM assignments WHERE state = 'dispatched'`)[0].wus), ['100:200']);
+  assert.deepEqual(JSON.parse(all(`SELECT wus FROM active_runs WHERE state = 'dispatched'`)[0].wus), ['100:200']);
 });
 
 test('range_quorum: a fork gets nothing when only its own chunks are pending', async () => {
@@ -2054,12 +2064,12 @@ test('range_quorum: a conflict pauses the scheduler and alerts once; resuming ho
   quorumCampaign({ conflict_count: 1 });
   await addFork(7, 'alice/-K-NOT_THEORY');
   assert.equal((await schedule(env, {})).skipped, 'paused');
-  assert.equal(all(`SELECT v FROM settings WHERE k = 'paused'`)[0].v, '1');
+  assert.equal(all(`SELECT v FROM kv WHERE k = 'paused'`)[0].v, '1');
   assert.equal(sent.filter(s => /conflict/i.test(s.content)).length, 1);
-  env.DB.raw.exec(`DELETE FROM settings WHERE k = 'paused'`);
+  env.DB.raw.exec(`DELETE FROM kv WHERE k = 'paused'`);
   assert.equal((await schedule(env, {})).assigned, 1);
   gh.status.conflict_count = 2;
-  env.DB.raw.exec(`DELETE FROM assignments`);
+  env.DB.raw.exec(`DELETE FROM active_runs`);
   assert.equal((await schedule(env, {})).skipped, 'paused');
   delete env.ALERT_WEBHOOK;
 });
@@ -2067,6 +2077,78 @@ test('range_quorum: a conflict pauses the scheduler and alerts once; resuming ho
 test('range_quorum: /collected with conflicts pauses at once', async () => {
   const id = await oneAssignment();
   await collectedReq({ assignment: id, status: 'accepted', conflicts: 1 });
-  assert.equal(all(`SELECT v FROM settings WHERE k = 'paused'`)[0].v, '1');
+  assert.equal(all(`SELECT v FROM kv WHERE k = 'paused'`)[0].v, '1');
   assert.ok(events().some(e => e.kind === 'conflict'));
+});
+
+// --- D1 v2 bounded schema & low-quota invariants (Issue #9) ----------------------------------------
+
+test('D1 v2 EXPLAIN QUERY PLAN: single secondary index, zero temp B-trees on hot queries', () => {
+  const explicitIdx = all(`SELECT name FROM sqlite_master WHERE type = 'index' AND sql IS NOT NULL`).map(r => r.name);
+  assert.deepEqual(explicitIdx, ['idx_active_run_id']);
+
+  const plan = (sql, ...args) => env.DB.raw.prepare(`EXPLAIN QUERY PLAN ${sql}`).all(...args).map(r => r.detail).join(' | ');
+  const pRun = plan('SELECT * FROM active_runs WHERE run_id = ?', 12345);
+  assert.match(pRun, /idx_active_run_id/, `expected idx_active_run_id, got: ${pRun}`);
+
+  const pRecent = plan('SELECT id, campaign, repo, wus, state, outcome, run_id, tasks_done, created, finished FROM recent_runs ORDER BY seq DESC LIMIT 20');
+  assert.doesNotMatch(pRecent, /TEMP B-TREE/i, `recent_runs ORDER BY seq DESC must not use TEMP B-TREE: ${pRecent}`);
+
+  const pKv = plan('SELECT k, v FROM kv WHERE k = ?', 'events_ring');
+  assert.match(pKv, /SEARCH kv USING INDEX sqlite_autoindex_kv_1/i, `expected PK lookup on kv: ${pKv}`);
+});
+
+test('D1 v2: idle no-op cron tick performs 0 D1 writes', async () => {
+  await addFork(7, 'alice/-K-NOT_THEORY');
+  await schedule(env, {});
+  assert.equal(all('SELECT * FROM active_runs').length, 1);
+  env.CLOCK = () => T0 + 16 * 60e3;
+  env.DB.writes = 0;
+  const r = await schedule(env, { cron: true });
+  assert.equal(r.assigned, 0);
+  assert.equal(env.DB.writes, 0, 'idle no-op cron tick must perform 0 D1 writes');
+});
+
+test('D1 v2: MAX_DISPATCH_PER_PASS = 10 caps batched multi-fork dispatch', async () => {
+  gh.campaign.mode = 'range';
+  gh.campaign.total_tasks = 10000;
+  gh.status = {
+    campaign: 'C', mode: 'range', total_tasks: 10000, covered_tasks: 0,
+    remaining: [[0, 10000]], n_wus: 10000, accepted: 0, need0: [], need1: [], disputed: [], credit: {},
+  };
+  for (let i = 1; i <= 14; i++) await addFork(100 + i, `f${i}/-K-NOT_THEORY`);
+  const r1 = await schedule(env, {});
+  assert.equal(r1.assigned, 10);
+  assert.equal(all('SELECT * FROM active_runs').length, 10);
+  const r2 = await schedule(env, {});
+  assert.equal(r2.assigned, 4);
+  assert.equal(all('SELECT * FROM active_runs').length, 14);
+});
+
+test('D1 v2: recent_runs is strictly capped at 100 rows and events_ring at 50 items', async () => {
+  for (let i = 0; i < 105; i++) {
+    const ts = new Date(T0 - (200 - i) * 1000).toISOString();
+    env.DB.raw.prepare(`INSERT INTO recent_runs (id, campaign, repo, wus, state, created, finished) VALUES (?, 'C', 'old/x', '["0:10"]', 'done', ?, ?)`)
+      .run(String(i).padStart(32, '0'), ts, ts);
+  }
+  await addFork(7, 'alice/-K-NOT_THEORY');
+  const id = await oneAssignment();
+  await collectedReq({ assignment: id, status: 'accepted', wus_accepted: [0, 1, 2] });
+  assert.equal(all('SELECT COUNT(*) AS n FROM recent_runs')[0].n, 100);
+
+  // Trigger 60 events -> ring must stay capped at 50
+  for (let i = 0; i < 60; i++) {
+    gh.repos[`bad${i}/x`] = repoInfo(`bad${i}/x`, { private: true });
+    await hook('installation', installed(500 + i, [`bad${i}/x`]));
+  }
+  assert.equal(events().length, 50);
+});
+
+test('D1 v2: /admin page uses 60s polling and pauses when document.visibilityState !== visible', async () => {
+  withAdmin();
+  const res = await adminReq('/admin');
+  assert.equal(res.status, 200);
+  const html = await res.text();
+  assert.match(html, /const AUTO_MS = 60000;/);
+  assert.match(html, /document\.visibilityState === 'visible'/);
 });

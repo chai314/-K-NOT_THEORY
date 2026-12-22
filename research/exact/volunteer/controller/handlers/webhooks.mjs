@@ -1,13 +1,12 @@
 // GitHub App webhook handler (Layer 3).
 
 import { dec, iso, json, now } from '../lib/util.mjs';
-import { LIVE, exec, finish, log, one, q, rows, setSetting } from '../infra/db.mjs';
+import { LIVE, exec, finish, log, one, q, rows } from '../infra/db.mjs';
 import { WORKFLOW_PATH, checkFork, syncFork } from '../infra/github.mjs';
 import { signatureOk } from '../infra/auth.mjs';
 import { runCompleted, schedule } from './scheduler.mjs';
 
 const MAX_BODY = 1024 * 1024;
-const LAST_WEBHOOK_GAP_MS = 60 * 1000;
 
 async function registerInstallation(env, installationId, fullNames) {
   const t = iso(now(env));
@@ -31,8 +30,8 @@ async function registerInstallation(env, installationId, fullNames) {
 }
 
 async function releaseFork(env, repo, why) {
-  for (const a of await rows(env, `SELECT id FROM assignments WHERE repo = ? AND state IN ('dispatched','running','collecting')`, repo)) {
-    await finish(env, a.id, 'failed', { reason: why });
+  for (const a of await rows(env, `SELECT * FROM active_runs WHERE repo = ?`, repo)) {
+    await finish(env, a, 'failed', { reason: why });
   }
 }
 
@@ -70,7 +69,7 @@ async function onInstallationRepositories(env, p) {
 async function assignmentOfRun(env, run, repoFull) {
   const m = /^knot ([0-9a-f]{32})$/.exec(String(run.display_title || run.run_name || ''));
   if (!m) return null;
-  const a = await one(env, 'SELECT * FROM assignments WHERE id = ?', m[1]);
+  const a = await one(env, 'SELECT * FROM active_runs WHERE id = ?', m[1]);
   if (!a || String(a.repo).toLowerCase() !== String(repoFull).toLowerCase()) return null;
   return a;
 }
@@ -90,27 +89,14 @@ async function onWorkflowRun(env, p, ctx) {
   const a = await assignmentOfRun(env, run, repoFull);
   if (!a || !LIVE.includes(a.state) || !Number.isInteger(run.id)) return;
   if (a.state === 'collecting') return;
-  await exec(env, 'UPDATE assignments SET run_id = ? WHERE id = ?', run.id, a.id);
   if (p.action === 'in_progress') {
-    await exec(env, `UPDATE assignments SET state = 'running' WHERE id = ? AND state = 'dispatched'`, a.id);
+    await exec(env, `UPDATE active_runs SET run_id = ?, state = CASE WHEN state = 'dispatched' THEN 'running' ELSE state END WHERE id = ?`, run.id, a.id);
   } else if (p.action === 'completed') {
     await runCompleted(env, a, run);
     if (ctx?.waitUntil) ctx.waitUntil(schedule(env, { event: true }));
+  } else {
+    await exec(env, 'UPDATE active_runs SET run_id = ? WHERE id = ?', run.id, a.id);
   }
-}
-
-/** workflow_job webhooks are a fast 200 no-op to eliminate high-volume D1 writes. */
-async function onWorkflowJob(_env, _p) {
-  return;
-}
-
-async function noteWebhook(env, event) {
-  try {
-    const t = now(env);
-    const last = Date.parse(String((await one(env, 'SELECT v FROM settings WHERE k = ?', 'last_webhook'))?.v || '').split(' ')[0]);
-    if (Number.isFinite(last) && t - last < LAST_WEBHOOK_GAP_MS) return;
-    await setSetting(env, 'last_webhook', `${iso(t)} ${String(event).slice(0, 40)}`);
-  } catch { /* old database */ }
 }
 
 async function onPushMain(env) {
@@ -142,8 +128,8 @@ export async function webhook(request, env, ctx) {
   let p;
   try { p = JSON.parse(dec.decode(raw)); } catch { return json({ error: 'bad json' }, 400); }
   const event = request.headers.get('X-GitHub-Event');
+  // workflow_job is a fast 200 no-op (0 D1 reads/writes); noteWebhook() removed in D1 v2.
   if (event === 'workflow_job') return json({ ok: true });
-  await noteWebhook(env, event);
   const soon = () => { if (ctx?.waitUntil) ctx.waitUntil(schedule(env, { event: true })); };
   if (event === 'installation') { await onInstallation(env, p); if (p.action === 'created' || p.action === 'unsuspend') soon(); }
   else if (event === 'installation_repositories') { await onInstallationRepositories(env, p); if ((p.repositories_added || []).length) soon(); }

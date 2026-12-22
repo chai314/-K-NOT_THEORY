@@ -52,10 +52,15 @@ export async function estimateAssignmentWus(env, campaign, wuSize, fallbackWus, 
   const maxWus = maxAssignmentWus({ wu_size: size }, effectiveMaxParts);
   const fb = Math.max(1, Math.min(maxWus, Math.floor(Number(fallbackWus) || 1)));
   const tMin = targetMin === undefined || targetMin === '' || targetMin === null ? DEFAULT_TARGET_RUN_MIN : Number(targetMin);
-  const recentIds = (await rows(env, `SELECT id FROM assignments WHERE campaign = ? AND state IN ('done','running','collecting')
+  const activeIds = (await rows(env, `SELECT id FROM active_runs WHERE campaign = ? AND state IN ('running','collecting')
     ORDER BY created DESC LIMIT 3`, campaign)).map(x => x.id);
+  const recentIds = activeIds.length < 3
+    ? (await rows(env, `SELECT id FROM recent_runs WHERE campaign = ? AND state = 'done'
+        ORDER BY seq DESC LIMIT ?`, campaign, 3 - activeIds.length)).map(x => x.id)
+    : [];
+  const sampleIds = [...activeIds, ...recentIds];
   const samples = [];
-  for (const id of recentIds) {
+  for (const id of sampleIds) {
     if (samples.length >= 40) break;
     const need = 40 - samples.length;
     const partRows = await rows(env, `SELECT seconds AS s FROM progress
@@ -102,8 +107,8 @@ export async function estimateAssignmentWus(env, campaign, wuSize, fallbackWus, 
 
 /** Estimate a fork's 1.5x expected 5-hour task budget from recent completed range assignments. */
 export async function estimateRangeBudget(env, campaign, repo) {
-  const recent = await rows(env, `SELECT repo, created, finished, outcome FROM assignments
-    WHERE campaign = ? AND state = 'done' AND finished IS NOT NULL ORDER BY finished DESC LIMIT 30`, campaign);
+  const recent = await rows(env, `SELECT repo, created, finished, outcome FROM recent_runs
+    WHERE campaign = ? AND state = 'done' ORDER BY seq DESC LIMIT 30`, campaign);
   const computeRate = list => {
     let tasks = 0, secs = 0;
     for (const row of list) {

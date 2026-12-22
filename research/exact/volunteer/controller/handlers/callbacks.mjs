@@ -3,7 +3,9 @@
 import { ID_RE, iso, json, now, sameSecret } from '../lib/util.mjs';
 import { parseRanges } from '../lib/intervals.mjs';
 import { updateForkVelocity } from '../lib/velocity.mjs';
-import { LIVE, alert, exec, finish, getSettings, log, noteConflicts, one, q, setSetting } from '../infra/db.mjs';
+import {
+  LIVE, alert, exec, finish, getSettings, kvUpsertStmt, log, noteConflicts, one, q, setSetting,
+} from '../infra/db.mjs';
 import { WORKFLOW_PATH } from '../infra/github.mjs';
 import { verifyOidc } from '../infra/auth.mjs';
 import { drainCollectQueue, schedule } from './scheduler.mjs';
@@ -21,15 +23,18 @@ export async function progress(request, env) {
   let b;
   try { b = JSON.parse(text); } catch { return json({ error: 'bad json' }, 400); }
   if (!b || !ID_RE.test(String(b.assignment))) return json({ error: 'bad assignment' }, 400);
-  const a = await one(env, 'SELECT * FROM assignments WHERE id = ?', b.assignment);
-  if (!a) return json({ error: 'unknown assignment' }, 404);
+  const a = await one(env, 'SELECT * FROM active_runs WHERE id = ?', b.assignment);
+  if (!a) {
+    const past = await one(env, 'SELECT id, state FROM recent_runs WHERE id = ? ORDER BY seq DESC LIMIT 1', b.assignment);
+    return past ? json({ error: 'assignment is not live' }, 409) : json({ error: 'unknown assignment' }, 404);
+  }
   const repo = String(claims.repository || '').toLowerCase();
   const ref = String(claims.workflow_ref || '').toLowerCase();
   if (repo !== String(a.repo).toLowerCase()) return json({ error: 'wrong repository' }, 403);
   if (!ref.startsWith(`${repo}/${WORKFLOW_PATH}@`)) return json({ error: 'wrong workflow' }, 403);
   if (claims.runner_environment !== 'github-hosted') return json({ error: 'runner is not github-hosted' }, 403);
   if (!LIVE.includes(a.state)) return json({ error: 'assignment is not live' }, 409);
-  const used = await exec(env, 'UPDATE assignments SET requests = requests + 1 WHERE id = ? AND requests < ?', a.id, MAX_REQUESTS_PER_ASSIGNMENT);
+  const used = await exec(env, 'UPDATE active_runs SET requests = requests + 1 WHERE id = ? AND requests < ?', a.id, MAX_REQUESTS_PER_ASSIGNMENT);
   if (!used.meta?.changes) return json({ error: 'rate limit' }, 429);
 
   const t = iso(now(env));
@@ -37,9 +42,9 @@ export async function progress(request, env) {
   const num = x => (typeof x === 'number' && Number.isFinite(x) && x >= 0 ? x : null);
   const int0 = x => (typeof x === 'number' && Number.isFinite(x) && x >= 0 ? Math.floor(x) : 0);
   if (b.event === 'built') {
-    await exec(env, `UPDATE assignments SET state = 'running' WHERE id = ? AND state = 'dispatched'`, a.id);
+    await exec(env, `UPDATE active_runs SET state = 'running' WHERE id = ? AND state = 'dispatched'`, a.id);
   } else if (b.event === 'vm_done') {
-    await exec(env, `UPDATE assignments SET
+    await exec(env, `UPDATE active_runs SET
         vms_done = COALESCE(vms_done, 0) + 1,
         tasks_done = COALESCE(tasks_done, 0) + ?,
         nodes_done = COALESCE(nodes_done, 0) + ?,
@@ -101,8 +106,13 @@ export async function collected(request, env, ctx) {
   let b;
   try { b = JSON.parse(await request.text()); } catch { return json({ error: 'bad json' }, 400); }
   if (!b || !ID_RE.test(String(b.assignment))) return json({ error: 'bad assignment' }, 400);
-  const a = await one(env, 'SELECT * FROM assignments WHERE id = ?', b.assignment);
-  if (!a) return json({ error: 'unknown assignment' }, 404);
+  const a = await one(env, 'SELECT * FROM active_runs WHERE id = ?', b.assignment);
+  if (!a) {
+    const past = await one(env, 'SELECT id, campaign, state FROM recent_runs WHERE id = ? ORDER BY seq DESC LIMIT 1', b.assignment);
+    if (!past) return json({ error: 'unknown assignment' }, 404);
+    if (Number.isInteger(b.conflicts) && b.conflicts > 0) await noteConflicts(env, past.campaign, b.conflicts, await getSettings(env));
+    return json({ ok: true, ignored: `assignment is ${past.state}` });
+  }
   if (Number.isInteger(b.conflicts) && b.conflicts > 0) await noteConflicts(env, a.campaign, b.conflicts, await getSettings(env));
   if (!LIVE.includes(a.state)) return json({ ok: true, ignored: `assignment is ${a.state}` });
   const list = x => (Array.isArray(x) ? x.filter(Number.isInteger) : []);
@@ -122,15 +132,15 @@ export async function collected(request, env, ctx) {
     const rawWus = JSON.parse(a.wus || '[]');
     const isRangeAsg = Array.isArray(rawWus) && rawWus.some(x => typeof x === 'string' && x.includes(':'));
     if (isRangeAsg) {
+      const extra = [];
       if (rangesAcc.length) {
         const setKey = `accepted_ranges:${a.campaign}`;
         const curSet = await getSettings(env);
         let prev = [];
         try { prev = parseRanges(JSON.parse(curSet[setKey] || '[]')); } catch { prev = []; }
         const merged = parseRanges([...prev, ...rangesAcc]);
-        await setSetting(env, setKey, JSON.stringify(merged));
+        extra.push(kvUpsertStmt(env, setKey, JSON.stringify(merged)));
       }
-      const extra = [];
       try {
         const forkRow = await one(env, 'SELECT ewma_campaign, ewma_tasks_ch, ewma_mnodes_cs, ewma_cv, ewma_eff, ewma_samples FROM forks WHERE lower(repo) = lower(?)', a.repo);
         if (forkRow) {
@@ -157,33 +167,42 @@ export async function collected(request, env, ctx) {
           }
         }
       } catch { /* never fail /collected on EWMA update error */ }
-      await finish(env, a.id, 'done', outcome, extra);
+      await finish(env, a, 'done', outcome, extra);
       await log(env, 'collected', `${a.repo}: ${tasksAcc.toLocaleString()} task(s) recorded across ${rangesAcc.length} range(s)`);
     } else {
       const mine = new Set(rawWus);
       outcome.wus_accepted = outcome.wus_accepted.filter(w => mine.has(w));
-      await finish(env, a.id, 'done', outcome,
-        outcome.wus_accepted.map(w => q(env, 'INSERT OR IGNORE INTO accepted (campaign, wu) VALUES (?, ?)', a.campaign, w)));
+      const extra = [];
+      if (outcome.wus_accepted.length) {
+        const accKey = `accepted_wus:${a.campaign}`;
+        const curRow = await one(env, 'SELECT v FROM kv WHERE k = ?', accKey);
+        let prev = [];
+        try { prev = JSON.parse(curRow?.v || '[]'); if (!Array.isArray(prev)) prev = []; } catch { prev = []; }
+        const merged = [...new Set([...prev, ...outcome.wus_accepted])].sort((x, y) => x - y);
+        extra.push(kvUpsertStmt(env, accKey, JSON.stringify(merged)));
+      }
+      await finish(env, a, 'done', outcome, extra);
       await log(env, 'collected', `${a.repo}: ${outcome.wus_accepted.length} work unit(s) recorded, ${outcome.wus_unfinished.length} unfinished`);
     }
   } else if (b.status === 'witness') {
-    await setSetting(env, 'paused', '1');
-    await finish(env, a.id, 'done', outcome);
+    await finish(env, a, 'done', outcome, [kvUpsertStmt(env, 'paused', '1')]);
     const msg = `WITNESS QUARANTINED from ${a.repo} (assignment ${a.id.slice(0, 8)}): ${outcome.reason || 'ok=false reported'}`;
     await log(env, 'witness', msg);
     try { await alert(env, 'witness', msg, true); } catch { /* never fail /collected on alert error */ }
   } else if (b.status === 'error' && b.kind === 'stale') {
-    await finish(env, a.id, 'failed', outcome);
-    await exec(env, `UPDATE forks SET state = 'needs_sync', suspended_reason = ?, updated = ? WHERE lower(repo) = lower(?) AND state IN ('active', 'paused', 'needs_sync')`,
-      'out of date: press "Sync fork" on GitHub', iso(now(env)), a.repo);
+    await finish(env, a, 'failed', outcome, [
+      q(env, `UPDATE forks SET state = 'needs_sync', suspended_reason = ?, updated = ? WHERE lower(repo) = lower(?) AND state IN ('active', 'paused', 'needs_sync')`,
+        'out of date: press "Sync fork" on GitHub', iso(now(env)), a.repo),
+    ]);
     await log(env, 'needs_sync', `${a.repo}: the signed commit is not between min_commit and main (${outcome.reason.slice(0, 120)})`);
   } else if (b.status === 'refused') {
-    await finish(env, a.id, 'failed', outcome);
-    await exec(env, `UPDATE forks SET state = 'suspended', suspended_reason = ?, updated = ? WHERE lower(repo) = lower(?)`,
-      outcome.reason || 'result refused', iso(now(env)), a.repo);
+    await finish(env, a, 'failed', outcome, [
+      q(env, `UPDATE forks SET state = 'suspended', suspended_reason = ?, updated = ? WHERE lower(repo) = lower(?)`,
+        outcome.reason || 'result refused', iso(now(env)), a.repo),
+    ]);
     await log(env, 'refused', `${a.repo}: ${outcome.reason}`);
   } else {
-    await finish(env, a.id, 'failed', outcome);
+    await finish(env, a, 'failed', outcome);
     await log(env, 'error', `${a.repo}: collection failed (${outcome.reason})`);
   }
   try { await drainCollectQueue(env); } catch { /* retried on next unstick/cron */ }
