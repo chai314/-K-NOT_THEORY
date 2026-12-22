@@ -36,24 +36,29 @@ jobs:
         run: |
           set -euo pipefail
           g++ -O3 -march=native -std=c++17 -o bfacf bfacf.cpp
-          read -r name word target < start_3_1_m5_2.txt
+          read -r name _ target < start_3_1_m5_2.txt
           end=$(( $(date +%s) + 330 * 60 ))
+          # starts.txt: 3_1 joined to mirrored 5_2 (52 and 54 edges, same Jones polynomial as the target).
+          # Every process takes its own start, so the runners of a round cover different shapes.
+          total=$(wc -l < starts.txt)
+          cores=$(nproc)
           try=0
           while [ "$(date +%s)" -lt "$end" ]; do
-            try=$(( try + 1 ))
-            # one process per core, every process of every runner and round with its own seed
-            seed=$(( ROUND * 1000000 + RUNNER_NO * 10000 + try * 10 ))
-            for c in $(seq "$(nproc)"); do
-              ./bfacf "$name" "$word" "$target" 1800 $(( seed + c )) > "out.$c" &
+            for c in $(seq 0 $(( cores - 1 ))); do
+              k=$(( (try * 20 * cores + (RUNNER_NO - 1) * cores + c) % total + 1 ))
+              word=$(sed -n "${k}p" starts.txt)
+              seed=$(( ROUND * 10000000 + try * 1000 + RUNNER_NO * 10 + c ))
+              ./bfacf "$name" "$word" "$target" 120 "$seed" > "out.$c" &
             done
             wait
             cat out.* | awk -v t="$try" '{ print "try " t ": best length " $2 }'
-            cat out.* | awk -v L="$target" '$2 == L' > found.txt
+            cat out.* | awk -v L="$target" '$2 <= L' > found.txt
             if [ -s found.txt ]; then
               cat found.txt
               echo "found=yes" >> "$GITHUB_OUTPUT"
               break
             fi
+            try=$(( try + 1 ))
           done
       - uses: actions/upload-artifact@v4
         if: steps.run.outputs.found == 'yes'
