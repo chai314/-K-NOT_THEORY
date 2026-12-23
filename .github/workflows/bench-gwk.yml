@@ -1,0 +1,172 @@
+name: bench-gwk
+# Decision-grade, bias-controlled benchmark of -gwk (7/8/9/10) and -gwk x -walk
+# for N=50 and N=52 on ubuntu-latest using the exact 2-stage PGO x86-64-v3 binary
+# built once and shared across all matrix jobs.
+on:
+  push:
+    branches: [bench-gwk-n50-n52]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      pgo: ${{ steps.ubuild.outputs.pgo }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build u2rs (x86-64-v3, 2-stage PGO)
+        id: ubuild
+        run: |
+          set -euo pipefail
+          pgo_used=0
+          if rustup component add llvm-tools-preview && bash research/exact/u2rs/pgo_build.sh; then
+            pgo_used=1
+          else
+            echo "::warning::2-stage PGO build failed; falling back to plain x86-64-v3 release build"
+            RUSTFLAGS="-C target-cpu=x86-64-v3" cargo build --release --locked --manifest-path research/exact/u2rs/Cargo.toml
+          fi
+          echo "pgo=$pgo_used" >> "$GITHUB_OUTPUT"
+          sha256sum research/exact/u2rs/target/release/u2rs | tee u2rs.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: u2rs-bench-bin
+          path: |
+            research/exact/u2rs/target/release/u2rs
+            u2rs.sha256
+          retention-days: 7
+
+  bench:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: soundness-n32,  kind: sound, N: 32, lo: 0,  hi: 0,  threads: 4, rounds: 1, per_run_timeout: 300 }
+          - { name: n50-bulk,       kind: gwk,   N: 50, lo: 0,  hi: 32, threads: 4, rounds: 3, per_run_timeout: 1200 }
+          - { name: n50-heavy-30,   kind: gwk,   N: 50, lo: 30, hi: 31, threads: 1, rounds: 3, per_run_timeout: 1200 }
+          - { name: n50-heavy-18,   kind: gwk,   N: 50, lo: 18, hi: 19, threads: 1, rounds: 3, per_run_timeout: 1200 }
+          - { name: n50-heavy-9,    kind: gwk,   N: 50, lo: 9,  hi: 10, threads: 1, rounds: 3, per_run_timeout: 1200 }
+          - { name: n50-heavy-4,    kind: gwk,   N: 50, lo: 4,  hi: 5,  threads: 1, rounds: 3, per_run_timeout: 1200 }
+          - { name: n52-bulk-0-8,   kind: gwk,   N: 52, lo: 0,  hi: 8,  threads: 4, rounds: 3, per_run_timeout: 1800 }
+          - { name: n52-bulk-8-16,  kind: gwk,   N: 52, lo: 8,  hi: 16, threads: 4, rounds: 3, per_run_timeout: 2400 }
+          - { name: n52-heavy-12,   kind: gwk,   N: 52, lo: 12, hi: 13, threads: 1, rounds: 2, per_run_timeout: 2400 }
+          - { name: n52-heavy-7,    kind: gwk,   N: 52, lo: 7,  hi: 8,  threads: 1, rounds: 2, per_run_timeout: 2400 }
+          - { name: n52-heavy-9,    kind: gwk,   N: 52, lo: 9,  hi: 10, threads: 1, rounds: 2, per_run_timeout: 2400 }
+          - { name: n52-heavy-13,   kind: gwk,   N: 52, lo: 13, hi: 14, threads: 1, rounds: 2, per_run_timeout: 2400 }
+          - { name: n50-walk-k8,    kind: walk,  N: 50, lo: 0,  hi: 32, threads: 4, rounds: 3, gwk: 8, per_run_timeout: 1200 }
+          - { name: n50-walk-k9,    kind: walk,  N: 50, lo: 0,  hi: 32, threads: 4, rounds: 3, gwk: 9, per_run_timeout: 1200 }
+          - { name: n52-walk-k8,    kind: walk,  N: 52, lo: 0,  hi: 8,  threads: 4, rounds: 3, gwk: 8, per_run_timeout: 1800 }
+          - { name: n52-walk-k9,    kind: walk,  N: 52, lo: 0,  hi: 8,  threads: 4, rounds: 3, gwk: 9, per_run_timeout: 1800 }
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: u2rs-bench-bin
+          path: bin
+      - name: Run matrix shard
+        env:
+          NAME: ${{ matrix.name }}
+          KIND: ${{ matrix.kind }}
+          N: ${{ matrix.N }}
+          LO: ${{ matrix.lo }}
+          HI: ${{ matrix.hi }}
+          THREADS: ${{ matrix.threads }}
+          ROUNDS: ${{ matrix.rounds }}
+          GWK_FIXED: ${{ matrix.gwk || '0' }}
+          PER_TO: ${{ matrix.per_run_timeout }}
+          PGO: ${{ needs.build.outputs.pgo }}
+        run: |
+          set -euo pipefail
+          chmod +x bin/u2rs
+          mkdir -p out
+          if [ ! -x /usr/bin/time ]; then sudo apt-get -qq update && sudo apt-get -qq install -y time; fi
+          CSV="out/summary.csv"
+          echo "name,kind,N,range,round,gwk,walk_hi,threads,pgo,wall_s,user_s,sys_s,cpu_s,nodes,wstates,words_count,words_sha256,status" > "$CSV"
+
+          run_one() {
+            local r="$1" k="$2" wh="$3" extra="$4"
+            local tag="${NAME}_R${r}_k${k}_w${wh}"
+            local outf="out/${tag}.words"
+            local errf="out/${tag}.err"
+            local tfile="out/${tag}.time"
+            set +e
+            /usr/bin/time -f "%e %U %S" -o "$tfile" \
+              timeout "$PER_TO" ./bin/u2rs "$N" --preset rcFast -gwk "$k" -walk 8 "$wh" -threads "$THREADS" $extra \
+              > "$outf" 2> "$errf"
+            local rc=$?
+            set -e
+            local status="ok"
+            if [ "$rc" -eq 124 ]; then status="timeout"; elif [ "$rc" -ne 0 ]; then status="rc_$rc"; fi
+            local wall="" user="" sys="" cpu=""
+            if [ -s "$tfile" ]; then
+              read -r wall user sys < "$tfile" || true
+              cpu=$(awk -v u="${user:-0}" -v s="${sys:-0}" 'BEGIN{printf "%.3f", u+s}')
+            fi
+            local nodes="" ws="" wc="0" sha=""
+            if [ -s "$errf" ]; then
+              nodes=$(grep -oE 'nodes=[0-9]+' "$errf" | head -1 | cut -d= -f2 || true)
+              ws=$(grep -oE 'states=[0-9]+' "$errf" | head -1 | cut -d= -f2 || true)
+            fi
+            if [ -f "$outf" ]; then
+              wc=$(wc -l < "$outf" | tr -d ' ')
+              sha=$(sha256sum "$outf" | awk '{print substr($1,1,12)}')
+            fi
+            echo "${NAME},${KIND},${N},${LO}..${HI},${r},${k},${wh},${THREADS},${PGO},${wall},${user},${sys},${cpu},${nodes},${ws},${wc},${sha},${status}" | tee -a "$CSV"
+          }
+
+          if [ "$KIND" = "sound" ]; then
+            for k in 7 8 9 10; do
+              run_one 1 "$k" $((N/2 + 6)) ""
+            done
+            for wh in $((N/2 + 4)) $((N/2 + 8)); do
+              run_one 1 8 "$wh" ""
+            done
+          else
+            # Throwaway warmup to stabilize clocks/caches on this runner
+            ./bin/u2rs 48 --preset rcFast -gwk 8 -threads "$THREADS" -perm affine-phi-v1 -range 0 8 > /dev/null 2>&1 || true
+            WH_BASE=$((N/2 + 6))
+            EXTRA="-perm affine-phi-v1 -range $LO $HI"
+            if [ "$KIND" = "gwk" ]; then
+              for r in $(seq 1 "$ROUNDS"); do
+                case $((r % 3)) in
+                  1) order="7 8 9 10" ;;
+                  2) order="10 9 8 7" ;;
+                  0) order="8 10 7 9" ;;
+                esac
+                for k in $order; do
+                  run_one "$r" "$k" "$WH_BASE" "$EXTRA"
+                done
+              done
+            elif [ "$KIND" = "walk" ]; then
+              W4=$((N/2 + 4)); W6=$((N/2 + 6)); W8=$((N/2 + 8))
+              for r in $(seq 1 "$ROUNDS"); do
+                case $((r % 3)) in
+                  1) order="$W4 $W6 $W8" ;;
+                  2) order="$W8 $W6 $W4" ;;
+                  0) order="$W6 $W8 $W4" ;;
+                esac
+                for wh in $order; do
+                  run_one "$r" "$GWK_FIXED" "$wh" "$EXTRA"
+                done
+              done
+            fi
+          fi
+
+          {
+            echo "### \`$NAME\` (PGO=$PGO)"
+            echo '```csv'
+            cat "$CSV"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bench-gwk-${{ matrix.name }}
+          path: out/summary.csv
+          retention-days: 14
