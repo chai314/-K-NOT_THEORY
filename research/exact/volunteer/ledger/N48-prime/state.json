@@ -2,57 +2,32 @@
  "covered": [
   [
    0,
-   233053
-  ],
-  [
-   233131,
-   240793
-  ],
-  [
-   240812,
-   301514
-  ],
-  [
-   316732,
    324710
   ]
  ],
  "credit": {
   "chai314": 69086,
-  "devvvvvshah": 54750,
+  "devvvvvshah": 70065,
   "hrishikesh1104": 68825,
   "theoryknot69": 63006,
   "u-d-baba": 53728
  },
  "elapsed_s": {
   "chai314": 1317301.0,
-  "devvvvvshah": 1041028.0,
+  "devvvvvshah": 1339417.0,
   "hrishikesh1104": 1330117.0,
   "theoryknot69": 1217756.0,
   "u-d-baba": 1070408.0
  },
- "entries": 3075,
+ "entries": 3222,
  "mode": "range",
  "nodes": {
   "chai314": 587713479097,
-  "devvvvvshah": 465766075984,
+  "devvvvvshah": 599767521448,
   "hrishikesh1104": 576939959761,
   "theoryknot69": 531067610398,
   "u-d-baba": 454534105003
  },
- "remaining": [
-  [
-   233053,
-   233131
-  ],
-  [
-   240793,
-   240812
-  ],
-  [
-   301514,
-   316732
-  ]
- ],
+ "remaining": [],
  "total_tasks": 324710
 }
