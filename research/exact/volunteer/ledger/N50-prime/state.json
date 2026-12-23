@@ -2,23 +2,26 @@
  "covered": [
   [
    0,
-   10000
+   20000
   ]
  ],
  "credit": {
-  "devvvvvshah": 10000
+  "devvvvvshah": 10000,
+  "hrishikesh1104": 10000
  },
  "elapsed_s": {
-  "devvvvvshah": 118683.0
+  "devvvvvshah": 118683.0,
+  "hrishikesh1104": 114630.0
  },
- "entries": 90,
+ "entries": 179,
  "mode": "range",
  "nodes": {
-  "devvvvvshah": 22789310086
+  "devvvvvshah": 22789310086,
+  "hrishikesh1104": 22438792574
  },
  "remaining": [
   [
-   10000,
+   20000,
    326566
   ]
  ],
