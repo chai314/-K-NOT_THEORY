@@ -1,0 +1,21 @@
+{
+ "accepted": 0,
+ "campaign": "N50-prime",
+ "covered_tasks": 0,
+ "credit": {},
+ "disputed": [],
+ "elapsed_s": {},
+ "generated": "2026-12-23T13:39:45Z",
+ "mode": "range",
+ "n_wus": 326566,
+ "need0": [],
+ "need1": [],
+ "nodes": {},
+ "remaining": [
+  [
+   0,
+   326566
+  ]
+ ],
+ "total_tasks": 326566
+}

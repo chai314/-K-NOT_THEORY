@@ -1,0 +1,184 @@
+{
+ "M": 16384,
+ "N": 50,
+ "P": 1,
+ "audit_parts": 2,
+ "audit_rate": 0.02,
+ "id": "N50-prime",
+ "ledger_branch": "vol/ledger",
+ "min_account_age_days": 30,
+ "mode": "range",
+ "open": true,
+ "quorum": 2,
+ "repo": "chai314/-K-NOT_THEORY",
+ "ringer_rate": 0.01,
+ "runner": {
+  "assignment_wus": 8,
+  "check42": {
+   "sha256": "7abeaa44ac108fd5792793b67ad28a7330ad05e4e4069cad52ff7a3ae7128b8f",
+   "url": "https://github.com/chai314/-K-NOT_THEORY/releases/download/check42-5901df2a8f7c/check42-5901df2a8f7c"
+  },
+  "deadline_hours": 6,
+  "max_jobs": 20,
+  "min_commit": "5901df2a8f7cde951da20e5edd088aaf4fbb3142",
+  "perm": "affine-phi-v1",
+  "preset": "rcFast",
+  "source_commit": "5901df2a8f7cde951da20e5edd088aaf4fbb3142",
+  "u2rs": {
+   "sha256": "edcd149a775bc4758cbc7dc01e61e9d9dae33e78cfc3b598321f26c4a14658e5",
+   "url": "https://github.com/chai314/-K-NOT_THEORY/releases/download/u2rs-5901df2a8f7c/u2rs-5901df2a8f7c"
+  }
+ },
+ "targets": [
+  {
+   "L": 24,
+   "name": "3_1"
+  },
+  {
+   "L": 30,
+   "name": "4_1"
+  },
+  {
+   "L": 34,
+   "name": "5_1"
+  },
+  {
+   "L": 36,
+   "name": "5_2"
+  },
+  {
+   "L": 40,
+   "name": "6_1"
+  },
+  {
+   "L": 40,
+   "name": "6_2"
+  },
+  {
+   "L": 40,
+   "name": "6_3"
+  },
+  {
+   "L": 42,
+   "name": "8_19"
+  },
+  {
+   "L": 44,
+   "name": "7_1"
+  },
+  {
+   "L": 44,
+   "name": "7_3"
+  },
+  {
+   "L": 44,
+   "name": "7_4"
+  },
+  {
+   "L": 44,
+   "name": "7_7"
+  },
+  {
+   "L": 44,
+   "name": "8_20"
+  },
+  {
+   "L": 46,
+   "name": "7_2"
+  },
+  {
+   "L": 46,
+   "name": "7_5"
+  },
+  {
+   "L": 46,
+   "name": "7_6"
+  },
+  {
+   "L": 46,
+   "name": "8_21"
+  },
+  {
+   "L": 48,
+   "name": "8_3"
+  },
+  {
+   "L": 48,
+   "name": "8_7"
+  },
+  {
+   "L": 48,
+   "name": "9_42"
+  },
+  {
+   "L": 50,
+   "name": "8_1"
+  },
+  {
+   "L": 50,
+   "name": "8_2"
+  },
+  {
+   "L": 50,
+   "name": "8_4"
+  },
+  {
+   "L": 50,
+   "name": "8_5"
+  },
+  {
+   "L": 50,
+   "name": "8_6"
+  },
+  {
+   "L": 50,
+   "name": "8_8"
+  },
+  {
+   "L": 50,
+   "name": "8_9"
+  },
+  {
+   "L": 50,
+   "name": "8_10"
+  },
+  {
+   "L": 50,
+   "name": "8_11"
+  },
+  {
+   "L": 50,
+   "name": "8_13"
+  },
+  {
+   "L": 50,
+   "name": "8_14"
+  },
+  {
+   "L": 50,
+   "name": "8_16"
+  },
+  {
+   "L": 50,
+   "name": "9_47"
+  },
+  {
+   "L": 52,
+   "name": "8_12"
+  },
+  {
+   "L": 52,
+   "name": "8_15"
+  },
+  {
+   "L": 52,
+   "name": "8_17"
+  },
+  {
+   "L": 52,
+   "name": "8_18"
+  }
+ ],
+ "total_tasks": 326566,
+ "wu_size": 4
+}
