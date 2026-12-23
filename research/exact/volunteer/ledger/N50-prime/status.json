@@ -1,19 +1,25 @@
 {
- "accepted": 0,
+ "accepted": 10000,
  "campaign": "N50-prime",
- "covered_tasks": 0,
- "credit": {},
+ "covered_tasks": 10000,
+ "credit": {
+  "devvvvvshah": 10000
+ },
  "disputed": [],
- "elapsed_s": {},
- "generated": "2026-12-23T15:27:45Z",
+ "elapsed_s": {
+  "devvvvvshah": 118683.0
+ },
+ "generated": "2026-12-23T19:48:24Z",
  "mode": "range",
  "n_wus": 326566,
  "need0": [],
  "need1": [],
- "nodes": {},
+ "nodes": {
+  "devvvvvshah": 22789310086
+ },
  "remaining": [
   [
-   0,
+   10000,
    326566
   ]
  ],

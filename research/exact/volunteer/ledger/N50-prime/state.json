@@ -1,13 +1,24 @@
 {
- "covered": [],
- "credit": {},
- "elapsed_s": {},
- "entries": 0,
- "mode": "range",
- "nodes": {},
- "remaining": [
+ "covered": [
   [
    0,
+   10000
+  ]
+ ],
+ "credit": {
+  "devvvvvshah": 10000
+ },
+ "elapsed_s": {
+  "devvvvvshah": 118683.0
+ },
+ "entries": 90,
+ "mode": "range",
+ "nodes": {
+  "devvvvvshah": 22789310086
+ },
+ "remaining": [
+  [
+   10000,
    326566
   ]
  ],
