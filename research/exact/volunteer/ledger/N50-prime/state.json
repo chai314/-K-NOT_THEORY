@@ -5,31 +5,34 @@
    20000
   ],
   [
-   40000,
+   30000,
    50000
   ]
  ],
  "credit": {
   "chai314": 10000,
   "devvvvvshah": 10000,
-  "hrishikesh1104": 10000
+  "hrishikesh1104": 10000,
+  "u-d-baba": 10000
  },
  "elapsed_s": {
   "chai314": 115516.0,
   "devvvvvshah": 118683.0,
-  "hrishikesh1104": 114630.0
+  "hrishikesh1104": 114630.0,
+  "u-d-baba": 110738.0
  },
- "entries": 267,
+ "entries": 352,
  "mode": "range",
  "nodes": {
   "chai314": 22737176301,
   "devvvvvshah": 22789310086,
-  "hrishikesh1104": 22438792574
+  "hrishikesh1104": 22438792574,
+  "u-d-baba": 22486921069
  },
  "remaining": [
   [
    20000,
-   40000
+   30000
   ],
   [
    50000,
