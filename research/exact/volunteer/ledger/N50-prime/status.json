@@ -1,28 +1,35 @@
 {
- "accepted": 20000,
+ "accepted": 30000,
  "campaign": "N50-prime",
- "covered_tasks": 20000,
+ "covered_tasks": 30000,
  "credit": {
+  "chai314": 10000,
   "devvvvvshah": 10000,
   "hrishikesh1104": 10000
  },
  "disputed": [],
  "elapsed_s": {
+  "chai314": 115516.0,
   "devvvvvshah": 118683.0,
   "hrishikesh1104": 114630.0
  },
- "generated": "2026-12-23T19:54:20Z",
+ "generated": "2026-12-23T19:57:30Z",
  "mode": "range",
  "n_wus": 326566,
  "need0": [],
  "need1": [],
  "nodes": {
+  "chai314": 22737176301,
   "devvvvvshah": 22789310086,
   "hrishikesh1104": 22438792574
  },
  "remaining": [
   [
    20000,
+   40000
+  ],
+  [
+   50000,
    326566
   ]
  ],

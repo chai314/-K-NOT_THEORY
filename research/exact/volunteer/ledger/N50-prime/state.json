@@ -3,25 +3,36 @@
   [
    0,
    20000
+  ],
+  [
+   40000,
+   50000
   ]
  ],
  "credit": {
+  "chai314": 10000,
   "devvvvvshah": 10000,
   "hrishikesh1104": 10000
  },
  "elapsed_s": {
+  "chai314": 115516.0,
   "devvvvvshah": 118683.0,
   "hrishikesh1104": 114630.0
  },
- "entries": 179,
+ "entries": 267,
  "mode": "range",
  "nodes": {
+  "chai314": 22737176301,
   "devvvvvshah": 22789310086,
   "hrishikesh1104": 22438792574
  },
  "remaining": [
   [
    20000,
+   40000
+  ],
+  [
+   50000,
    326566
   ]
  ],
