@@ -1,10 +1,10 @@
 {
- "accepted": 78480,
+ "accepted": 92942,
  "campaign": "N48-prime",
- "covered_tasks": 78480,
+ "covered_tasks": 92942,
  "credit": {
   "chai314": 24176,
-  "devvvvvshah": 10000,
+  "devvvvvshah": 24462,
   "hrishikesh1104": 24304,
   "theoryknot69": 10000,
   "u-d-baba": 10000
@@ -12,19 +12,19 @@
  "disputed": [],
  "elapsed_s": {
   "chai314": 473185.0,
-  "devvvvvshah": 199434.0,
+  "devvvvvshah": 460665.0,
   "hrishikesh1104": 472690.0,
   "theoryknot69": 191620.0,
   "u-d-baba": 204096.0
  },
- "generated": "2026-12-23T01:01:44Z",
+ "generated": "2026-12-23T01:43:06Z",
  "mode": "range",
  "n_wus": 324710,
  "need0": [],
  "need1": [],
  "nodes": {
   "chai314": 206815749634,
-  "devvvvvshah": 88928322437,
+  "devvvvvshah": 206470266141,
   "hrishikesh1104": 204958989110,
   "theoryknot69": 84815030783,
   "u-d-baba": 83744379040
@@ -43,7 +43,15 @@
    74371
   ],
   [
-   78642,
+   84469,
+   84474
+  ],
+  [
+   86556,
+   86661
+  ],
+  [
+   93214,
    324710
   ]
  ],

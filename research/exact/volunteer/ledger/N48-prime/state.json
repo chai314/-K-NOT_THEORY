@@ -14,28 +14,36 @@
   ],
   [
    74371,
-   78642
+   84469
+  ],
+  [
+   84474,
+   86556
+  ],
+  [
+   86661,
+   93214
   ]
  ],
  "credit": {
   "chai314": 24176,
-  "devvvvvshah": 10000,
+  "devvvvvshah": 24462,
   "hrishikesh1104": 24304,
   "theoryknot69": 10000,
   "u-d-baba": 10000
  },
  "elapsed_s": {
   "chai314": 473185.0,
-  "devvvvvshah": 199434.0,
+  "devvvvvshah": 460665.0,
   "hrishikesh1104": 472690.0,
   "theoryknot69": 191620.0,
   "u-d-baba": 204096.0
  },
- "entries": 768,
+ "entries": 898,
  "mode": "range",
  "nodes": {
   "chai314": 206815749634,
-  "devvvvvshah": 88928322437,
+  "devvvvvshah": 206470266141,
   "hrishikesh1104": 204958989110,
   "theoryknot69": 84815030783,
   "u-d-baba": 83744379040
@@ -54,7 +62,15 @@
    74371
   ],
   [
-   78642,
+   84469,
+   84474
+  ],
+  [
+   86556,
+   86661
+  ],
+  [
+   93214,
    324710
   ]
  ],
