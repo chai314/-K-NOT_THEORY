@@ -50,6 +50,7 @@ The ropelength $R(K)$ of a link type $K$ is the least length of rope of radius $
 $R(K)\ge2.7\,(\operatorname{Cr}(K)+2)$ for every non-split alternating link $K$ with crossing number $\operatorname{Cr}(K)$. So the ropelength of alternating links grows at least linearly with the crossing number.
 Diao proved such a bound for alternating knots and left the case of links open.
 The proof places the rope in two contact structures at once, uses a theorem of Dynnikov and Prasolov on the arc index, and takes the mean over all directions of view.
+The bound for alternating links is also checked in Lean, starting from three published theorems.
 \end{abstract}
 
 \section{Statements}
@@ -79,8 +80,8 @@ For every link $K$, $R(K)\ge2.7\,\alpha(K)$.
 \end{theorem}
 
 \begin{proof}[Proof of \cref{thm:alt} from \cref{thm:main}]
-Let $F_K(a,z)$ be the Kauffman polynomial and $\beta$ the difference of its highest and lowest degree in $a$. Morton and Beltrami proved $\alpha(K)\ge\beta+2$ for every link \cite{MB}. For a non-split alternating link $\beta\ge\operatorname{Cr}(K)$ \cite{Cr2,Th}; see also \cite[Section 2]{JL}.
-So $\alpha(K)\ge\operatorname{Cr}(K)+2$.
+Morton and Beltrami proved $\alpha(K)\ge\operatorname{Cr}(K)+2$ for every alternating link \cite[Corollary 6]{MB}. Their proof bounds the arc index from below by a degree of the Kauffman polynomial. For alternating links they compare this degree with the crossing number, by work of Thistlethwaite \cite{Th} and a remark of Cromwell \cite{Cr2}.
+So $R(K)\ge2.7\,\alpha(K)\ge2.7\,(\operatorname{Cr}(K)+2)$.
 \end{proof}
 
 \Cref{thm:main} is the mean of a statement about a single direction of view. Let $v\in\Sph$ be a unit vector. We call $v$ \emph{vertical} and project along $v$ to the plane normal to $v$. The \emph{height} of a point $x$ is $z(x)=\langle x,v\rangle$.
@@ -92,7 +93,7 @@ Let $\gamma$ be a curve of type $K$ and length $L$ with thickness at least $1$. 
 \end{theorem}
 
 \paragraph{Plan of the proof.} In a rope of radius $1$, two strands that cross in the projection have a vertical distance of at least $2$, except if they are the two ends of a short arc that goes upwards all the time. In \cref{sec:short} we straighten these arcs. In \cref{sec:legendrian} we keep the projection and press the heights together by a factor close to $\frac12$.
-The remaining distance is at least $1$, and this leaves enough room to make the curve Legendrian in two contact structures without changing the crossings. In \cref{sec:limit,sec:mean} we compute the bound and take the mean over $v$. \Cref{sec:more} contains a consequence for all links.
+The remaining distance is at least $1$, and this leaves enough room to make the curve Legendrian in two contact structures without changing the crossings. In \cref{sec:limit,sec:mean} we compute the bound and take the mean over $v$. \Cref{sec:more} contains a consequence for all links, and \cref{sec:lean} describes the check in Lean.
 
 \section{Two contact structures}
 
@@ -407,18 +408,57 @@ Now use \cref{thm:main}.
 \end{proof}
 Diao proved $R(K)>\frac1{14}B(K)$ \cite[Theorem 3.1]{Di1}.
 
+\section{The check in Lean}\label{sec:lean}
+\Cref{thm:alt} is also proved in the proof assistant Lean~4 \cite{Lean} with the library Mathlib \cite{mathlib}. The files are in the directory \texttt{lean/ropelength} of the repository of this paper. The final statement is \texttt{ropelength\_ge\_of\_alternating} in the file \texttt{Smooth.lean}.
+It covers all links of \cref{thm:alt} and all curves in the definition of $R(K)$.
+Lean confirms that the proof uses only the three standard axioms of Lean (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) and that it has no gaps.
+
+\paragraph{What is assumed.} Three published theorems are hypotheses of the final statement (\cref{tab:hyp}). They are not proved in Lean.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}p{.45\linewidth}>{\raggedright\arraybackslash}p{.22\linewidth}@{}}
+\toprule
+Name in Lean & Statement & Source\\
+\midrule
+\texttt{IsotopyExtensionThm} & A locally flat isotopy of a compact manifold in $\R^3$ is covered by an isotopy of $\R^3$. It is assumed for curves. & Edwards and Kirby \cite[Corollary 1.4]{EK}\\
+\addlinespace
+\texttt{DynnikovPrasolovThm} & $\TB(K)$ and $\TB(mK)$ exist, and their sum is $-\alpha(K)$ (\cref{thm:dp}). & Dynnikov and Prasolov \cite[Corollary 3, equation (2)]{DP}\\
+\addlinespace
+\texttt{MortonBeltrami} & $\alpha(K)\ge\operatorname{Cr}(K)+2$ for non-split alternating links. & Morton and Beltrami \cite[Corollary 6]{MB}\\
+\bottomrule
+\end{tabular}
+\caption{The hypotheses of the statement in Lean.}\label{tab:hyp}
+\end{table}
+
+The second hypothesis combines two statements of \cite{DP}. The short argument for this is given after \cref{thm:dp}. It is not checked in Lean, because the Lean files do not define rectangular diagrams. The hypothesis uses the contact form $x\,dy+dz$ of \cite{DP}. The way from there to \cref{cor:fr} is proved in Lean.
+
+The files also contain the definitions of a link, of isotopy, and of the notions arc index, crossing number, alternating and split. Lean cannot check that a definition or a hypothesis says what is intended. A reader who wants to rely on the Lean proof should compare these definitions and the three hypotheses with the literature.
+
+\paragraph{How the proof differs.} The proof in Lean follows \cref{sec:short,sec:mean}, but it does not use the polygon of \cref{sec:legendrian} or the limit of \cref{sec:limit}. So \cref{lem:poly,lem:leg,lem:joint} are not checked in the form in which they are stated here. The Lean proof has the following steps.
+\begin{enumerate}[nosep]
+\item \emph{Smoothing.} The mean of the curve over a short interval, with a smooth weight, is a smooth curve. After a change of parameter and a scaling by a factor $\lambda>1$ it has type $K$ and thickness at least $1$ in the sense that the proof needs, and $\lambda\to1$ is possible. So it is enough to consider smooth curves.
+\item \emph{Smooth lifts.} The projection of $\gamma'$ is not changed. Divide $\gamma'$ by finitely many points into short pieces and the vertical segments. At a division point $s$, choose the height $H(s)$ in the window that starts at $c+\mu z(s)$, for a fixed $\mu>\frac12$, as in \cref{sec:legendrian}.
+On the piece that starts at $s$, the lift has the height $H(s)+\theta(x)-\theta(s)$ at the parameter $x$ for $\xir$, and $H(s)-\theta(x)+\theta(s)$ for $\xil$. So it is Legendrian on the whole piece. At the division points the height changes along a vertical segment.
+If the pieces are short enough, the strands keep their order at the crossings.
+\item \emph{Counting.} For two consecutive division points with the turn $t$ and the change $D$ of the chosen heights, the lifts contribute $\frac12|\Dr-t|$ and $\frac12|\Dl+t|$, as in \cref{lem:joint}. The proof compares linking numbers, which are given by the Gauss integral. The mean over $c$ is computed as in \cref{lem:sum}.
+\item \emph{No limit of small steps.} The mean for one piece $I$ is $\max\bigl(|\int_I\mu z'\,ds|,|\int_I\theta'\,ds|\bigr)$. This is at most $\int_I\max(\mu|z'|,|\theta'|)\,ds$, without an error term. For a vertical segment the turn is at most $|\int\theta'\,ds|$ over the arc that it replaces. So only $\mu\to\frac12$ is left, and this gives \cref{thm:view} for smooth curves.
+\end{enumerate}
+The Lean files state the final result for alternating links only. \Cref{cor:braid} is not checked in Lean.
+
 \section*{Acknowledgements}
 We thank Professor K. V. Srikanth. The diagrams were made with Claude (Anthropic).
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{Cromwell} P.~R.~Cromwell, \emph{Embedding knots and links in an open book I: Basic properties}, Topology and its Applications 64 (1995), 37--58.
 \bibitem{Di1} Y.~Diao, \emph{Braid index bounds ropelength from below}, Journal of Knot Theory and Its Ramifications 29 (2020), 2050019; arXiv:1901.10663.
 \bibitem{Di2} Y.~Diao, \emph{The ropelength conjecture of alternating knots}, Mathematical Proceedings of the Cambridge Philosophical Society 177 (2024), 367--369. The version arXiv:2208.00123v1 has the constant $\frac1{59.5}$.
 \bibitem{DP} I.~Dynnikov, M.~Prasolov, \emph{Bypasses for rectangular diagrams. Proof of Jones' conjecture and related questions}, arXiv:1206.0898v2 (2013).
+\bibitem{EK} R.~D.~Edwards, R.~C.~Kirby, \emph{Deformations of spaces of imbeddings}, Annals of Mathematics (2) 93 (1971), 63--88.
 \bibitem{LSDR} R.~A.~Litherland, J.~Simon, O.~Durumeric, E.~Rawdon, \emph{Thickness of knots}, Topology and its Applications 91 (1999), 233--244.
+\bibitem{mathlib} The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), 367--381.
+\bibitem{Lean} L.~de Moura, S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in: Automated Deduction -- CADE 28, Lecture Notes in Computer Science 12699 (2021), 625--635.
 \bibitem{MB} H.~R.~Morton, E.~Beltrami, \emph{Arc index and the Kauffman polynomial}, Mathematical Proceedings of the Cambridge Philosophical Society 123 (1998), 41--48.
 \bibitem{Cr2} P.~R.~Cromwell, \emph{Arc presentations of knots and links}, in: Knot Theory (Warsaw, 1995), Banach Center Publications 42 (1998), 57--64.
-\bibitem{JL} G.~T.~Jin, H.~Lee, \emph{Mutation invariance of the arc index for some Montesinos knots}, arXiv:1704.01787.
 \bibitem{Th} M.~B.~Thistlethwaite, \emph{Kauffman's polynomial and alternating links}, Topology 27 (1988), 311--318.
 \end{thebibliography}
 \end{document}
