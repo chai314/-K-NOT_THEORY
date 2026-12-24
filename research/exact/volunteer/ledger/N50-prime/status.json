@@ -1,36 +1,36 @@
 {
- "accepted": 326283,
- "active_rows": 997,
+ "accepted": 326350,
+ "active_rows": 1022,
  "audit_mismatches": 0,
  "campaign": "N50-prime",
- "chunks_accepted": 2997,
+ "chunks_accepted": 3022,
  "chunks_audited": 1,
  "complete": false,
  "core_s": {
   "chai314": 1126368.0,
   "devvvvvshah": 119121.0,
   "hrishikesh1104": 781644.0,
-  "theoryknot69": 939388.0,
+  "theoryknot69": 941634.0,
   "u-d-baba": 1072219.0
  },
- "covered_tasks": 326283,
+ "covered_tasks": 326350,
  "credit": {
   "chai314": 92150,
   "devvvvvshah": 10025,
   "hrishikesh1104": 62069,
-  "theoryknot69": 75718,
+  "theoryknot69": 75785,
   "u-d-baba": 86321
  },
  "disputed": [],
- "done": 326283,
+ "done": 326350,
  "elapsed_s": {
   "chai314": 1126368.0,
   "devvvvvshah": 119121.0,
   "hrishikesh1104": 781644.0,
-  "theoryknot69": 939388.0,
+  "theoryknot69": 941634.0,
   "u-d-baba": 1072219.0
  },
- "generated": "2026-12-24T16:41:01Z",
+ "generated": "2026-12-24T16:50:50Z",
  "head_epoch": 1,
  "head_epoch_sha256": "17f1785e5e7035f9d723e531847d18fe4be1568e3680675bb9a68baf50605280",
  "mode": "range",
@@ -41,7 +41,7 @@
   "chai314": 211013494207,
   "devvvvvshah": 22815569021,
   "hrishikesh1104": 143005071697,
-  "theoryknot69": 176511809740,
+  "theoryknot69": 176650890235,
   "u-d-baba": 204229406841
  },
  "open": true,
@@ -51,31 +51,39 @@
  "remaining": [
   [
    299267,
+   299278
+  ],
+  [
+   299279,
    299406
   ],
   [
    301940,
+   302008
+  ],
+  [
+   302074,
    302084
   ]
  ],
- "remaining_intervals": 2,
- "total_check42_s": 0.6,
- "total_chunks": 2997,
- "total_core_s": 4038740.0,
- "total_gw_calls": 42036687,
- "total_gw_dead": 27273164,
- "total_gw_states": 5078671037,
- "total_nodes": 757575351506,
+ "remaining_intervals": 4,
+ "total_check42_s": 1.56,
+ "total_chunks": 3022,
+ "total_core_s": 4040986.0,
+ "total_gw_calls": 146810180,
+ "total_gw_dead": 94824611,
+ "total_gw_states": 14020239973,
+ "total_nodes": 757714432001,
  "total_tasks": 326566,
- "total_words": 6539623,
+ "total_words": 6540001,
  "totals": {
-  "check42_s": 0.6,
-  "core_s": 4038740.0,
-  "gw_calls": 42036687,
-  "gw_dead": 27273164,
-  "gw_states": 5078671037,
-  "nodes": 757575351506,
-  "words": 6539623
+  "check42_s": 1.56,
+  "core_s": 4040986.0,
+  "gw_calls": 146810180,
+  "gw_dead": 94824611,
+  "gw_states": 14020239973,
+  "nodes": 757714432001,
+  "words": 6540001
  },
  "v": 2
 }
