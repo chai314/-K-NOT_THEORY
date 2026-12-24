@@ -1,49 +1,56 @@
 {
- "accepted": 0,
+ "accepted": 21435,
+ "active_rows": 34,
  "audit_mismatches": 0,
  "campaign": "N38-rc",
- "chunks_accepted": 0,
+ "chunks_accepted": 34,
  "chunks_audited": 0,
- "complete": false,
- "core_s": {},
- "covered_tasks": 0,
- "credit": {},
+ "complete": true,
+ "core_s": {
+  "u-d-baba": 902.0
+ },
+ "covered_tasks": 21435,
+ "credit": {
+  "u-d-baba": 21435
+ },
  "disputed": [],
- "done": 0,
- "elapsed_s": {},
- "generated": "2026-12-24T11:47:23Z",
+ "done": 21435,
+ "elapsed_s": {
+  "u-d-baba": 902.0
+ },
+ "generated": "2026-12-24T11:55:20Z",
+ "head_epoch": 0,
+ "head_epoch_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
  "mode": "range",
  "n_wus": 21435,
  "need0": [],
  "need1": [],
- "nodes": {},
+ "nodes": {
+  "u-d-baba": 157625862
+ },
  "open": true,
  "perm": "affine-phi-v1",
  "perm_a": 13247,
  "quorum": 2,
- "remaining": [
-  [
-   0,
-   21435
-  ]
- ],
- "remaining_intervals": 1,
- "total_check42_s": 0.0,
- "total_chunks": 0,
- "total_core_s": 0.0,
- "total_gw_calls": 0,
- "total_gw_dead": 0,
- "total_gw_states": 0,
- "total_nodes": 0,
+ "remaining": [],
+ "remaining_intervals": 0,
+ "total_check42_s": 5.16,
+ "total_chunks": 34,
+ "total_core_s": 902.0,
+ "total_gw_calls": 102962684,
+ "total_gw_dead": 62129985,
+ "total_gw_states": 5788104490,
+ "total_nodes": 157625862,
  "total_tasks": 21435,
- "total_words": 0,
+ "total_words": 6030,
  "totals": {
-  "check42_s": 0.0,
-  "core_s": 0.0,
-  "gw_calls": 0,
-  "gw_dead": 0,
-  "gw_states": 0,
-  "nodes": 0,
-  "words": 0
- }
+  "check42_s": 5.16,
+  "core_s": 902.0,
+  "gw_calls": 102962684,
+  "gw_dead": 62129985,
+  "gw_states": 5788104490,
+  "nodes": 157625862,
+  "words": 6030
+ },
+ "v": 2
 }
