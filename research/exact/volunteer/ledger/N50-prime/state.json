@@ -1,62 +1,50 @@
 {
- "covered": [
-  [
-   0,
-   176255
-  ],
-  [
-   176256,
-   200428
-  ],
-  [
-   201358,
-   226686
-  ],
-  [
-   250424,
-   273096
-  ]
- ],
+ "core_s": {
+  "chai314": 1013428.0,
+  "devvvvvshah": 118683.0,
+  "hrishikesh1104": 427501.0,
+  "theoryknot69": 692991.0,
+  "u-d-baba": 1071600.0
+ },
  "credit": {
   "chai314": 83540,
   "devvvvvshah": 10000,
   "hrishikesh1104": 35328,
   "theoryknot69": 57920,
-  "u-d-baba": 61639
+  "u-d-baba": 86308
  },
  "elapsed_s": {
   "chai314": 1013428.0,
   "devvvvvshah": 118683.0,
   "hrishikesh1104": 427501.0,
   "theoryknot69": 692991.0,
-  "u-d-baba": 763281.0
+  "u-d-baba": 1071600.0
  },
- "entries": 1952,
+ "entries": 2142,
+ "head_epoch": 0,
+ "head_epoch_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
  "mode": "range",
  "nodes": {
   "chai314": 190704091132,
   "devvvvvshah": 22789310086,
   "hrishikesh1104": 80667924201,
   "theoryknot69": 136526886924,
-  "u-d-baba": 146052910687
+  "u-d-baba": 204199941840
  },
  "remaining": [
-  [
-   176255,
-   176256
-  ],
-  [
-   200428,
-   201358
-  ],
-  [
-   226686,
-   250424
-  ],
   [
    273096,
    326566
   ]
  ],
- "total_tasks": 326566
+ "total_tasks": 326566,
+ "totals": {
+  "check42_s": 0.0,
+  "core_s": 3324203.0,
+  "gw_calls": 0,
+  "gw_dead": 0,
+  "gw_states": 0,
+  "nodes": 634888154183,
+  "words": 5472601
+ }
 }
