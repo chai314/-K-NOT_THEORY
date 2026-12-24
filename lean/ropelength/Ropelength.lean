@@ -1,10 +1,16 @@
 import Ropelength.Arc
+import Ropelength.Thick
+import Ropelength.Discs
 import Ropelength.Window
 import Ropelength.Constant
 import Ropelength.Main
 
 #print axioms Ropelength.arc_monotone
 #print axioms Ropelength.two_le_chord
+#print axioms Ropelength.ThickLink.near
+#print axioms Ropelength.ThickLink.width
+#print axioms Ropelength.ThickLink.disc_inter_link
+#print axioms Ropelength.ThickLink.disc_inter_disc
 #print axioms Ropelength.H_lt
 #print axioms Ropelength.sign_joint
 #print axioms Ropelength.le_sum_max

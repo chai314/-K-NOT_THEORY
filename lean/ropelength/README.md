@@ -8,6 +8,8 @@ Lean 4.25.0 with Mathlib v4.25.0. Build with `lake build`; it also prints the ax
 | Paper | Lean | Content |
 |---|---|---|
 | Lemma 3.1 | `arc_monotone`, `two_le_chord` | an arc of curvature at most 1 and length below pi runs upwards along its chord; at length pi the chord is at least 2 |
+| Lemmas 3.1 to 3.3 for links | `ThickLink`, `arc_up`, `near`, `width` | points at distance less than 2 are joined by an arc shorter than pi; such an arc stays within distance 1 of its vertical chord; every component has length at least 2 pi |
+| Lemma 3.4 | `disc_inter_link`, `disc_inter_disc` | the discs used for straightening meet the link only in their own arcs, and each other at most in end points |
 | Lemma 4.2, order of heights | `H_lt` | strands at pressed distance at least 1 keep their order |
 | Lemma 4.3, signs | `sign_joint` | the signed number of half-twists is the absolute value |
 | Lemma 4.4 | `mean_joint`, `le_sum_max` | the mean over c gives the sum of the maxima |
@@ -22,9 +24,11 @@ Lean 4.25.0 with Mathlib v4.25.0. Build with `lake build`; it also prints the ax
 
 ## Assumed: our own steps, not yet formalised
 All of these are hidden in `hmean`, which says arc index <= c L.
-- Lemmas 3.2 to 3.5: close points are on a short arc; the short arcs can be straightened without changing the link type.
+- The choice of the short arcs, and Lemma 3.5: the short arcs can be straightened without changing the link type.
 - Lemma 4.1: approximation by a polygon.
 - Lemmas 4.2 and 4.3: the lifted curves are Legendrian and have the right link type and framings.
 - Section 5: the limit of small steps.
 - Section 6: the mean over the sphere of directions equals the integral that defines c.
-- Links, link types, crossing number, arc index and ropelength have no definitions here. They enter as numbers and as a set of lengths.
+- Link types, crossing number and arc index have no definitions here. They enter as numbers and as a set of lengths. `ThickLink` defines links of thickness at least 1, but it is not yet connected with `Main.lean`.
+
+`PLAN.md` has the plan for the remaining work.
