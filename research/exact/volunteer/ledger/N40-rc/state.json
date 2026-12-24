@@ -1,25 +1,29 @@
 {
- "core_s": {},
- "covered": [],
- "credit": {},
- "elapsed_s": {},
- "entries": 0,
+ "core_s": {
+  "u-d-baba": 5051.0
+ },
+ "credit": {
+  "u-d-baba": 21633
+ },
+ "elapsed_s": {
+  "u-d-baba": 5051.0
+ },
+ "entries": 136,
+ "head_epoch": 0,
+ "head_epoch_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
  "mode": "range",
- "nodes": {},
- "remaining": [
-  [
-   0,
-   21633
-  ]
- ],
+ "nodes": {
+  "u-d-baba": 621207773
+ },
+ "remaining": [],
  "total_tasks": 21633,
  "totals": {
-  "check42_s": 0.0,
-  "core_s": 0.0,
-  "gw_calls": 0,
-  "gw_dead": 0,
-  "gw_states": 0,
-  "nodes": 0,
-  "words": 0
+  "check42_s": 21.1,
+  "core_s": 5051.0,
+  "gw_calls": 410972405,
+  "gw_dead": 249476788,
+  "gw_states": 23619925018,
+  "nodes": 621207773,
+  "words": 15220
  }
 }
