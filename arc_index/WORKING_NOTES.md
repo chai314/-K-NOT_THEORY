@@ -312,5 +312,5 @@ Without any charge for straight steps, the word computation alone gives 60/17 = 
 60/17 = 3.529 is the value the halving method would give if straight steps cost nothing. It is a ceiling, not a bound that has been proved.
 1. **Different payment.** Let the straight step pay x per contact and let the vertex w pay the rest, depending on the four edges at w. Tested x = 0, 1/16, 1/8, 3/16, 1/4: x = 1/4, the choice in the paper, is best.
 2. **Different squeeze.** Use heights mu*m instead of m/2, 1/2 <= mu <= 1. By hand (not written out) the charge per contact becomes (1-mu)/2. A linear program over mu = 1/2, 13/24, ..., 1 and the axis bound returns 29/9 again, with mu = 1/2 only.
-3. **What blocks.** The periodic word dseendwssednwwsdennw costs 0.3 L in the axis bound and 0.3167 L in the halved bound. So any rule that only mixes these two bounds, or picks the better one, gives at most 10/3.
+3. **What blocks.** The periodic word dseendwssednwwsdennw costs 0.3 L in the axis bound and 0.325 L in the halved bound. So any rule that only mixes these two bounds, or picks the better one, gives at most 10/3.
 Not tried: heights that depend on the type of a step; keeping some corners uncut.
