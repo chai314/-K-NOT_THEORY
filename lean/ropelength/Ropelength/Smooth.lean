@@ -308,12 +308,12 @@ end ThickLink
 
 /-- **The ropelength of alternating links.** A non-split alternating link of thickness at least 1 has length at least `2.7 (Cr + 2)`.
 The tangent need only be continuous; the hypotheses are the published theorems of Published.lean and Defs.lean. -/
-theorem ropelength_alternating_thick (IE : IsotopyExtension) (DP : DynnikovPrasolov)
+theorem ropelength_alternating_thick (IE : IsotopyExtensionThm) (DP : DynnikovPrasolov)
     (MB : MortonBeltrami) (n : ℕ) (K : ThickLink E3 (Fin n)) (hn : 0 < n)
     (alt : K.toLink.Alternating) (ns : ¬K.toLink.Split) : 2.7 * ((K.toLink.crossingNumber : ℝ) + 2) ≤ K.length := by
   have key : ∀ᶠ lam in 𝓝[>] (1:ℝ), 2.7 * ((K.toLink.crossingNumber : ℝ) + 2) ≤ lam * K.length := by
     filter_upwards [self_mem_nhdsWithin] with lam hl
-    obtain ⟨K', sm, len, eq⟩ := K.smooth_approx IE hl
+    obtain ⟨K', sm, len, eq⟩ := K.smooth_approx (isotopyExtension_of_thm IE) hl
     have := ropelength_alternating_link IE DP MB n K' sm hn (eq.alternating.1 alt) (fun s => ns (eq.split.2 s))
     rw [← eq.crossingNumber] at this
     exact this.trans len
@@ -328,7 +328,7 @@ noncomputable def ropelength (L : Link) : EReal :=
   ⨅ (n : ℕ) (K : ThickLink E3 (Fin n)) (_ : L.Equiv K.toLink), (K.length : EReal)
 
 /-- **R(L) ≥ 2.7 (Cr(L) + 2)** for every non-split alternating link type. -/
-theorem ropelength_ge_of_alternating (IE : IsotopyExtension) (DP : DynnikovPrasolov)
+theorem ropelength_ge_of_alternating (IE : IsotopyExtensionThm) (DP : DynnikovPrasolov)
     (MB : MortonBeltrami) (L : Link) (hn : 0 < L.n) (alt : L.Alternating) (ns : ¬L.Split) :
     ((2.7 * ((L.crossingNumber : ℝ) + 2) : ℝ) : EReal) ≤ ropelength L := by
   refine le_iInf fun n => le_iInf fun K => le_iInf fun eq => EReal.coe_le_coe_iff.2 ?_

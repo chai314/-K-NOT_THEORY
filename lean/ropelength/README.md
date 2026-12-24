@@ -7,35 +7,52 @@ Lean 4.25.0 with Mathlib v4.25.0. Build with `lake build`; it also prints the ax
 `ropelength_alternating_thick` is the same statement for one link of thickness at least 1. The links are those of the paper: the unit tangent need not be differentiable.
 `ropelength_alternating_link` in `Final.lean` is the case of C^2 links, from which the general case follows by smoothing.
 
-**No step of our own paper is assumed.** The theorem has five hypotheses, all published theorems, stated as `Prop` and listed below. Nothing is declared as an `axiom`.
+**No step of our own paper is assumed.** The theorem has three hypotheses, stated as `Prop` and listed below. Nothing is declared as an `axiom`.
+The invariance of the linking number and the change of framing used to be hypotheses too. They are now proved.
+
+## The hypotheses
+| Lean | Content | Reference | How close is the wording? |
+|---|---|---|---|
+| `IsotopyExtensionThm` (`IsotopyThm.lean`) | a locally flat isotopy of a compact manifold X in R^3 is covered by an ambient isotopy | S. Friedl, M. Nagel, P. Orson, M. Powell, arXiv:1910.07372, Definition 2.19 and Theorem 2.20, from R. D. Edwards, R. C. Kirby, Ann. of Math. 93 (1971), Corollary 1.4 | The quoted theorem, for X of dimension 1 without boundary and M = R^3. The quotation is in the file. |
+| `DynnikovPrasolov` (`Published.lean`) | TB(K) + TB(mK) = -(arc index), used as an inequality for Legendrian representatives | I. Dynnikov, M. Prasolov, *Bypasses for rectangular diagrams*, arXiv:1206.0898, equation (2) and Corollary 3 | **Our wording.** We changed coordinates, we use the maximality of TB, we measure the framing by the Gauss integral, and we allow corners, cusps and rests. These steps are not proved in Lean. |
+| `MortonBeltrami` (`Defs.lean`) | arc index >= crossing number + 2 for non-split alternating links | H. R. Morton, E. Beltrami, Math. Proc. Cambridge Philos. Soc. 123 (1998), 41-48; P. R. Cromwell, Banach Center Publ. 42 (1998), 57-64; M. B. Thistlethwaite, Topology 27 (1988), 311-318 | Combines three papers. Known to us only as quoted in arXiv:1704.01787, Section 2. |
+
+We read the isotopy extension theorem in arXiv:1910.07372, not in the paper of Edwards and Kirby.
+Definition 2.19 there asks for a compact M, while Theorem 2.20 says "a manifold M". We use M = R^3, which is not compact. For a compact X this is the usual reading, but it should be checked in Corollary 1.4 of Edwards and Kirby.
 
 **Limits**
 - `ThickLink` asks for (T1) and, in place of (T2), that a chord normal to the link at both ends has length at least 2. `normal_of_discs` proves that (T2) gives this, so no link of the paper is left out.
-- The five hypotheses are our wording of the published theorems. If one were stated wrongly, the theorem could be empty. No human expert has compared them with the sources. An AI reviewer looked for counterexamples and found none: the signs of `FramingChange` and `DynnikovPrasolov` were tested numerically (circle, a non-planar curve, a square, one unknot with a cusp; the bound is sharp for the unknot), the other three were checked by reasoning only. The Hopf link, knotted examples and rests were not tested numerically.
+- If a hypothesis were stated wrongly, the theorem could be empty. No human expert has compared them with the sources. An AI reviewer found no counterexample to earlier versions; `IsotopyExtensionThm` in its present form was not part of that review. The sign in `DynnikovPrasolov` was tested numerically (circle, a non-planar curve, a square, one unknot with a cusp). The Hopf link, knotted examples and rests were not tested.
 - The definitions (link type, arc index, crossing number, alternating, split) are in `Defs.lean` and have not been reviewed by a human expert. Two early drafts had errors that made a hypothesis false; `not_isArcPresentation_one` and the condition `0 < L.n` fixed them. `Examples.lean` checks the round circle only.
 - The Lean proof uses smooth lifts, not the polygon of the paper (Lemmas 4.1 to 4.4). It is a different proof of Theorem 1.3.
 
-## The published hypotheses
-| Lean | Content | Reference |
-|---|---|---|
-| `IsotopyExtension` | a locally flat isotopy of a link extends to an ambient isotopy | R. D. Edwards, R. C. Kirby, *Deformations of spaces of imbeddings*, Ann. of Math. 93 (1971), 63-88 (corollary number not checked) |
-| `LinkingInvariance` | the Gauss integral of two disjoint closed curves does not change under a homotopy that keeps them disjoint | D. Rolfsen, *Knots and Links*, Chapter 5 |
-| `FramingChange` | a full right-handed turn of a framing adds 1 to the linking number with the push-off | Rolfsen, as above; H. Geiges, *An Introduction to Contact Topology*, Chapter 3 |
-| `DynnikovPrasolov` | TB(K) + TB(mK) = -(arc index), used as an inequality for Legendrian representatives | I. Dynnikov, M. Prasolov, *Bypasses for rectangular diagrams*, arXiv:1206.0898, equation (2) and Corollary 3 |
-| `MortonBeltrami` | arc index >= crossing number + 2 for non-split alternating links | H. R. Morton, E. Beltrami, Math. Proc. Cambridge Philos. Soc. 123 (1998), 41-48; P. R. Cromwell, Banach Center Publ. 42 (1998), 57-64; M. B. Thistlethwaite, Topology 27 (1988), 311-318. Known to us only as quoted in arXiv:1704.01787, Section 2 |
+## From the isotopy extension theorem to links
+The proof needs `IsotopyExtension`: the link type does not change along a `RegularFamily`. `isotopyExtension_of_thm` proves it from the quoted theorem.
+| File | Step |
+|---|---|
+| `ParamLemma.lean` | a family of curves that may rest gets parameters without rests, continuous in the time |
+| `FlatChart.lean` | a moving arc that is a graph over a line is locally flat (Definition 2.19) |
+| `InverseCont.lean` | the inverses of an ambient isotopy depend continuously on the time |
+| `Collapse.lean` | the last curve, without its rests, is a component of a link |
+| `IsotopyDerive.lean` | [0,1] is covered by short intervals on which the family is locally flat; the ambient isotopies are composed |
 
-Remarks on the wording:
-- Curves may rest (constant parametrisation on intervals), and are piecewise C^1. The sources state the theorems for smooth or topological curves without rests. The passage is standard but is ours.
-- The contact structures are ker(sin(pi z) dx - cos(pi z) dy) and its mirror image. They are the standard ones up to a change of coordinates. `s = 1` is the negative one.
-- Books by Rolfsen and Geiges, and Edwards-Kirby, are cited from memory. Check the places before publication.
-- The sign in `FramingChange` was tested numerically on a circle with 0, 1, 2 and -1 turns.
+## The change of framing
+`Cells.frame_gauss`: if the contact normal makes N half-turns against the horizontal normal, the two linking numbers differ by N/2. No hypothesis is used.
+| File | Step |
+|---|---|
+| `GaussForm.lean`, `LinkingInv.lean` | Stokes for the Gauss form; `linking_invariance` |
+| `Push.lean`, `GoodCells.lean` | push-offs along transverse fields are disjoint from the curve; the angle between the two normals |
+| `Ramp.lean` | all turns are moved into a window in one vertical cell |
+| `LocalTurn.lean`, `TurnFamily.lean` | there the difference of the Gauss integrals is that of a small circle |
+| `Meridian.lean` | the linking number of the curve with that circle is the number of turns |
+| `FrameTurn.lean`, `ArcBound.lean` | `frame_gauss`; the bound of the arc index by the half-twists |
 
 ## How the topological step is proved
 | File | Content |
 |---|---|
-| `Published.lean` | the first four hypotheses, and coordinates |
+| `Published.lean` | the statements used by the proof, and coordinates |
 | `Cells.lean` | curves made of unit cells; the family from the straightened link to a lift is regular |
-| `Framing.lean`, `Turns.lean` | push-offs, Legendrian lifts, and `arcIndex_le`: the arc index is at most half the number of half-twists of the two lifts |
+| `Framing.lean`, `Turns.lean`, `ArcBound.lean` | push-offs, Legendrian lifts, and `arcIndex_le`: the arc index is at most half the number of half-twists of the two lifts |
 | `Zig.lean`, `Track.lean`, `Assemble.lean` | the cells of a component that is cut at division points |
 | `Triple.lean` | for almost every direction no three points of the link lie on one line of sight |
 | `Concrete.lean` | this data for a thick link |

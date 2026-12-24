@@ -1,5 +1,5 @@
 /- The published theorems used by the topological step, as statements about general closed curves.
-They enter the final theorem as hypotheses, never as `axiom`. References and remarks are in README.md.
+`DynnikovPrasolov` enters the final theorem as a hypothesis, never as `axiom`; `IsotopyExtension` and `LinkingInvariance` are proved in other files. References and remarks are in README.md.
 
 A curve may *rest*: its parametrisation may be constant on some intervals. This is only a convention for the parameter. -/
 import Ropelength.Defs
@@ -40,8 +40,8 @@ structure RegularFamily {n : ℕ} (P : Fin n → ℝ) (G : ℝ → Fin n → ℝ
     ∃ l : E3, ∃ c > 0, ∃ δ > 0, ∀ t ∈ I01, 0 ≤ d * (t - t0) → |t - t0| < δ → ∀ x y, x0 - δ < x → x ≤ y → y < x1 + δ →
       c * ‖G t i y - G t i x‖ ≤ ⟪l, G t i y - G t i x⟫
 
-/-- **Isotopy extension** (Edwards–Kirby): a locally flat isotopy of a compact submanifold is covered by an ambient isotopy.
-So the link type does not change along a regular family. -/
+/-- The form of isotopy extension that the proof uses. It is not assumed: IsotopyDerive.lean proves it from the theorem of
+Edwards and Kirby as quoted in IsotopyThm.lean. The link type does not change along a regular family. -/
 def IsotopyExtension : Prop :=
   ∀ (n : ℕ) (P : Fin n → ℝ) (G : ℝ → Fin n → ℝ → E3), RegularFamily P G → (∀ i, PieceReg (P i) (G 1 i)) →
     ∀ L : Link, HasType L P (G 0) → HasType L P (G 1)

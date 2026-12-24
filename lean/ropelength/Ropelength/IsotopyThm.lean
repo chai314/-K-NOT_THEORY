@@ -8,7 +8,8 @@ Ann. of Math. 93 (1971), Corollary 1.4):
 into a manifold M. Then h can be covered by an ambient isotopy of M, i.e. there exists an isotopy H : M × [0, 1] → M such that
 H_0 = Id and h_t = H_t ∘ h_0 for all t ∈ [0, 1]."
 
-Here M is `E3` and X has dimension 1 and no boundary, so "proper" holds automatically. -/
+Here M is `E3` and X has dimension 1 and no boundary, so "proper" holds automatically.
+Definition 2.19 asks for a compact M, the theorem only for a manifold M; see the remark in README.md. -/
 import Ropelength.Published
 open Real Set Filter
 open scoped RealInnerProductSpace Topology unitInterval

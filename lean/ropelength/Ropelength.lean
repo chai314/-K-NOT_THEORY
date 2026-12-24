@@ -18,6 +18,22 @@ import Ropelength.Published
 import Ropelength.Cells
 import Ropelength.Framing
 import Ropelength.Turns
+import Ropelength.GaussForm
+import Ropelength.LinkingInv
+import Ropelength.Push
+import Ropelength.GoodCells
+import Ropelength.Ramp
+import Ropelength.LocalTurn
+import Ropelength.TurnFamily
+import Ropelength.Meridian
+import Ropelength.FrameTurn
+import Ropelength.ArcBound
+import Ropelength.IsotopyThm
+import Ropelength.FlatChart
+import Ropelength.ParamLemma
+import Ropelength.InverseCont
+import Ropelength.Collapse
+import Ropelength.IsotopyDerive
 import Ropelength.Zig
 import Ropelength.Track
 import Ropelength.Assemble
@@ -57,6 +73,9 @@ import Ropelength.Smooth
 #print axioms Ropelength.circle_check
 #print axioms Ropelength.ThickLink.exists_division
 #print axioms Ropelength.arcIndex_le
+#print axioms Ropelength.linking_invariance
+#print axioms Ropelength.Cells.frame_gauss
+#print axioms Ropelength.isotopyExtension_of_thm
 #print axioms Ropelength.ae_no_triple
 #print axioms Ropelength.ThickLink.topological_step
 #print axioms Ropelength.ropelength_alternating_link

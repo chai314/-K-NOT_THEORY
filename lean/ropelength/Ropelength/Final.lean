@@ -1,6 +1,7 @@
 /- The topological step: `TwistBound` at the arc index, from the four published theorems of Published.lean. -/
 import Ropelength.Straighten
 import Ropelength.ArcBound
+import Ropelength.IsotopyDerive
 import Ropelength.Triple
 open Real Set Filter MeasureTheory
 open scoped RealInnerProductSpace Topology
@@ -392,17 +393,17 @@ theorem ae_view (hC : ∀ i, ContDiff ℝ 1 (K.T i)) : ∀ᵐ w : E3, ∀ e1 e2,
   · simp
   · simp [Units.smul_def, smul_smul, w0]
 
-theorem topological_step (IE : IsotopyExtension) (DP : DynnikovPrasolov) : TopologicalStep := by
+theorem topological_step (IE : IsotopyExtensionThm) (DP : DynnikovPrasolov) : TopologicalStep := by
   intro n K hC
   unfold TwistBound
   refine ae_restrict_of_ae ?_
   filter_upwards [ae_view hC] with w V μ hμ e1 e2 F
-  exact (V e1 e2 F).bound IE DP hμ
+  exact (V e1 e2 F).bound (isotopyExtension_of_thm IE) DP hμ
 end ThickLink
 
 /-- **The ropelength of alternating links.** A non-split alternating link with C² components and thickness at least 1 has length at least
 `2.7 (Cr + 2)`. The hypotheses are the published theorems stated in Published.lean and Defs.lean. -/
-theorem ropelength_alternating_link (IE : IsotopyExtension) (DP : DynnikovPrasolov)
+theorem ropelength_alternating_link (IE : IsotopyExtensionThm) (DP : DynnikovPrasolov)
     (MB : MortonBeltrami) (n : ℕ) (K : ThickLink E3 (Fin n)) (hC : ∀ i, ContDiff ℝ 1 (K.T i)) (hn : 0 < n)
     (alt : K.toLink.Alternating) (ns : ¬K.toLink.Split) : 2.7 * ((K.toLink.crossingNumber : ℝ) + 2) ≤ K.length :=
   link_lemma MB (ThickLink.topological_step IE DP) n K hC hn alt ns
