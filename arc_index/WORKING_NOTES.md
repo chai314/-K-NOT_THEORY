@@ -326,3 +326,12 @@ In our table of 801 knots the smallest known Len/Vol is 3.36 (K11a266, 68 / 20.2
 **Determinant.** The grid matrix of an arc presentation with a pages has determinant +-t^k (1-t)^(a-1) Delta(t). At t = -1 all entries are +-1, so det(K) <= D(a)/2^(a-1) <= a^(a/2)/2^(a-1), D(a) = largest determinant of a +-1 matrix of size a.
 This is not new in substance: an REU report (SURIEM, Michigan State) links grid determinants to Hadamard's problem. Together with 29a <= 9 Len it bounds Len below by the determinant.
 Checked on the 801 knots: no violation; equality for 3_1 (3 = 48/16) and 4_1 (5 = 160/32).
+
+## 19. Ropelength: R(K) >= 2.7 a(K)
+
+`../ropelength/ropelength.tex` (not reviewed by anyone else). R = length / radius.
+For almost every direction v: a(K) <= integral of max(|z'|/2, |theta'|) ds, theta = direction of the projection in half-turns. The mean over v gives a <= c R with 0.3695 < c < 0.3699.
+- Strands that cross in a projection are at least 2 apart, except the ends of short monotone arcs, which can be straightened. So heights can be pressed by 1/2 without any wrong order: no repairs, no charges.
+- Corollaries: R >= 5.4 b(K) (Diao: 1/14); R >= 2.7(Cr + 2) for alternating knots (Diao: more than 1/56; a = Cr + 2 by Bae-Park and Morton-Beltrami, seen only in secondary sources).
+- `check_curves.py`: no violation on 10 torus knots (600 views each) and 63 rounded lattice polygons (150 views each).
+- Also, since max <= sum: a <= R/4 + (total curvature)/pi. Not in the paper.
