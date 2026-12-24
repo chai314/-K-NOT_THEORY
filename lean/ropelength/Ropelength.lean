@@ -18,6 +18,13 @@ import Ropelength.Published
 import Ropelength.Cells
 import Ropelength.Framing
 import Ropelength.Turns
+import Ropelength.Zig
+import Ropelength.Track
+import Ropelength.Assemble
+import Ropelength.Concrete
+import Ropelength.Straighten
+import Ropelength.Triple
+import Ropelength.Final
 
 #print axioms Ropelength.arc_monotone
 #print axioms Ropelength.two_le_chord
@@ -47,3 +54,6 @@ import Ropelength.Turns
 #print axioms Ropelength.circle_check
 #print axioms Ropelength.ThickLink.exists_division
 #print axioms Ropelength.arcIndex_le
+#print axioms Ropelength.ae_no_triple
+#print axioms Ropelength.ThickLink.topological_step
+#print axioms Ropelength.ropelength_alternating_link

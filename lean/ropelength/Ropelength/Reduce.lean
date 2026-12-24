@@ -122,7 +122,7 @@ noncomputable def twists (D : K.Division) (e1 e2 v : E3) (μ c : ℝ) : ℝ :=
       + |H (-dirAt D e1 e2 i (k+1)) (lvl D v μ i (k+1)) c - H (-dirAt D e1 e2 i k) (lvl D v μ i k) c + turnAt D e1 e2 i k|)
 
 variable (K)
-/-- **The one assumption left.** For almost every direction and every pressing factor `μ > 1/2` there is a division
+/-- Proved in Final.lean (`topological_step`). For almost every direction and every pressing factor `μ > 1/2` there is a division
 whose lifts to the two contact structures have at least `α` for `f_R - f_L`, for every window shift.
 This is the topological content of Sections 3 and 4 of the paper (straightening, lifting, Dynnikov–Prasolov). -/
 def TwistBound (α : ℝ) : Prop :=

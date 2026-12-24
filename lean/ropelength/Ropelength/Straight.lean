@@ -121,7 +121,7 @@ variable {K}
 theorem free_free (hv : ‖v‖ = 1) {C : Finset (Seg ι)} (h : K.Choice v C) {i j : ι} {s s' t : ℝ}
     (fs : K.Free C i s) (fs' : K.Free C j s') (ne : K.γ i s ≠ K.γ j s') (ht : K.γ j s' - K.γ i s = t • v)
     (hd : ‖K.γ j s' - K.γ i s‖ < 2) :
-    ∃ A ∈ C, ∃ n : ℤ, K.γ i s = K.γ i (A.2.1 + n * K.ℓ i) ∧ K.γ j s' = K.γ i (A.2.2 + n * K.ℓ i) ∨
+    ∃ A ∈ C, i = j ∧ i = A.1 ∧ ∃ n : ℤ, K.γ i s = K.γ i (A.2.1 + n * K.ℓ i) ∧ K.γ j s' = K.γ i (A.2.2 + n * K.ℓ i) ∨
       K.γ i s = K.γ i (A.2.2 + n * K.ℓ i) ∧ K.γ j s' = K.γ i (A.2.1 + n * K.ℓ i) := by
   obtain ⟨rfl, m, hm⟩ := K.near i j s s' hd
   rw [abs_lt] at hm
@@ -133,14 +133,14 @@ theorem free_free (hv : ‖v‖ = 1) {C : Finset (Seg ι)} (h : K.Choice v C) {i
   rcases lt_or_gt_of_ne ne2 with lt | gt
   · have short : K.IsShort v i s s2 := ⟨lt, by linarith, t, by rw [p2]; exact ht⟩
     obtain ⟨A, hA, c⟩ := h.cover i s s2 short
-    rcases c with ⟨-, n, ha, hb⟩ | c | c
-    · exact ⟨A, hA, n, Or.inl ⟨by rw [← ha], by rw [← hb, p2]⟩⟩
+    rcases c with ⟨ei, n, ha, hb⟩ | c | c
+    · exact ⟨A, hA, rfl, ei, n, Or.inl ⟨by rw [← ha], by rw [← hb, p2]⟩⟩
     · exact absurd c (fs A hA)
     · exact absurd c (f2 A hA)
   · have short : K.IsShort v i s2 s := ⟨gt, by linarith, -t, by rw [p2, neg_smul, ← ht]; abel⟩
     obtain ⟨A, hA, c⟩ := h.cover i s2 s short
-    rcases c with ⟨-, n, ha, hb⟩ | c | c
-    · exact ⟨A, hA, n, Or.inr ⟨by rw [← hb], by rw [← ha, p2]⟩⟩
+    rcases c with ⟨ei, n, ha, hb⟩ | c | c
+    · exact ⟨A, hA, rfl, ei, n, Or.inr ⟨by rw [← hb], by rw [← ha, p2]⟩⟩
     · exact absurd c (f2 A hA)
     · exact absurd c (fs A hA)
 

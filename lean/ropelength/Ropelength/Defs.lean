@@ -241,8 +241,7 @@ Links have at least one component; for the empty link the inequality is false. -
 def MortonBeltrami : Prop :=
   ∀ L : Link, 0 < L.n → L.Alternating → ¬L.Split → L.crossingNumber + 2 ≤ L.arcIndex
 
-/-- **What is left to prove**, with the published theorems it may use still to be added as hypotheses:
-for every C² thick link, `TwistBound` at its arc index. -/
+/-- The topological step, proved in Final.lean (`topological_step`) from published theorems: for every C² thick link, `TwistBound` at its arc index. -/
 def TopologicalStep : Prop :=
   ∀ n (K : ThickLink E3 (Fin n)), (∀ i, ContDiff ℝ 1 (K.T i)) → K.TwistBound (K.toLink.arcIndex)
 

@@ -128,6 +128,43 @@ theorem fam_reg (F : Frame e1 e2 v) (i) : PieceReg (D.P i) (D.fam e1 e2 v 1 i) :
     obtain ⟨a, b, -⟩ := D.rest_const i m k x hx
     unfold fam; rw [ht_one, ht_one, a, b]
 
+/-- the straightened link is piecewise regular -/
+theorem fam0_reg (F : Frame e1 e2 v) (i) : PieceReg (D.P i) (D.fam e1 e2 v 0 i) := by
+  refine pieceReg_of_cells fun m => ?_
+  have f0 : ∀ x, D.fam' e1 e2 v 0 i m x = pt e1 e2 v (D.c' i m x) (D.z' i m x) := fun x => by unfold fam'; congr 1; ring
+  have z0 : (0:E3) = pt e1 e2 v 0 0 := by simp [pt]
+  have still : (∀ x ∈ Icc (m:ℝ) (m+1), D.c' i m x = 0 ∧ D.z' i m x = 0) → ∀ x ∈ Icc (m:ℝ) (m+1), D.fam e1 e2 v 0 i x = D.fam e1 e2 v 0 i m := by
+    intro r x hx
+    have re : (D.c i x).re = (D.c i m).re := (const_cell (f := fun x => (D.c i x).re) (f' := fun x => (D.c' i m x).re)
+      (fun w hw => Complex.reCLM.hasFDerivAt.comp_hasDerivWithinAt w (D.dc i m w hw)) le_rfl hx.1 hx.2
+      fun w hw => by simp [(r w ⟨hw.1, hw.2.trans hx.2⟩).1]).symm
+    have im : (D.c i x).im = (D.c i m).im := (const_cell (f := fun x => (D.c i x).im) (f' := fun x => (D.c' i m x).im)
+      (fun w hw => Complex.imCLM.hasFDerivAt.comp_hasDerivWithinAt w (D.dc i m w hw)) le_rfl hx.1 hx.2
+      fun w hw => by simp [(r w ⟨hw.1, hw.2.trans hx.2⟩).1]).symm
+    have z := const_cell (D.dz i m) le_rfl hx.1 hx.2 fun w hw => (r w ⟨hw.1, hw.2.trans hx.2⟩).2
+    unfold fam; rw [ht_zero, ht_zero, Complex.ext re im, z]
+  rcases D.kind i m with k | k | k
+  · refine Or.inr ⟨_, D.fam_deriv_cont 0 i m, fun x hx => ⟨D.fam_deriv 0 i m x hx, fun z => ?_⟩⟩
+    rw [f0, z0] at z
+    obtain ⟨r, r0, e, -⟩ := (D.move i m k).1 x hx
+    have a := (F.pt_inj z).1
+    rw [e] at a
+    rcases mul_eq_zero.1 a with h | h
+    · exact r0.ne' (by exact_mod_cast h)
+    · exact dir_ne _ h
+  · obtain ⟨α, β, -, f, -⟩ := D.vert i m k
+    by_cases a : α = 0
+    · exact Or.inl (still fun x hx => by
+        obtain ⟨p, -, a1, a2, -⟩ := f x hx
+        exact ⟨a1, by rw [a2, a, zero_mul]⟩)
+    · refine Or.inr ⟨_, D.fam_deriv_cont 0 i m, fun x hx => ⟨D.fam_deriv 0 i m x hx, fun z => ?_⟩⟩
+      rw [f0, z0] at z
+      obtain ⟨p, p0, -, a2, -⟩ := f x hx
+      have b := (F.pt_inj z).2
+      rw [a2] at b
+      exact (mul_ne_zero a p0.ne') b
+  · exact Or.inl (still fun x hx => ⟨(D.rest i m k x hx).1, (D.rest i m k x hx).2.1⟩)
+
 theorem normal_eq (F : Frame e1 e2 v) (i x) : normalAt e1 e2 s ⟪D.fam e1 e2 v 1 i x, v⟫ = D.cno e1 e2 v i x := by
   unfold fam; rw [F.height_pt, ht_one, normalAt_eq (v := v)]; rfl
 

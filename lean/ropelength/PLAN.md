@@ -1,5 +1,7 @@
 # Plan: finish the Lean proof that R(K) >= 2.7 (Cr(K) + 2) for non-split alternating links
 
+**Finished for C^2 links.** `ropelength_alternating_link` in `Final.lean` has only published theorems as hypotheses; see `README.md`. The rest of this file is a record. Still open: links of class C^{1,1}, and a review of the definitions and hypotheses by an expert.
+
 Written for an agent that starts without any context. Read this file, then `README.md`, then `../../ropelength/ropelength.tex` (the paper, 11 pages).
 
 ## 0. Ground rules
