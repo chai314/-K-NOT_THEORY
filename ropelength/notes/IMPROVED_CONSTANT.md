@@ -162,3 +162,11 @@ With the present repair estimate this gives only about 2.82 for all links (`tota
 
 So Phi is 23 to 60 times too large. This is a local search, not a proof. Halving Phi at lambda = 0.574 would already pass 2.85,
 if the worst case of the gap is also proved. For the route above pi at l = 3 the coil leaves a margin of only 0.0004.
+
+### Outcome: the constant stays 2.8
+
+The best total with a written argument is 2.8078 (l = 2.9, lambda = 0.6044; floating point, `repair/proved.py`), too little to replace the certified 2.80.
+`repair/lemmas_unchecked.tex` has the matched-pair lemma, a bound for the length of rope near a point and the payment for far crossings;
+nobody but its author (an AI agent) has checked it.
+Open, and needed for more: a proof that |W_h| < 2 (search: at most about 1.97 at l = 3), a bound for E|W_h|^2 (together about 2.82),
+and the true near-pair payment (then about 2.88).
