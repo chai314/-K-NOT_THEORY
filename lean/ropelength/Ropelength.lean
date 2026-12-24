@@ -7,6 +7,8 @@ import Ropelength.Main
 import Ropelength.ViewMean
 import Ropelength.Straight
 import Ropelength.Finite
+import Ropelength.Generic
+import Ropelength.Turning
 
 #print axioms Ropelength.arc_monotone
 #print axioms Ropelength.two_le_chord
@@ -22,3 +24,6 @@ import Ropelength.Finite
 #print axioms Ropelength.ThickLink.alternating_le_length
 #print axioms Ropelength.ThickLink.exists_choice
 #print axioms Ropelength.ThickLink.exists_listing
+#print axioms Ropelength.ThickLink.ae_generic
+#print axioms Ropelength.turning
+#print axioms Ropelength.abs_arg_le

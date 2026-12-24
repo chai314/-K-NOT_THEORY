@@ -24,7 +24,14 @@ If `../tophyp/.lake/packages` exists, make `.lake/packages` a link to it. The fi
 | `Window.lean` | `H`, `H_mem`, `H_lt`, `sign_joint`, `mean_joint`, `le_sum_max` | Lemmas 4.2 (order), 4.3 (signs), 4.4 |
 | `Constant.lean` | `ropeConst`, `ropeConst_lt` | Lemma 6.1 |
 | `Main.lean` | last deduction from the assumption `hmean` | end of Section 6 |
+| `Straight.lean` | B1 `exists_choice`; B3 `free_free`, `free_chord`, `chord_chord` | Section 3 |
+| `Finite.lean`, `Generic.lean` | A6 `exists_listing`; A5 `ae_generic` (need C^2 for A5) | Section 3 |
+| `Turning.lean` | A2 `turning`, `abs_arg_le`; A4 `max_abs_integral_le` | Section 5 |
 | `Mean.lean`, `ViewMean.lean` | A1, A3 and E2: `alternating_le_length` follows from `ViewInequality` for C^2 links | Section 6 |
+
+**Done since this plan was written:** A1 to A6, B1, B3 (and B2 is a definition away). **Open:** B4, Block C, Block D, E1. The description of Block A below is kept for reference.
+
+**A simplification for C5, not yet checked:** cite the textbook fact that the linking numbers of two framings differ by the winding number of one relative to the other (Geiges, *An Introduction to Contact Topology*; Rolfsen, *Knots and Links*), and take the Gauss integral as the definition of the linking number. Then compare the contact framing with the horizontal normal of the projection: the winding is the sum of the changes of h - theta, and the writhe does not enter.
 
 ## 3. A shorter route than the paper: no polygon
 The paper replaces the curve by a polygon (Lemma 4.1) and then lets the steps go to 0 (Section 5). **For Lean do not do this.** Keep the smooth projection and change only the heights. This idea has been checked on paper and the averaging formula numerically; the referee has not seen it.

@@ -11,6 +11,9 @@ Lean 4.25.0 with Mathlib v4.25.0. Build with `lake build`; it also prints the ax
 | Lemmas 3.1 to 3.3 for links | `ThickLink`, `arc_up`, `near`, `width` | points at distance less than 2 are joined by an arc shorter than pi; such an arc stays within distance 1 of its vertical chord; every component has length at least 2 pi |
 | Lemma 3.4 | `disc_inter_link`, `disc_inter_disc` | the discs used for straightening meet the link only in their own arcs, and each other at most in end points |
 | Lemma 4.2, order of heights | `H_lt` | strands at pressed distance at least 1 keep their order |
+| Choice of the short arcs (Section 3) | `exists_listing`, `exists_choice`, `ae_generic` | for almost every direction of a C^2 link there are finitely many short arcs, and a suitable family of them can be chosen |
+| Lemma 3.5, distances | `free_free`, `free_chord`, `chord_chord` | the facts about the points that are not replaced and about the vertical chords |
+| Section 5, turning | `turning`, `abs_arg_le`, `max_abs_integral_le` | change of direction of a plane curve |
 | Section 6, mean over directions | `mean_viewCost`, `mean_cost` | the mean of the cost over all directions is at most c |
 | Theorem 1.2 from Theorem 1.3 | `le_const_mul_length`, `alternating_le_length` | for C^2 thick links: the inequality for one direction (`ViewInequality`) gives the bound on the length |
 | Lemma 4.3, signs | `sign_joint` | the signed number of half-twists is the absolute value |
@@ -26,7 +29,7 @@ Lean 4.25.0 with Mathlib v4.25.0. Build with `lake build`; it also prints the ax
 
 ## Assumed: our own steps, not yet formalised
 All of these are hidden in `hmean`, which says arc index <= c L.
-- The choice of the short arcs, and Lemma 3.5: the short arcs can be straightened without changing the link type.
+- Lemma 3.5, the isotopy: the short arcs can be straightened without changing the link type.
 - Lemma 4.1: approximation by a polygon.
 - Lemmas 4.2 and 4.3: the lifted curves are Legendrian and have the right link type and framings.
 - Section 5: the limit of small steps.
