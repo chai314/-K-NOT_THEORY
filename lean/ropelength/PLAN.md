@@ -48,6 +48,16 @@ Let g be the straightened curve, z its height, theta a continuous choice of the 
 5. For smooth parts the sum is at most the integral of max(mu |z'|, |theta'|), because max is a norm.
 6. Order at crossings: if z and theta vary by at most eta on each piece, the strands at a crossing have kappa-distance at least 2 mu - O(eta) at the division points, and heights move by at most eta. So mu slightly above 1/2 works. At the end let mu -> 1/2 in an inequality between real numbers. This is the only limit.
 
+### 3a. Why `TwistBound` holds (written by the author of the plan; not reviewed by anyone else)
+Fix a generic direction, mu > 1/2, the chosen arcs and the straightened curve g'. Take a division that contains both ends of each vertical segment, has no crossing at a division point, and is so fine that theta varies by less than eps on every interval that is not an arc.
+1. **The lift.** Over the projection of g', give the interval [s_k, s_{k+1}) the height h(s) = h_k + theta(s) - theta(s_k). Then h - theta is an integer, so the piece is Legendrian in xi_R. At s_{k+1} join h(s_{k+1}-) to h_{k+1} by a vertical segment of height D. On a smooth joint D = h_{k+1} - h_k - (change of theta) is an integer X_k. At an arc, D = h_{k+1} - h_k and X_k = D - t_k, where t_k is the turn of the projection.
+2. **Smoothness.** The projection is smooth away from arcs, and the vertical segments are Legendrian. So the lift is piecewise smooth and Legendrian, which Dynnikov and Prasolov allow. At an arc with D = 0 the number X_k = -t_k is an integer with |t_k| < 1, so t_k = 0 and there is no corner.
+3. **Same type.** At a crossing the strands of g' differ in height by at least 2 (B3), so their pressed heights at the nearby division points differ by at least 2 mu - O(eps). The lifted heights differ from the window values by at most eps, and the windows have length 1. So for eps small against 2 mu - 1 the lift keeps the order of g'. The lift and g' have the same diagram.
+4. **Framings.** Along the pieces in step 1 the contact framing turns with the projected direction, so it does not turn against the horizontal normal of the projection. Across a joint it turns by X_k half-turns. Both lifts have the same diagram, so the linking numbers of the horizontal normals agree, and f_R - f_L is half the sum of the |X_k| of the two lifts. The sign is `sign_joint`, which needs |t_k| < 1: at a smooth joint t_k = 0 in this count.
+5. Dynnikov-Prasolov with the reflection gives alpha <= f_R - f_L. This is `TwistBound`.
+
+Note for step 4: in `twists` the term at a smooth joint is |h_{k+1} - h_k - turn|, where turn is the total turning on the interval, so it equals |X_k|. Its size may be large; `sign_joint` is then applied to D = X_k and t = 0.
+
 ## 4. Lemma network
 Each item: statement, how to prove it, what it needs. Difficulty: E easy, M medium, H hard or with design choices.
 
