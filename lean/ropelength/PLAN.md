@@ -129,3 +129,7 @@ Update the README and commit after each milestone. After M1 to M3 the open assum
 - **Signs.** xi_R is negative and xi_L positive for dx dy dz. An independent numerical test found f = w ± (1/2) sum|X| in 168 of 168 cases for the version with polygons.
 - **`ThickLink` is not shown to be inhabited.** Add an example, such as a round circle of radius 1 and the Hopf link of two circles of radius 2, so that nothing is proved about an empty class.
 - **The shortcut of Section 3 is new.** If a gap appears, use the polygon of the paper (Lemma 4.1 and Section 5).
+
+## Update: step 1 is done
+
+`Ropelength/Divide.lean` proves `ThickLink.exists_division`: for any `Choice v C` and `ε > 0` there is a `Division` whose intervals are the chosen arcs and free intervals of length at most `ε` (`Division.Good`). It is not yet used in `link_lemma`; `TopologicalStep` is unchanged and unproved.
