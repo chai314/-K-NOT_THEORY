@@ -1,0 +1,455 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{microtype}
+\usepackage{flafter}
+\usepackage[hidelinks,pdfauthor={Chaitanya Chhabra and Srinjoy Som},pdftitle={Arc index bounds the length of a lattice knot}]{hyperref}
+\usepackage[capitalise,nameinlink,noabbrev]{cleveref}
+\emergencystretch=1.5em
+\setlength{\parskip}{0.3em}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Len}{\operatorname{Len}}
+\newcommand{\TB}{\operatorname{TB}}
+\newcommand{\tb}{\operatorname{tb}}
+\newcommand{\xir}{\xi_{\mathrm{R}}}
+\newcommand{\xil}{\xi_{\mathrm{L}}}
+\newcommand{\Hr}{H_{\mathrm{R}}}
+\newcommand{\Hl}{H_{\mathrm{L}}}
+\newcommand{\Dr}{D_{\mathrm{R}}}
+\newcommand{\Dl}{D_{\mathrm{L}}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\bd}{\partial}
+\definecolor{ca}{RGB}{176,82,20}
+\definecolor{cb}{RGB}{20,90,150}
+
+\title{Arc index bounds the length of a lattice knot}
+\author{Chaitanya Chhabra \and Srinjoy Som}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\Len(K)$ be the least number of edges of a polygon of knot type $K$ in the cubic lattice, and let $\alpha(K)$ be the arc index of $K$.
+We prove that every lattice polygon of a nontrivial type $K$ with $L$ edges and $C$ corners satisfies $6\,\alpha(K)\le L+C$.
+Hence $\Len(K)\ge 3\,\alpha(K)$ for every nontrivial knot, and $\Len(K)\ge 4\,\alpha(K)$ if some shortest polygon of $K$ has at most $\Len(K)/2$ corners.
+The proof places the polygon in two contact structures at once and uses a theorem of Dynnikov and Prasolov.
+We also state the conjecture $\Len(K)\ge 4\,\alpha(K)+4$, with equality only for the trefoil.
+\end{abstract}
+
+\section{Statements}
+
+A \emph{lattice polygon} is a simple closed curve in $\R^3$ made of unit edges between points of $\Z^3$. We call the points of $\Z^3$ on it its \emph{vertices}.
+Its \emph{length} $L$ is its number of edges. A \emph{corner} is a vertex at which the two edges are perpendicular, and $C$ is the number of corners.
+So $C\le L$. For a knot type $K$, $\Len(K)$ is the least length of a lattice polygon of type $K$.
+
+An \emph{arc presentation} of a knot is an embedding in finitely many half-planes that share one boundary line, the axis. Each half-plane contains one simple arc with both ends on the axis.
+The \emph{arc index} $\alpha(K)$ is the least number of half-planes in an arc presentation of $K$. It measures how many ``pages'' are needed to hold the knot.
+For example, $\alpha=2$ for the unknot and $\alpha=5$ for the trefoil.
+
+\begin{theorem}\label{thm:main}
+Let $K$ be a nontrivial knot. Every lattice polygon of type $K$ with $L$ edges and $C$ corners satisfies
+\[ 6\,\alpha(K)\;\le\; L+C . \]
+\end{theorem}
+
+\begin{corollary}\label{cor:len}
+Let $K$ be a nontrivial knot.
+\begin{enumerate}[label=(\roman*),nosep]
+\item $\Len(K)\ge 3\,\alpha(K)$.
+\item If some shortest lattice polygon of $K$ has at most $\Len(K)/2$ corners, then $\Len(K)\ge 4\,\alpha(K)$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Take a shortest polygon, so $L=\Len(K)$. (i) Since $C\le L$, \cref{thm:main} gives $6\,\alpha(K)\le 2L$. (ii) If $C\le L/2$, \cref{thm:main} gives $6\,\alpha(K)\le 3L/2$.
+\end{proof}
+
+The unknot must be excluded. The unit square has $L=C=4$, and $6\cdot 2>8$.
+
+\paragraph{Plan of the proof.} We fix one coordinate axis and call it vertical. We keep the shape of the polygon seen from above, and change only the heights of its horizontal parts.
+The new heights make the curve Legendrian in a contact structure whose planes rotate about the vertical direction. We do this for the two senses of rotation.
+A theorem of Dynnikov and Prasolov then bounds $\alpha(K)$ by the amount of rotation along the vertical parts.
+A good choice of heights costs $\tfrac12$ for each vertical edge and, on average, $\tfrac12$ for each corner between two horizontal edges. Adding the three axes gives the theorem.
+
+\section{A reduction}
+
+A shortest polygon never makes a U-turn of width one, because the U-turn can be cut off. We need a form of this fact that also counts corners.
+
+\begin{lemma}\label{lem:uturn}
+Let $P$ be a lattice polygon of a nontrivial type $K$ for which $L+C$ is least. Then $P$ has no three consecutive edges with directions $a,b,-a$, where $a\perp b$.
+\end{lemma}
+\begin{proof}
+Suppose $P$ has such edges, from $A$ to $B$ to $B'$ to $A'$ (\cref{fig:uturn}). These four points are the corners of a unit square, and its fourth side is $A'A$.
+If $A'A$ were an edge of $P$, then $P$ would be the unit square, which is unknotted. So $A'A$ is not an edge of $P$.
+The square meets $P$ only in the three edges, because a lattice polygon that meets a unit square meets it in vertices or edges of the square, and the two edges of $P$ at each of $B$ and $B'$ are already used,
+while the remaining edges at $A$ and $A'$ leave the square.
+Replace the three edges by the side $AA'$. The square is a disc whose interior is disjoint from $P$, so the knot type is unchanged.
+The length drops by $2$. The corners at $B$ and $B'$ disappear, and only $A$ and $A'$ can become new corners, so $C$ does not increase. Thus $L+C$ becomes smaller, a contradiction.
+\end{proof}
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[scale=1.5,>=Stealth]
+\begin{scope}
+\fill[ca!12] (0,0) rectangle (1,1);
+\draw[gray,dashed] (0,0)--(1,0);
+\draw[very thick] (-1,0)--(0,0)--(0,1)--(1,1)--(1,0)--(2,0);
+\foreach \p/\n/\q in {(0,0)/A/below,(0,1)/B/above,(1,1)/B'/above,(1,0)/A'/below} {\fill \p circle(1.3pt); \node[\q=2pt] at \p {$\n$};}
+\node[left] at (0,.5) {$a$}; \node[above] at (.5,1) {$b$}; \node[right] at (1,.5) {$-a$};
+\node at (.5,-.75) {before};
+\end{scope}
+\begin{scope}[xshift=4.6cm]
+\draw[very thick] (-1,0)--(2,0);
+\foreach \p/\n in {(0,0)/A,(1,0)/A'} {\fill \p circle(1.3pt); \node[below=2pt] at \p {$\n$};}
+\node[above] at (.5,0) {$b$};
+\node at (.5,-.75) {after};
+\end{scope}
+\end{tikzpicture}
+\caption{The move of \cref{lem:uturn}. The shaded unit square contains no other part of the polygon. Three edges become one.}\label{fig:uturn}
+\end{figure}
+
+It is enough to prove \cref{thm:main} for a polygon $P$ as in \cref{lem:uturn}, since any other polygon of type $K$ has a larger or equal value of $L+C$. \emph{We fix such a $P$ from now on.}
+It is not contained in a plane, because $K$ is nontrivial.
+
+\section{Two contact structures}
+
+A \emph{contact structure} on $\R^3$ is a plane field $\ker\omega$ with $\omega\wedge d\omega$ nowhere zero. It is \emph{positive} if $\omega\wedge d\omega$ is a positive multiple of $dx\wedge dy\wedge dz$, and \emph{negative} if it is a negative multiple.
+A curve is \emph{Legendrian} if it is tangent to the planes. Along a Legendrian knot the planes give a framing, the \emph{contact framing}; its linking number with the knot is the
+\emph{Thurston--Bennequin number} $\tb$. The greatest value over all Legendrian knots of type $K$ in the standard positive structure is $\TB(K)$. It is finite, by Bennequin's inequality.
+
+We use the two plane fields
+\begin{align*}
+\xir&=\text{the span of }\bd_z\text{ and }\cos(\pi z)\,\bd_x+\sin(\pi z)\,\bd_y,\\
+\xil&=\text{the span of }\bd_z\text{ and }\cos(\pi z)\,\bd_x-\sin(\pi z)\,\bd_y .
+\end{align*}
+Both contain the vertical direction. As $z$ grows, the planes of $\xir$ turn to the left seen from above (counterclockwise), and those of $\xil$ turn to the right. Each makes a half-turn per unit of height (\cref{fig:planes}).
+So $\xir$ turns like a right-handed screw and $\xil$ like a left-handed one.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[scale=1.0]
+\foreach \z/\i in {0/0,\tfrac14/1,\tfrac12/2,\tfrac34/3,1/4}{
+ \node at (2.3*\i,1.35) {$z=\z$};
+ \begin{scope}[shift={(2.3*\i,0)}]\draw[gray!60] (0,0) circle(.8);\draw[very thick,ca,rotate=45*\i] (-.8,0)--(.8,0);\end{scope}
+ \begin{scope}[shift={(2.3*\i,-2.1)}]\draw[gray!60] (0,0) circle(.8);\draw[very thick,cb,rotate=-45*\i] (-.8,0)--(.8,0);\end{scope}}
+\node[left] at (-1,0) {$\xir$}; \node[left] at (-1,-2.1) {$\xil$};
+\draw[->] (10.6,-1.4)--(11.4,-1.4) node[right]{$x$}; \draw[->] (10.6,-1.4)--(10.6,-.6) node[above]{$y$};
+\end{tikzpicture}
+\caption{The contact planes seen from above. Each plane is vertical, so it appears as a line. In both structures the line is parallel to $x$ at integer heights and parallel to $y$ at half-integer heights ($\Z+\frac12$).}\label{fig:planes}
+\end{figure}
+
+\begin{lemma}\label{lem:sign}
+$\xil$ is a positive and $\xir$ a negative contact structure. The reflection $(x,y,z)\mapsto(x,-y,z)$ exchanges them. $(\R^3,\xil)$ is contactomorphic to the standard positive contact structure.
+\end{lemma}
+\begin{proof}
+$\xir=\ker\omega$ with $\omega=\sin(\pi z)\,dx-\cos(\pi z)\,dy$. Then $d\omega=\pi\cos(\pi z)\,dz\wedge dx+\pi\sin(\pi z)\,dz\wedge dy$ and
+\[\omega\wedge d\omega=\pi\sin^2(\pi z)\,dx\wedge dz\wedge dy-\pi\cos^2(\pi z)\,dy\wedge dz\wedge dx=-\pi\,dx\wedge dy\wedge dz .\]
+So $\xir$ is negative. The reflection changes the sign of $\bd_y$ and so carries $\xir$ to $\xil$. It reverses orientation, so $\xil$ is positive.
+For the last claim put $\theta=\pi z$ and write $\xil=\ker(\sin\theta\,dx+\cos\theta\,dy)$. With
+\[ q=\theta,\qquad u=x\sin\theta+y\cos\theta,\qquad p=x\cos\theta-y\sin\theta \]
+we get $du-p\,dq=\sin\theta\,dx+\cos\theta\,dy$. The map $(x,y,z)\mapsto(q,p,u)$ is a diffeomorphism of $\R^3$, because for fixed $z$ it is an orthogonal map of the $(x,y)$-plane. It carries $\xil$ to $\ker(du-p\,dq)$,
+which is the standard contact structure. It is orientation preserving for the orientation of the target in which that structure is positive.
+\end{proof}
+
+\begin{theorem}[Dynnikov--Prasolov \cite{DP}]\label{thm:dp}
+Let $mK$ be the mirror image of $K$. Then $\TB(K)+\TB(mK)=-\alpha(K)$.
+\end{theorem}
+\begin{proof}[How this follows from \cite{DP}]
+A rectangular diagram $R$ with $c(R)$ vertical edges is the same as an arc presentation with $c(R)$ half-planes \cite{Cromwell}, so $\alpha(K)$ is the least $c(R)$ over the diagrams of $K$.
+Each $R$ gives a Legendrian knot $L_R$ of type $K$. Turning $R$ by a quarter turn and flipping all crossings gives a diagram $R'$ of $mK$ with $c(R')=c(R)$.
+Equation (2) of \cite{DP} says $-c(R)=\tb(L_R)+\tb(L_{R'})$.
+Corollary 3 of \cite{DP} says that if $R$ has the least $c(R)$ for its type, then $\tb(L_R)$ is the greatest value for that type.
+If $R$ is least for $K$, then $R'$ is least for $mK$, because the operation can be undone. So for this $R$ equation (2) reads $-\alpha(K)=\TB(K)+\TB(mK)$.
+\end{proof}
+
+\begin{corollary}\label{cor:fr}
+Let $P_{\mathrm R}$ be a Legendrian knot of type $K$ in $\xir$ and $P_{\mathrm L}$ one in $\xil$, and let $f_{\mathrm R}$ and $f_{\mathrm L}$ be the linking numbers of their contact framings, both computed in the orientation $dx\wedge dy\wedge dz$.
+Then $\alpha(K)\le f_{\mathrm R}-f_{\mathrm L}$.
+\end{corollary}
+\begin{proof}
+By \cref{lem:sign}, $f_{\mathrm L}\le\TB(K)$. The reflection of \cref{lem:sign} carries $P_{\mathrm R}$ to a Legendrian knot of type $mK$ in $\xil$ and changes the sign of linking numbers, so $-f_{\mathrm R}\le\TB(mK)$.
+Add the two inequalities and use \cref{thm:dp}: $f_{\mathrm L}-f_{\mathrm R}\le-\alpha(K)$.
+\end{proof}
+
+\section{Sticks, joints and heights}
+
+\begin{definition}
+A \emph{stick} is a maximal straight segment of $P$. It is an \emph{$x$-stick}, a \emph{$y$-stick} or a \emph{vertical stick} according to its direction. The \emph{level} $k$ of a horizontal stick is its $z$-coordinate.
+A \emph{joint} is what lies between two consecutive horizontal sticks: a vertical stick of length $l\ge1$, or a single corner. For a corner we put $l=0$.
+The \emph{site} of a joint is its projection to the $(x,y)$-plane, which is one point of $\Z^2$.
+\end{definition}
+
+At a joint with $l=0$ the two sticks are perpendicular. At a joint with $l\ge1$ the second stick can continue in the same direction, be perpendicular, or go back. In the last case we speak of a \emph{reversal}. By \cref{lem:uturn} a reversal has $l\ge2$.
+
+Every site on a vertical stick from level $k$ to level $k'$ is used by that stick at all levels in $[k,k']$. So every other stick that passes over or under this site does so at a level outside $[k,k']$. We use this fact twice.
+
+\paragraph{Generic position.} In the projection, different sticks can lie on the same line. We remove this by small shifts (\cref{fig:shift}).
+A \emph{chain} is a maximal sequence of consecutive parallel horizontal sticks in which every joint keeps the direction. Seen from above, a chain is one longer straight segment that is run through once.
+Shift each chain of $x$-sticks by a small amount in direction $y$ and each chain of $y$-sticks by a small amount in direction $x$, with different amounts for all chains.
+At a joint between perpendicular sticks, the vertical stick or corner moves to the point where the two shifted lines cross.
+At a reversal the two chains now lie on two parallel lines a small distance apart. We cut the vertical stick at some height and insert a short horizontal segment between the two lines, the \emph{jog}. In $P$ we put it at a height strictly between the levels of the two sticks.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[scale=1.15,>=Stealth]
+% panel 1
+\begin{scope}
+\draw[gray!35] (-.2,0)--(3.2,0) (1.5,-1)--(1.5,1.1);
+\draw[very thick,ca] (0,0)--(3,0); 
+\draw[very thick,cb] (1.5,-.9)--(1.5,1);
+\fill (3,0) circle(2pt);
+\node[ca,above] at (.7,.02) {$s,\ s'$}; \node[cb,right] at (1.5,.85) {$t$};
+\node[right] at (3.05,0) {reversal};
+\node at (1.5,-1.4) {(a) $P$ from above};
+\end{scope}
+\begin{scope}[xshift=6.1cm]
+\draw[very thick,ca] (0,.22)--(3,.22); \draw[very thick,ca] (0,-.22)--(3,-.22);
+\draw[very thick] (3,-.22)--(3,.22);
+\draw[very thick,cb] (1.62,-.9)--(1.62,1);
+\fill (3,.22) circle(1.6pt) (3,-.22) circle(1.6pt);
+\node[ca,above] at (.7,.24) {$s$}; \node[ca,below] at (.7,-.24) {$s'$}; \node[cb,right] at (1.65,.85) {$t$};
+\node[right] at (3.05,0) {jog};
+\node at (1.5,-1.4) {(b) after the shifts};
+\end{scope}
+\end{tikzpicture}
+\caption{Generic position. (a) The sticks $s$ and $s'$ lie above each other, at different levels, and look like one segment. The dot is the vertical stick of a reversal. (b) After the shifts they are parallel, and the jog joins them. The perpendicular stick $t$ crosses both, at the same levels as before.}\label{fig:shift}
+\end{figure}
+
+Points of $P$ that are different have distance at least $1$ unless they lie on the same edge or on adjacent edges. So for small shifts the new curve $P'$ is a simple closed curve of the same type $K$.
+Two sticks of the same chain meet only where they are consecutive, and different parallel chains are disjoint in the projection. So the crossings in the projection of $P'$ are of two kinds:
+\begin{enumerate}[label=(\alph*),nosep]
+\item an $x$-stick and a $y$-stick, not consecutive, whose projections in $P$ have a common point;
+\item a jog and a stick that is parallel to the sticks of the reversal and passes through the site of the reversal in $P$.
+\end{enumerate}
+Both kinds occur at two different levels, and the over/under information is given by the levels.
+
+\paragraph{New heights.}
+\begin{definition}\label{def:height}
+A \emph{height function} $H$ gives each $x$-stick a height in $\Z$, each $y$-stick a height in $\Z+\frac12$, and each jog a height: in $\Z+\frac12$ if it joins $x$-sticks, and in $\Z$ if it joins $y$-sticks.
+$H$ is \emph{admissible} if at each crossing of $P'$ the strand that is higher in $P'$ has the greater value of $H$.
+\end{definition}
+A jog between $x$-sticks is parallel to $y$. So the definition says that every horizontal segment parallel to $x$ has a height in $\Z$, and every one parallel to $y$ a height in $\Z+\frac12$.
+
+Given an admissible $H$, let $P_H$ be the curve with the same projection as $P'$, in which every horizontal segment lies at its height $H$ and consecutive segments are joined by vertical segments.
+
+\begin{lemma}\label{lem:type}
+If $H$ is admissible, $P_H$ has type $K$. After smoothing its corners it is Legendrian in $\xir$ and also, after a different smoothing, in $\xil$.
+\end{lemma}
+\begin{proof}
+$P_H$ and $P'$ have the same projection with the same over/under information at each crossing, so they have the same knot diagram and the same type.
+By \cref{fig:planes}, in both structures a horizontal segment parallel to $x$ is Legendrian at heights in $\Z$, and one parallel to $y$ at heights in $\Z+\frac12$. Vertical segments are always Legendrian.
+At a corner between a horizontal and a vertical segment the contact plane contains both directions. So the corner can be rounded inside a surface tangent to the contact plane at that point, by an arbitrarily small Legendrian change
+(this is the usual smoothing of a piecewise smooth Legendrian curve \cite[Section 2]{DP}).
+\end{proof}
+
+\section{The cost of a joint}
+
+Travel along the projection of $P'$. At a joint the direction of travel turns. Let $t$ be the turn, measured in half-turns, positive to the left:
+\begin{itemize}[nosep]
+\item $t=0$ if the direction is kept;
+\item $t=\frac12$ for a left and $t=-\frac12$ for a right quarter turn;
+\item $t=1$ or $t=-1$ for a reversal, where the jog makes two left or two right quarter turns.
+\end{itemize}
+The turn depends only on the projection. So it is the same for all height functions. Let $D$ be the change of height along the joint, from the first stick to the second, for a height function $H$.
+
+\begin{lemma}\label{lem:twist}
+Let $H$ be admissible. At a reversal suppose that $|D|\ge1$ and that the height of the jog lies strictly between the heights of its two sticks. Let $w$ be the writhe of the diagram of $P'$. Then
+\[ f_{\mathrm R}(P_H)= w+\tfrac12\sum_{\text{joints}}|D-t|,\qquad f_{\mathrm L}(P_H)= w-\tfrac12\sum_{\text{joints}}|D+t| .\]
+\end{lemma}
+\begin{proof}
+The \emph{blackboard framing} of a knot with a diagram pushes the knot in direction $\bd_z$. Its linking number is $w$. We compare the contact framing with it.
+
+\emph{Along a horizontal segment} the contact plane is spanned by the segment and $\bd_z$. So both framings are given by $\bd_z$, and there is no twist.
+
+\emph{Along a vertical segment.} Consider first a joint without jog. Let $V$ be its vertical segment, of height change $D$. Replace the turn of the projection by a small smooth turn, so that the joint becomes a helix-like arc $h_\varepsilon$ that changes height by $D$
+while its horizontal direction turns by $t$ half-turns; $\varepsilon$ is the horizontal size (\cref{fig:twist}). The blackboard framing along $h_\varepsilon$ is $\bd_z$, or equivalently its part normal to $h_\varepsilon$.
+As $\varepsilon\to0$ the arc becomes $V$, and the normal part of $\bd_z$, scaled to length one, becomes the opposite of the horizontal direction of travel if $D>0$, and that direction itself if $D<0$. So along $V$ the blackboard framing turns about the vertical by $t$ half-turns to the left.
+The contact framing along $V$ is the horizontal line of the contact plane. Seen from above it turns to the left by $D$ half-turns in $\xir$ and by $-D$ half-turns in $\xil$.
+So, seen from above, the contact framing turns relative to the blackboard framing by $D-t$ half-turns in $\xir$ and by $-D-t$ half-turns in $\xil$. At both ends the two framings agree, so these numbers are integers.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[scale=1.1,>=Stealth]
+\begin{scope}
+\draw[very thick] (-1.6,0)--(0,0)--(0,2)--(1.1,2.6);
+\fill (0,0) circle(1.3pt) (0,2) circle(1.3pt);
+\foreach \y/\a in {.25/0,.65/45,1.05/90,1.45/135,1.8/180}{\draw[ca,thick] ({-.42*cos(\a)},{\y-.12*sin(\a)})--({.42*cos(\a)},{\y+.12*sin(\a)});}
+\draw[<->] (.8,0)--(.8,2) node[midway,right]{$D$};
+\node at (0,-.55) {(a) contact line along $V$};
+\end{scope}
+\begin{scope}[xshift=6.2cm]
+\draw[very thick] (-1.6,0)--(-.5,0) .. controls (.4,.05) and (.35,.5) .. (.3,1) .. controls (.25,1.6) and (.35,2.1) .. (1.1,2.6);
+\foreach \x/\y in {-1.1/0,-.45/.01,.12/.32,.3/.95,.34/1.6,.7/2.3}{\draw[->,cb,thick] (\x,\y)--(\x,\y+.4);}
+\node at (0,-.55) {(b) blackboard framing along $h_\varepsilon$};
+\end{scope}
+\begin{scope}[xshift=11cm]
+\draw[very thick,->] (-1,0)--(0,0); \draw[very thick,->] (0,0)--(0,1.1);
+\draw[->] (.45,0) arc(0:85:.45); \node at (1.0,.4) {$t=\frac12$};
+\draw[gray,dashed] (0,0)--(.9,0);
+\node at (0,-.55) {(c) from above};
+\end{scope}
+\end{tikzpicture}
+\caption{A joint between perpendicular sticks. (a) The contact line (orange) turns by $D$ half-turns along the vertical segment $V$. (b) The arc $h_\varepsilon$ turns only by $t$. The blackboard framing (blue) points up. (c) The turn $t$ of the direction of travel, here a left quarter turn.}\label{fig:twist}
+\end{figure}
+
+A turn to the left seen from above, made while going up, is a right-handed twist, and it counts as positive in linking numbers. Made while going down it is a left-handed twist. So the signed number of half-twists is
+\[ \operatorname{sgn}(D)\,(D-t)\ \text{ in }\xir,\qquad -\operatorname{sgn}(D)\,(D+t)\ \text{ in }\xil . \]
+We claim that these are $|D-t|$ and $-|D+t|$. This holds if $|D|\ge|t|$.
+For perpendicular sticks $D\in\Z+\frac12$, so $|D|\ge\frac12=|t|$. For $t=0$ it is clear. (If $t=0$ and $D=0$ the two sticks form one longer horizontal segment, and both sides are $0$.)
+
+\emph{A joint with a jog.} The jog divides $D=D_1+D_2$ and $t=t_1+t_2$ with $t_1=t_2=t/2=\pm\frac12$. Its height lies strictly between the heights of the sticks, so $D_1$ and $D_2$ have the sign of $D$, and both lie in $\Z+\frac12$.
+The case of perpendicular sticks applies to both parts. The twists add up to $\operatorname{sgn}(D)(D-t)$ in $\xir$ and to $-\operatorname{sgn}(D)(D+t)$ in $\xil$. Since $|D|\ge1=|t|$, these are $|D-t|$ and $-|D+t|$.
+
+A half-twist changes the linking number of a framing by $\pm\frac12$. Add over all joints.
+\end{proof}
+
+\begin{corollary}\label{cor:cost}
+Let $\Hr$ and $\Hl$ be height functions as in \cref{lem:twist}, with changes $\Dr$ and $\Dl$ along the joints. Then
+\[ \alpha(K)\ \le\ \sum_{\text{joints}} c,\qquad c=\tfrac12\bigl(|\Dr-t|+|\Dl+t|\bigr).\]
+\end{corollary}
+\begin{proof}
+Use $\Hr$ for the structure $\xir$ and $\Hl$ for $\xil$. The projection is the same, so $w$ is the same. By \cref{cor:fr,lem:twist}, $\alpha(K)\le f_{\mathrm R}(P_{\Hr})-f_{\mathrm L}(P_{\Hl})$, and $w$ cancels.
+\end{proof}
+We call $c$ the \emph{cost} of the joint. If the old levels are used as heights, a long vertical stick costs about its length. The next step reduces this to half.
+
+\section{Four pairs of height functions}
+
+The order of crossing sticks has to be kept, but their distance can be made smaller. We press the heights together by the factor $\frac12$.
+The height $k/2$ is allowed for half of the sticks at level $k$; the others must move by $\frac12$.
+
+Choose $p\in\{0,1\}$ and $g\in\{1,-1\}$. A stick at level $k$ is \emph{matched} if it is an $x$-stick and $k+p$ is even, or if it is a $y$-stick and $k+p$ is odd. Put
+\[ \Hr=\frac{k+p}2+\begin{cases}0&\text{matched}\\ g/2&\text{unmatched}\end{cases}\qquad\qquad
+   \Hl=\frac{k+p}2-\begin{cases}0&\text{matched}\\ g/2&\text{unmatched.}\end{cases}\]
+If a stick is matched, $\frac{k+p}2$ is in $\Z$ for an $x$-stick and in $\Z+\frac12$ for a $y$-stick. If it is unmatched, this is so after adding $\pm\frac12$. So the heights are of the kind required in \cref{def:height}. \Cref{fig:heights} shows them.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[scale=1.05,>=Stealth]
+\foreach \g/\xs/\ttl in {1/0/{$g=1$},-1/7.2/{$g=-1$}}{
+\begin{scope}[xshift=\xs cm]
+\foreach \h/\n in {-.5/-\tfrac12,0/0,.5/\tfrac12,1/1,1.5/\tfrac32,2/2}{\draw[gray!35] (-.2,{1.6*\h})--(4.4,{1.6*\h}); \node[left] at (-.25,{1.6*\h}) {\small$\n$};}
+\foreach \k in {0,1,2,3}{
+ \pgfmathtruncatemacro{\e}{mod(\k,2)}
+ \pgfmathsetmacro{\m}{\k/2}
+ \pgfmathsetmacro{\u}{\k/2+\g/2}
+ \ifnum\e=0 \pgfmathsetmacro{\hx}{\m}\pgfmathsetmacro{\hy}{\u}\else \pgfmathsetmacro{\hx}{\u}\pgfmathsetmacro{\hy}{\m}\fi
+ \draw[ca,line width=2.2pt] ({\k*1.15-.02},{1.6*\hx})--({\k*1.15+.38},{1.6*\hx});
+ \fill[cb] ({\k*1.15+.62},{1.6*\hy}) circle(2.6pt);
+ \node at ({\k*1.15+.35},-1.35) {\small$k=\k$};}
+\node at (2.1,-1.9) {\ttl};
+\end{scope}}
+\end{tikzpicture}
+\caption{The heights $\Hr$ for $p=0$ and levels $k=0,1,2,3$. Orange bars are $x$-sticks (integer heights), blue dots are $y$-sticks (half-integer heights). In each picture, compare a bar with a dot of a larger level: the dot is always higher. The same holds for a dot and a bar of a larger level. For $\Hl$ the two pictures are exchanged.}\label{fig:heights}
+\end{figure}
+
+\begin{lemma}\label{lem:adm}
+For each of the four choices $(p,g)$ and for suitable heights of the jogs, $\Hr$ and $\Hl$ are admissible and satisfy the hypotheses of \cref{lem:twist}.
+\end{lemma}
+\begin{proof}
+Changing $g$ to $-g$ exchanges $\Hr$ and $\Hl$, so we only treat $H=\Hr$.
+
+\emph{Perpendicular sticks.} Let $s$ be at level $k$ and $s'$, perpendicular to $s$, at level $k'>k$. If $k'=k+1$, then $s$ and $s'$ are both matched or both unmatched, so $H(s')-H(s)=\frac12$.
+If $k'\ge k+2$, then $H(s')-H(s)\ge\frac{k'-k}2-\frac12\ge\frac12$. So the order is kept.
+
+\emph{Reversals.} Let the two sticks be at levels $k<k'$ with $k'-k=l\ge2$. They are parallel. If $l$ is even, both are matched or both are unmatched, so their heights differ by $l/2\ge1$.
+If $l\ge3$ is odd, the heights differ by at least $\frac l2-\frac12\ge1$. So $|D|\ge1$.
+
+\emph{Jogs.} Write $m=\frac{k+p}2$ and $m'=\frac{k'+p}2=m+\frac l2$. Let $H_1\le H_2$ be the heights of the sticks at levels $k$ and $k'$. We need a height $j$ of the kind perpendicular to the sticks, that is, $j\in H_1+\frac12+\Z$, such that
+$H_1<j<H_2$, and such that $j$ is above all sticks parallel to these two that pass the site at a level $\le k-1$ and below all those at a level $\ge k'+1$. There are no others, since the vertical stick uses the site at the levels from $k$ to $k'$.
+
+A stick at a level $\le k-2$ has height at most $m-1+\frac12<m$. A parallel stick at level $k-1$ is matched exactly if the stick at level $k$ is unmatched.
+So its height is $m-\frac12$ if the stick at level $k$ is unmatched, and at most $m$ if that stick is matched. In the same way, a parallel stick above the reversal has height at least $m'$ if the stick at level $k'$ is matched, and more than $m'$ if it is unmatched.
+\begin{itemize}[nosep]
+\item If $l=2$, put $j=H_1+\frac12$. Since $H_2=H_1+1$, we have $H_1<j<H_2$. If both sticks are matched, then $H_1=m$ and $j=m+\frac12$, which is above $m$ and below $m'=m+1$.
+If both are unmatched, then $H_1=m\pm\frac12$, and $j$ is $m$ or $m+1=m'$. All sticks below have height less than $m$ and all sticks above have height more than $m'$. So $j$ is as required.
+\item If $l\ge3$, consider the closed interval $[m+\frac12,\,m'-\frac12]$. Its ends are in $\frac12\Z$ and its length is $\frac l2-1\ge\frac12$. So it contains an element $j$ of $H_1+\frac12+\Z$. It satisfies $m<j<m'$, so it is above all sticks below and below all sticks above.
+Also $H_1\le m+\frac12\le j\le m'-\frac12\le H_2$, and $j$ differs from $H_1$ and $H_2$, because $H_1,H_2\in H_1+\Z$. So $H_1<j<H_2$.\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{lemma}\label{lem:avg}
+The cost $c$ of a joint is $\frac l2$ if $l\ge1$, for each of the four choices. If $l=0$, the average of $c$ over the four choices is $\frac12$.
+\end{lemma}
+\begin{proof}
+\emph{Case $l\ge1$.} Reversing the direction of travel along $P$ replaces $\Dr,\Dl$ by $-\Dr,-\Dl$ and $t$ by $-t$, which does not change $c$. So assume that the vertical stick goes up.
+The offsets in $\Hr$ and $\Hl$ are opposite, so $\Dr+\Dl=l$. If $\Dr-t\ge0$ and $\Dl+t\ge0$, then
+\[ c=\tfrac12\bigl(\Dr-t+\Dl+t\bigr)=\tfrac l2 .\]
+We check these two inequalities. \Cref{tab:joints} lists all cases.
+
+\begin{table}[ht]\centering
+\begin{tabular}{@{}llll@{}}\toprule
+sticks & $l$ & $\{\Dr,\Dl\}$ & $t$\\ \midrule
+direction kept & even & both $\frac l2$ & $0$\\
+direction kept & odd & $\frac{l-1}2$ and $\frac{l+1}2$ & $0$\\
+reversal ($l\ge2$) & even & both $\frac l2\ge1$ & $\pm1$\\
+reversal ($l\ge3$) & odd & $\frac{l-1}2\ge1$ and $\frac{l+1}2$ & $\pm1$\\
+perpendicular & odd & both $\frac l2\ge\frac12$ & $\pm\frac12$\\
+perpendicular & even & $\frac{l-1}2\ge\frac12$ and $\frac{l+1}2$ & $\pm\frac12$\\ \bottomrule
+\end{tabular}
+\caption{The changes of height at a joint with a vertical stick going up. In each row both changes are at least $|t|$.}\label{tab:joints}
+\end{table}
+
+Parallel sticks whose levels differ by an even number are both matched or both unmatched, so the offsets cancel. If the levels differ by an odd number, exactly one stick is matched, so one of $\Dr,\Dl$ is $\frac l2+\frac12$ and the other $\frac l2-\frac12$.
+For perpendicular sticks the two statements are exchanged. In each row $\Dr\ge|t|$ and $\Dl\ge|t|$, so both inequalities hold.
+
+\emph{Case $l=0$.} The two sticks are perpendicular and at the same level, so exactly one of them is matched. Hence $\Dr=\pm\frac12$ and $\Dl=-\Dr$. The cost is $c=\frac12(|\Dr-t|+|{-\Dr}+t|)=|\Dr-t|$.
+Since $t=\pm\frac12$, it is $0$ if $\Dr=t$ and $1$ if $\Dr=-t$. Changing $g$ to $-g$ changes the sign of $\Dr$. So for each $p$ the average over $g$ is $\frac12$.
+\end{proof}
+
+\section{Proof of the theorem}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Let $E_z$ be the number of vertical edges of $P$, and $C_z$ the number of corners between an $x$-edge and a $y$-edge. The lengths $l$ of the vertical sticks add up to $E_z$, and the joints with $l=0$ are the $C_z$ corners.
+($P$ has vertical and horizontal edges, since it is not contained in a plane and is closed.)
+\Cref{lem:adm} allows us to use \cref{cor:cost} for each of the four choices. Average the four inequalities and use \cref{lem:avg}:
+\[ \alpha(K)\ \le\ \frac{E_z}2+\frac{C_z}2 .\]
+The same argument works with the $x$-axis or the $y$-axis as the vertical direction. Let $E_x,E_y$ be the numbers of edges parallel to $x$ and to $y$, and $C_x$, $C_y$ the numbers of corners in planes perpendicular to $x$ and to $y$.
+Each edge is parallel to one axis and each corner lies in a plane perpendicular to one axis, so $E_x+E_y+E_z=L$ and $C_x+C_y+C_z=C$. Adding the three inequalities gives $3\,\alpha(K)\le\frac{L+C}2$.
+\end{proof}
+
+\paragraph{Example.} The trefoil has a lattice polygon of length $24$ with $12$ corners,
+\[ \texttt{wwwdsseennnuusswdddeeuun},\qquad \texttt e,\texttt w=\pm x,\ \ \texttt n,\texttt s=\pm y,\ \ \texttt u,\texttt d=\pm z .\]
+Here $L+C=36$ and $6\,\alpha=30$.
+
+\paragraph{A check by computer.} The script \texttt{check\_heights.py} next to this paper takes $249$ lattice polygons of prime knots with at most $10$ crossings. For all three axes and all four choices $(p,g)$ it computes the heights in exact arithmetic.
+It confirms \cref{lem:adm}, the values of \cref{lem:avg}, and the inequality of \cref{thm:main} for each polygon. The proof does not depend on this check.
+
+\section{A stronger conjecture}
+
+\begin{conjecture}\label{conj}
+For every nontrivial knot $K$, $\Len(K)\ge4\,\alpha(K)+4$, with equality only for the trefoil.
+\end{conjecture}
+
+\Cref{tab:data} compares the two sides for $801$ prime knots with at most $11$ crossings, using the shortest lattice polygon known to us. For most of these knots this length is only an upper bound for $\Len(K)$.
+So the table does not prove the conjecture for them. It shows that no known polygon contradicts it.
+
+\begin{table}[ht]\centering
+\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+$\alpha$ & 5&6&7&8&9&10&11&12&13\\ \midrule
+number of knots & 1&1&3&8&26&96&176&123&367\\
+least value of $L-4\alpha$ & 4&6&6&8&8&8&10&10&12\\ \bottomrule
+\end{tabular}
+\caption{The least known value of $L-4\alpha$ for each arc index. The value $4$ occurs only at the trefoil.}\label{tab:data}
+\end{table}
+
+\Cref{thm:main} gives the slope $4$ of the conjecture only for polygons with few corners. For a polygon with $C$ close to $L$ it gives the slope $3$. The method uses only four pairs of height functions, and it does not use that the polygon is shortest, apart from \cref{lem:uturn}.
+
+\section*{Acknowledgements}
+We thank Professor K.~V.~Srikanth. The diagrams were made with Claude (Anthropic).
+
+\begin{thebibliography}{9}
+\bibitem{Cromwell} P.~R.~Cromwell, \emph{Embedding knots and links in an open book I: Basic properties}, Topology and its Applications 64 (1995), 37--58.
+\bibitem{DP} I.~Dynnikov, M.~Prasolov, \emph{Bypasses for rectangular diagrams. Proof of Jones' conjecture and related questions}, arXiv:1206.0898v2 (2013).
+\end{thebibliography}
+\end{document}
