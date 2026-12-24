@@ -9,8 +9,8 @@
   "u-d-baba": 902.0
  },
  "entries": 34,
- "head_epoch": 0,
- "head_epoch_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+ "head_epoch": 1,
+ "head_epoch_sha256": "979effcd69e7b1f50ec83b88ff0647f85898b78446aac8b2b6f26260473444af",
  "mode": "range",
  "nodes": {
   "u-d-baba": 157625862

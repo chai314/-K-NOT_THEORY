@@ -1,6 +1,6 @@
 {
  "accepted": 21435,
- "active_rows": 34,
+ "active_rows": 0,
  "audit_mismatches": 0,
  "campaign": "N38-rc",
  "chunks_accepted": 34,
@@ -18,9 +18,9 @@
  "elapsed_s": {
   "u-d-baba": 902.0
  },
- "generated": "2026-12-24T11:55:20Z",
- "head_epoch": 0,
- "head_epoch_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+ "generated": "2026-12-24T11:55:26Z",
+ "head_epoch": 1,
+ "head_epoch_sha256": "979effcd69e7b1f50ec83b88ff0647f85898b78446aac8b2b6f26260473444af",
  "mode": "range",
  "n_wus": 21435,
  "need0": [],
