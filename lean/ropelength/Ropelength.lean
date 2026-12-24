@@ -11,6 +11,7 @@ import Ropelength.Generic
 import Ropelength.Turning
 import Ropelength.Reduce
 import Ropelength.Lift
+import Ropelength.Defs
 
 #print axioms Ropelength.arc_monotone
 #print axioms Ropelength.two_le_chord
@@ -34,3 +35,4 @@ import Ropelength.Lift
 #print axioms Ropelength.lift_legendrian
 #print axioms Ropelength.window_legendrian
 #print axioms Ropelength.lift_order
+#print axioms Ropelength.link_lemma

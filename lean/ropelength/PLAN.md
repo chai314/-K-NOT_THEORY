@@ -35,6 +35,8 @@ If `../tophyp/.lake/packages` exists, make `.lake/packages` a link to it. The fi
 
 **A simplification for C5, not yet checked:** cite the textbook fact that the linking numbers of two framings differ by the winding number of one relative to the other (Geiges, *An Introduction to Contact Topology*; Rolfsen, *Knots and Links*), and take the Gauss integral as the definition of the linking number. Then compare the contact framing with the horizontal normal of the projection: the winding is the sum of the changes of h - theta, and the writhe does not enter.
 
+**D1 is drafted in `Defs.lean`** (needs review: test it on the unknot, `arcIndex = 2`, and the Hopf link, `arcIndex = 4`). The goal is now `TopologicalStep`. To prove it, add the other published facts (Dynnikov-Prasolov, linking number facts) as hypotheses of type `Prop`, not as `axiom`.
+
 ## 3. A shorter route than the paper: no polygon
 The paper replaces the curve by a polygon (Lemma 4.1) and then lets the steps go to 0 (Section 5). **For Lean do not do this.** Keep the smooth projection and change only the heights. This idea has been checked on paper and the averaging formula numerically; the referee has not seen it.
 

@@ -4,6 +4,15 @@ Lean 4.25.0 with Mathlib v4.25.0. Build with `lake build`; it also prints the ax
 
 **This is not yet a formal proof of the bound for alternating links.** `ropelength_alternating` has two assumptions, `hmean` and `hMB`, explained below.
 
+## The statement
+`link_lemma` in `Defs.lean`: for every C^2 link of thickness at least 1 that is alternating and not split, length >= 2.7 (crossing number + 2).
+Link types, arc index, crossing number, alternating and split are defined there. **The definitions have not been reviewed**; read them before trusting the statement.
+It has two hypotheses:
+- `MortonBeltrami`: published (references below).
+- `TopologicalStep`: **our own, not proved.** For every C^2 thick link, `TwistBound` holds at its arc index.
+
+Nothing is declared as an `axiom`.
+
 ## Proved
 | Paper | Lean | Content |
 |---|---|---|
