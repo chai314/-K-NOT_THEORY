@@ -95,3 +95,18 @@ Analytic bound, lambda = 0.455. u=min(delta,1-delta), sin(pi u) is the projected
   total <= 0.36534 < 1/2.73.
 Weaker points: the only use of the other strands is the volume count; main series bound needs pi*lambda/2<=4/5 (0.715 ok).
 
+
+## Above pi for non-split nontrivial links: numerical evidence, NOT proved
+
+In a non-split link other than the unknot every component should have length >= 4 pi (Cantarella-Kusner-Sullivan, Theorem 10, for
+unknotted components; to be checked for this case). Then points with arc separation in [pi, 3 pi] are >= 2 apart, so no long stretch can stay near a unit circle.
+Adversarial search over screw-periodic ropes, limit 1/pi = 0.3183 (`abovepi.py`, `search_above_pi.py`, `search_gap.py`):
+
+| l | least gap used | worst cost found | straight rope |
+|---|---|---|---|
+| 3.0 | 1.665 (search) | 0.3047 | 0.3003 |
+| 3.2 | 1.62 (search) | 0.3033 | 0.3086 |
+| 2.9 | 1.612 (proved lemma) | 0.3204 | 0.3102 |
+| 3.0 | 1.581 (proved lemma) | 0.3204 | 0.3162 |
+
+So the proved gap lemma is just too weak. Needed: a sharper least gap (about 1.66 at l = 3), a proof of the worst average cost, and the near-pair repair.
