@@ -314,3 +314,13 @@ Without any charge for straight steps, the word computation alone gives 60/17 = 
 2. **Different squeeze.** Use heights mu*m instead of m/2, 1/2 <= mu <= 1. By hand (not written out) the charge per contact becomes (1-mu)/2. A linear program over mu = 1/2, 13/24, ..., 1 and the axis bound returns 29/9 again, with mu = 1/2 only.
 3. **What blocks.** The periodic word dseendwssednwwsdennw costs 0.3 L in the axis bound and 0.325 L in the halved bound. So any rule that only mixes these two bounds, or picks the better one, gives at most 10/3.
 Not tried: heights that depend on the type of a step; keeping some corners uncut.
+
+## 18. Bounds by other invariants
+
+**Hyperbolic volume.** `../length_volume/length_volume.tex`: Len(K) > Vol(K)/305 for hyperbolic K, and Vol(K) <= v3(722/3 L + 133 log2 L + 783). Not reviewed by anyone else.
+A web search found no earlier inequality between lattice length (or ropelength) and volume. That is not proof that it is new. Related: Gromov-Guth, arXiv 1103.3423 (thickness of embeddings, branched covers); their Theorem 4.2 bounds the conformal length sup (1/r) length(K in B(x,r)) below by const*h*V, for a 3-fold branched cover with volume V and Cheeger constant h. It is close in spirit but a different statement; the paper cites it.
+In our table of 801 knots the smallest known Len/Vol is 3.36 (K11a266, 68 / 20.23). So 305 is very far from what the data suggest, and for small knots the arc index bound is much stronger.
+
+**Determinant.** The grid matrix of an arc presentation with a pages has determinant +-t^k (1-t)^(a-1) Delta(t). At t = -1 all entries are +-1, so det(K) <= D(a)/2^(a-1) <= a^(a/2)/2^(a-1), D(a) = largest determinant of a +-1 matrix of size a.
+This is not new in substance: an REU report (SURIEM, Michigan State) links grid determinants to Hadamard's problem. Together with 29a <= 9 Len it bounds Len below by the determinant.
+Checked on the 801 knots: no violation; equality for 3_1 (3 = 48/16) and 4_1 (5 = 160/32).
