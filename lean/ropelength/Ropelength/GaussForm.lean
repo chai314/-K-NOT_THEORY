@@ -1,5 +1,4 @@
-/- UNFINISHED: does not compile yet and is not imported by Ropelength.lean.
-The Gauss form is closed, so the Gauss integral does not change under a straight homotopy that avoids the other curve. -/
+/- The Gauss form is closed, so the Gauss integral does not change under a straight homotopy that avoids the other curve. -/
 import Ropelength.Published
 open Real Set MeasureTheory Filter
 open scoped RealInnerProductSpace Topology
@@ -82,24 +81,36 @@ theorem dfield_bound {r : E3} {d : ℝ} (d0 : 0 < d) (h : d ≤ ‖r‖) (w : E3
   unfold dfield
   exact (norm_sub_le _ _).trans (by rw [a]; linarith)
 
-theorem measurable_field : Measurable field := by unfold field; fun_prop
-theorem measurable_dfield : Measurable fun p : E3 × E3 => dfield p.1 p.2 := by unfold dfield; fun_prop
-theorem measurable_det3 : Measurable fun p : E3 × E3 × E3 => det3 p.1 p.2.1 p.2.2 := by
-  have c : Continuous fun p : E3 × E3 × E3 => det3 p.1 p.2.1 p.2.2 := by simp only [det3_coord]; fun_prop
-  exact c.measurable
-
 section
 variable {X : Type*} [MeasurableSpace X] {f g h : X → E3}
-theorem meas_det3 (hf : Measurable f) (hg : Measurable g) (hh : Measurable h) : Measurable fun x => det3 (f x) (g x) (h x) :=
-  measurable_det3.comp (hf.prodMk (hg.prodMk hh))
-theorem meas_field (hf : Measurable f) : Measurable fun x => field (f x) := measurable_field.comp hf
-theorem meas_dfield (hf : Measurable f) (hg : Measurable g) : Measurable fun x => dfield (f x) (g x) := measurable_dfield.comp (hf.prodMk hg)
+theorem m1 (hf : Measurable f) (i : Fin 3) : Measurable fun x => f x i := by
+  have c : Measurable fun r : E3 => r i := (EuclideanSpace.proj i : E3 →L[ℝ] ℝ).continuous.measurable
+  exact Measurable.comp (g := fun r : E3 => r i) c hf
+theorem meas_det3 (hf : Measurable f) (hg : Measurable g) (hh : Measurable h) : Measurable fun x => det3 (f x) (g x) (h x) := by
+  simp only [det3_coord]
+  have a := m1 hf; have b := m1 hg; have c := m1 hh
+  exact (((a 0).mul (((b 1).mul (c 2)).sub ((b 2).mul (c 1)))).add ((a 1).mul (((b 2).mul (c 0)).sub ((b 0).mul (c 2))))).add
+    ((a 2).mul (((b 0).mul (c 1)).sub ((b 1).mul (c 0))))
+theorem meas_field (hf : Measurable f) : Measurable fun x => field (f x) := by
+  unfold field; exact ((hf.norm.pow_const 3).inv).smul hf
+theorem meas_dfield (hf : Measurable f) (hg : Measurable g) : Measurable fun x => dfield (f x) (g x) := by
+  have a : Measurable fun x => (‖f x‖^3)⁻¹ := (hf.norm.pow_const 3).inv
+  have b : Measurable fun x => (‖f x‖^5)⁻¹ := (hf.norm.pow_const 5).inv
+  have c : Measurable fun x => ⟪f x, g x⟫ := by
+    simp only [PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial]
+    exact (((m1 hg 0).mul (m1 hf 0)).add ((m1 hg 1).mul (m1 hf 1))).add ((m1 hg 2).mul (m1 hf 2))
+  have d : Measurable fun x => 3 * ⟪f x, g x⟫ * (‖f x‖^5)⁻¹ := (c.const_mul 3).mul b
+  unfold dfield
+  exact (a.smul hg).sub (d.smul hf)
 end
 
 theorem cont_det3 {X : Type*} [TopologicalSpace X] {f g h : X → E3} (hf : Continuous f) (hg : Continuous g) (hh : Continuous h) :
     Continuous fun x => det3 (f x) (g x) (h x) := by
-  have c : Continuous fun p : E3 × E3 × E3 => det3 p.1 p.2.1 p.2.2 := by simp only [det3_coord]; fun_prop
-  exact c.comp (hf.prodMk (hg.prodMk hh))
+  have c : ∀ {k : X → E3}, Continuous k → ∀ i, Continuous fun x => k x i := fun {k} hk i => (EuclideanSpace.proj i : E3 →L[ℝ] ℝ).continuous.comp hk
+  have a := c hf; have b := c hg; have d := c hh
+  simp only [det3_coord]
+  exact (((a 0).mul (((b 1).mul (d 2)).sub ((b 2).mul (d 1)))).add ((a 1).mul (((b 2).mul (d 0)).sub ((b 0).mul (d 2))))).add
+    ((a 2).mul (((b 0).mul (d 1)).sub ((b 1).mul (d 0))))
 
 /-- Fubini for bounded measurable functions on a box -/
 theorem swap_box {f : ℝ → ℝ → ℝ} (m : Measurable fun p : ℝ × ℝ => f p.1 p.2) {a b c d C : ℝ} (hab : a ≤ b) (hcd : c ≤ d)
@@ -265,7 +276,55 @@ theorem bound_moving (ha : Curve P a a') (H : Moving Q B By Bt Bty) (d0 : 0 < d)
 theorem zero_int {f : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b) (h : ∀ x ∈ Icc a b, f x = 0) : (∫ x in a..b, f x) = 0 := by
   rw [intervalIntegral.integral_congr (g := fun _ => (0:ℝ)) fun x hx => h x (by rwa [uIcc_of_le hab] at hx)]; simp
 
-set_option maxHeartbeats 2000000 in
+/-- the bookkeeping of `stokes`, for real functions -/
+theorem stokes_aux {P Q C : ℝ} {U V O : ℝ → ℝ → ℝ → ℝ} {F : ℝ → ℝ → ℝ} (P0 : 0 < P) (Q0 : 0 < Q)
+    (mU : Measurable fun q : ℝ × ℝ × ℝ => U q.1 q.2.1 q.2.2) (mV : Measurable fun q : ℝ × ℝ × ℝ => V q.1 q.2.1 q.2.2)
+    (mO : Measurable fun q : ℝ × ℝ × ℝ => O q.1 q.2.1 q.2.2)
+    (hU : ∀ x, ∀ y ∈ Icc 0 Q, ∀ t ∈ I01, |U x y t| ≤ C) (hV : ∀ x, ∀ y ∈ Icc 0 Q, ∀ t ∈ I01, |V x y t| ≤ C)
+    (hO : ∀ x, ∀ y ∈ Icc 0 Q, ∀ t ∈ I01, |O x y t| ≤ C)
+    (dO : ∀ x, ∀ y ∈ Icc 0 Q, ∀ t ∈ I01, HasDerivAt (fun t => O x y t) (V x y t - U x y t) t)
+    (IU : ∀ y ∈ Icc 0 Q, ∀ t ∈ I01, (∫ x in (0:ℝ)..P, U x y t) = 0) (IV : ∀ x, ∀ t ∈ I01, (∫ y in (0:ℝ)..Q, V x y t) = F x t) :
+    (∫ x in (0:ℝ)..P, ∫ y in (0:ℝ)..Q, O x y 1) - (∫ x in (0:ℝ)..P, ∫ y in (0:ℝ)..Q, O x y 0) = ∫ x in (0:ℝ)..P, ∫ t in (0:ℝ)..1, F x t := by
+  obtain ⟨u1, u2, u3, u4, u5, u6⟩ := meas3 mU
+  obtain ⟨v1, v2, v3, v4, v5, v6⟩ := meas3 mV
+  have I1 : (∫ x in (0:ℝ)..P, ∫ y in (0:ℝ)..Q, ∫ t in (0:ℝ)..1, U x y t) = 0 := by
+    rw [swap_box u6 P0.le Q0.le (C := C * (1 - 0)) fun x _ y hy => integral_box_bound zero_le_one fun t ht => hU x y hy t ht]
+    refine zero_int Q0.le fun y hy => ?_
+    rw [swap_box (u3 y) P0.le zero_le_one fun x _ t ht => hU x y hy t ht]
+    exact zero_int zero_le_one fun t ht => IU y hy t ht
+  have I2 : (∫ x in (0:ℝ)..P, ∫ y in (0:ℝ)..Q, ∫ t in (0:ℝ)..1, V x y t) = ∫ x in (0:ℝ)..P, ∫ t in (0:ℝ)..1, F x t := by
+    refine intervalIntegral.integral_congr fun x _ => ?_
+    beta_reduce
+    rw [swap_box (v2 x) Q0.le zero_le_one fun y hy t ht => hV x y hy t ht]
+    refine intervalIntegral.integral_congr fun t ht => ?_
+    rw [uIcc_of_le zero_le_one] at ht
+    exact IV x t ht
+  have T : ∀ x, ∀ y ∈ Icc 0 Q, O x y 1 - O x y 0 = (∫ t in (0:ℝ)..1, V x y t) - ∫ t in (0:ℝ)..1, U x y t := fun x y hy => by
+    have i1 := integrable_box (v1 x y) zero_le_one fun t ht => hV x y hy t ht
+    have i2 := integrable_box (u1 x y) zero_le_one fun t ht => hU x y hy t ht
+    rw [← intervalIntegral.integral_sub i1 i2]
+    exact (intervalIntegral.integral_eq_sub_of_hasDerivAt (fun t ht => dO x y hy t (by rwa [uIcc_of_le zero_le_one] at ht)) (i1.sub i2)).symm
+  have inner : ∀ {f : ℝ → ℝ → ℝ}, (Measurable fun q : ℝ × ℝ => f q.1 q.2) → ∀ {C}, (∀ x, ∀ y ∈ Icc 0 Q, |f x y| ≤ C) →
+      (∀ x, IntervalIntegrable (f x) volume 0 Q) ∧ IntervalIntegrable (fun x => ∫ y in (0:ℝ)..Q, f x y) volume 0 P := fun {f} hf {C} hC => by
+    refine ⟨fun x => integrable_box (hf.comp (measurable_const.prodMk measurable_id)) Q0.le fun y hy => hC x y hy,
+      integrable_box ?_ P0.le fun x _ => integral_box_bound Q0.le fun y hy => hC x y hy⟩
+    simp only [intervalIntegral.integral_of_le Q0.le]
+    exact hf.stronglyMeasurable.integral_prod_right'.measurable
+  have mO' : ∀ t, Measurable fun q : ℝ × ℝ => O q.1 q.2 t := fun t => mO.comp (measurable_fst.prodMk (measurable_snd.prodMk measurable_const))
+  obtain ⟨p1, p2⟩ := inner (mO' 1) fun x y hy => hO x y hy 1 ⟨zero_le_one, le_rfl⟩
+  obtain ⟨q1, q2⟩ := inner (mO' 0) fun x y hy => hO x y hy 0 ⟨le_rfl, zero_le_one⟩
+  obtain ⟨w1, w2⟩ := inner u6 (C := C * (1 - 0)) fun x y hy => integral_box_bound zero_le_one fun t ht => hU x y hy t ht
+  obtain ⟨z1, z2⟩ := inner v6 (C := C * (1 - 0)) fun x y hy => integral_box_bound zero_le_one fun t ht => hV x y hy t ht
+  have J := intervalIntegral.integral_sub z2 w2
+  rw [I1, I2, sub_zero] at J
+  rw [← J, ← intervalIntegral.integral_sub p2 q2]
+  refine intervalIntegral.integral_congr fun x _ => ?_
+  beta_reduce
+  rw [← intervalIntegral.integral_sub (p1 x) (q1 x), ← intervalIntegral.integral_sub (z1 x) (w1 x)]
+  refine intervalIntegral.integral_congr fun y hy => ?_
+  rw [uIcc_of_le Q0.le] at hy
+  exact T x y hy
+
 /-- **Stokes for the Gauss form**: the Gauss integral changes by the flux through `a` of the paths of the two end points. -/
 theorem stokes (ha : Curve P a a') (H : Moving Q B By Bt Bty) (P0 : 0 < P) (Q0 : 0 < Q) (d0 : 0 < d) (far : ∀ t ∈ I01, ∀ x, ∀ y, d ≤ ‖a x - B t y‖) :
     (∫ x in (0:ℝ)..P, ∫ y in (0:ℝ)..Q, Om a a' B By x y 1) - (∫ x in (0:ℝ)..P, ∫ y in (0:ℝ)..Q, Om a a' B By x y 0)
@@ -273,46 +332,13 @@ theorem stokes (ha : Curve P a a') (H : Moving Q B By Bt Bty) (P0 : 0 < P) (Q0 :
   obtain ⟨mU, mV, mO⟩ := meas_moving ha H
   obtain ⟨C, hC⟩ := bound_moving ha H d0 far
   have r0 : ∀ t ∈ I01, ∀ x y, a x - B t y ≠ 0 := fun t ht x y => norm_pos_iff.1 (d0.trans_le (far t ht x y))
-  obtain ⟨u1, u2, u3, u4, u5, u6⟩ := meas3 mU
-  obtain ⟨v1, v2, v3, v4, v5, v6⟩ := meas3 mV
-  have I1 : (∫ x in (0:ℝ)..P, ∫ y in (0:ℝ)..Q, ∫ t in (0:ℝ)..1, Ux a a' B By Bt x y t) = 0 := by
-    rw [swap_box u6 P0.le Q0.le (C := C * (1 - 0)) fun x _ y hy => integral_box_bound zero_le_one fun t ht => (hC x y hy t ht).1]
-    refine zero_int Q0.le fun y hy => ?_
-    rw [swap_box (u3 y) P0.le zero_le_one fun x _ t ht => (hC x y hy t ht).1]
-    exact zero_int zero_le_one fun t ht => int_Ux ha P0 y t (fun x => r0 t ht x y) (fun x _ => (hC x y hy t ht).1) (u5 y t)
-  have I2 : (∫ x in (0:ℝ)..P, ∫ y in (0:ℝ)..Q, ∫ t in (0:ℝ)..1, Vy a a' B By Bt Bty x y t)
-      = ∫ x in (0:ℝ)..P, ∫ t in (0:ℝ)..1, (Fl a a' B Bt x Q t - Fl a a' B Bt x 0 t) := by
-    refine intervalIntegral.integral_congr fun x _ => ?_
-    change (∫ y in (0:ℝ)..Q, ∫ t in (0:ℝ)..1, Vy a a' B By Bt Bty x y t) = ∫ t in (0:ℝ)..1, (Fl a a' B Bt x Q t - Fl a a' B Bt x 0 t)
-    rw [swap_box (v2 x) Q0.le zero_le_one fun y hy t ht => (hC x y hy t ht).2.1]
-    refine intervalIntegral.integral_congr fun t ht => ?_
-    rw [uIcc_of_le zero_le_one] at ht
-    exact int_Vy H Q0 x t (fun y => r0 t ht x y) (fun y hy => (hC x y hy t ht).2.1) (v4 x t)
-  have T : ∀ x, ∀ y ∈ Icc 0 Q, Om a a' B By x y 1 - Om a a' B By x y 0
-      = (∫ t in (0:ℝ)..1, Vy a a' B By Bt Bty x y t) - ∫ t in (0:ℝ)..1, Ux a a' B By Bt x y t := fun x y hy => by
-    have i1 := integrable_box (v1 x y) zero_le_one fun t ht => (hC x y hy t ht).2.1
-    have i2 := integrable_box (u1 x y) zero_le_one fun t ht => (hC x y hy t ht).1
-    rw [← intervalIntegral.integral_sub i1 i2]
-    exact (intervalIntegral.integral_eq_sub_of_hasDerivAt (fun t ht => Om_dt H x y t (r0 t (by rwa [uIcc_of_le zero_le_one] at ht) x y)) (i1.sub i2)).symm
-  have inner : ∀ {f : ℝ → ℝ → ℝ}, (Measurable fun q : ℝ × ℝ => f q.1 q.2) → ∀ {C}, (∀ x, ∀ y ∈ Icc 0 Q, |f x y| ≤ C) →
-      (∀ x, IntervalIntegrable (f x) volume 0 Q) ∧ IntervalIntegrable (fun x => ∫ y in (0:ℝ)..Q, f x y) volume 0 P := fun {f} hf {C} hC => by
-    refine ⟨fun x => integrable_box (hf.comp (measurable_const.prodMk measurable_id)) Q0.le fun y hy => hC x y hy,
-      integrable_box ?_ P0.le fun x _ => integral_box_bound Q0.le fun y hy => hC x y hy⟩
-    simp only [intervalIntegral.integral_of_le Q0.le]
-    exact hf.stronglyMeasurable.integral_prod_right'.measurable
-  have mO' : ∀ t, Measurable fun q : ℝ × ℝ => Om a a' B By q.1 q.2 t := fun t => mO.comp (measurable_fst.prodMk (measurable_snd.prodMk measurable_const))
-  obtain ⟨p1, p2⟩ := inner (mO' 1) fun x y hy => (hC x y hy 1 ⟨zero_le_one, le_rfl⟩).2.2
-  obtain ⟨q1, q2⟩ := inner (mO' 0) fun x y hy => (hC x y hy 0 ⟨le_rfl, zero_le_one⟩).2.2
-  obtain ⟨w1, w2⟩ := inner u6 (C := C * (1 - 0)) fun x y hy => integral_box_bound zero_le_one fun t ht => (hC x y hy t ht).1
-  obtain ⟨z1, z2⟩ := inner v6 (C := C * (1 - 0)) fun x y hy => integral_box_bound zero_le_one fun t ht => (hC x y hy t ht).2.1
-  rw [← I2, ← intervalIntegral.integral_sub p2 q2, ← sub_zero (∫ x in (0:ℝ)..P, ∫ y in (0:ℝ)..Q, ∫ t in (0:ℝ)..1, Vy a a' B By Bt Bty x y t), ← I1,
-    ← intervalIntegral.integral_sub z2 w2]
-  refine intervalIntegral.integral_congr fun x _ => ?_
-  beta_reduce
-  rw [← intervalIntegral.integral_sub (p1 x) (q1 x), ← intervalIntegral.integral_sub (z1 x) (w1 x)]
-  refine intervalIntegral.integral_congr fun y hy => ?_
-  rw [uIcc_of_le Q0.le] at hy
-  exact T x y hy
+  have u5 := (meas3 mU).2.2.2.2.1
+  have v4 := (meas3 mV).2.2.2.1
+  exact stokes_aux (U := Ux a a' B By Bt) (V := Vy a a' B By Bt Bty) (O := Om a a' B By) (F := fun x t => Fl a a' B Bt x Q t - Fl a a' B Bt x 0 t) P0 Q0 mU mV mO
+    (fun x y hy t ht => (hC x y hy t ht).1) (fun x y hy t ht => (hC x y hy t ht).2.1) (fun x y hy t ht => (hC x y hy t ht).2.2)
+    (fun x y _ t ht => Om_dt H x y t (r0 t ht x y))
+    (fun y hy t ht => int_Ux ha P0 y t (fun x => r0 t ht x y) (fun x _ => (hC x y hy t ht).1) (u5 y t))
+    (fun x t ht => int_Vy H Q0 x t (fun y => r0 t ht x y) (fun y hy => (hC x y hy t ht).2.1) (v4 x t))
 
 /-- a straight homotopy between closed curves -/
 theorem straight {b b' c c' : ℝ → E3} (ha : Curve P a a') (hb : Curve Q b b') (hc : Curve Q c c') (P0 : 0 < P) (Q0 : 0 < Q)
