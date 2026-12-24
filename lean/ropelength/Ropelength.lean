@@ -14,6 +14,10 @@ import Ropelength.Lift
 import Ropelength.Defs
 import Ropelength.Examples
 import Ropelength.Divide
+import Ropelength.Published
+import Ropelength.Cells
+import Ropelength.Framing
+import Ropelength.Turns
 
 #print axioms Ropelength.arc_monotone
 #print axioms Ropelength.two_le_chord
@@ -42,3 +46,4 @@ import Ropelength.Divide
 #print axioms Ropelength.circle_arcIndex
 #print axioms Ropelength.circle_check
 #print axioms Ropelength.ThickLink.exists_division
+#print axioms Ropelength.arcIndex_le
