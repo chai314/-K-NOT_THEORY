@@ -10,6 +10,7 @@ import Ropelength.Finite
 import Ropelength.Generic
 import Ropelength.Turning
 import Ropelength.Reduce
+import Ropelength.Lift
 
 #print axioms Ropelength.arc_monotone
 #print axioms Ropelength.two_le_chord
@@ -30,3 +31,6 @@ import Ropelength.Reduce
 #print axioms Ropelength.abs_arg_le
 #print axioms Ropelength.ThickLink.viewInequality_of_twistBound
 #print axioms Ropelength.ThickLink.alternating_le_length_of_twistBound
+#print axioms Ropelength.lift_legendrian
+#print axioms Ropelength.window_legendrian
+#print axioms Ropelength.lift_order

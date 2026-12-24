@@ -17,6 +17,7 @@ Lean 4.25.0 with Mathlib v4.25.0. Build with `lake build`; it also prints the ax
 | Section 6, mean over directions | `mean_viewCost`, `mean_cost` | the mean of the cost over all directions is at most c |
 | Theorem 1.2 from Theorem 1.3 | `le_const_mul_length`, `alternating_le_length` | for C^2 thick links: the inequality for one direction (`ViewInequality`) gives the bound on the length |
 | Theorem 1.3 from the topology | `viewInequality_of_twistBound`, `alternating_le_length_of_twistBound` | all the analysis of Theorem 1.3; the one assumption left from our paper is `TwistBound` |
+| Lemma 4.2, parts of `TwistBound` | `window_legendrian`, `lift_legendrian`, `lift_order` | the lifted pieces satisfy the contact condition and keep the order at crossings (plane facts; no curve in space is built yet) |
 | Lemma 4.3, signs | `sign_joint` | the signed number of half-twists is the absolute value |
 | Lemma 4.4 | `mean_joint`, `le_sum_max` | the mean over c gives the sum of the maxima |
 | Lemma 6.1 | `ropeConst_lt` | c < 1/2.7, by hand: c <= 1/pi + pi/64 + pi^3/16384 + 0.29 pi^5/131072 |
