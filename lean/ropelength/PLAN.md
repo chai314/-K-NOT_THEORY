@@ -29,6 +29,8 @@ If `../tophyp/.lake/packages` exists, make `.lake/packages` a link to it. The fi
 | `Turning.lean` | A2 `turning`, `abs_arg_le`; A4 `max_abs_integral_le` | Section 5 |
 | `Mean.lean`, `ViewMean.lean` | A1, A3 and E2: `alternating_le_length` follows from `ViewInequality` for C^2 links | Section 6 |
 
+**The open assumption is now exactly `ThickLink.TwistBound` in `Reduce.lean`.** All of Block A and all of the analysis of E1 are done.
+
 **Done since this plan was written:** A1 to A6, B1, B3 (and B2 is a definition away). **Open:** B4, Block C, Block D, E1. The description of Block A below is kept for reference.
 
 **A simplification for C5, not yet checked:** cite the textbook fact that the linking numbers of two framings differ by the winding number of one relative to the other (Geiges, *An Introduction to Contact Topology*; Rolfsen, *Knots and Links*), and take the Gauss integral as the definition of the linking number. Then compare the contact framing with the horizontal normal of the projection: the winding is the sum of the changes of h - theta, and the writhe does not enter.

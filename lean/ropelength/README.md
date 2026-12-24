@@ -16,6 +16,7 @@ Lean 4.25.0 with Mathlib v4.25.0. Build with `lake build`; it also prints the ax
 | Section 5, turning | `turning`, `abs_arg_le`, `max_abs_integral_le` | change of direction of a plane curve |
 | Section 6, mean over directions | `mean_viewCost`, `mean_cost` | the mean of the cost over all directions is at most c |
 | Theorem 1.2 from Theorem 1.3 | `le_const_mul_length`, `alternating_le_length` | for C^2 thick links: the inequality for one direction (`ViewInequality`) gives the bound on the length |
+| Theorem 1.3 from the topology | `viewInequality_of_twistBound`, `alternating_le_length_of_twistBound` | all the analysis of Theorem 1.3; the one assumption left from our paper is `TwistBound` |
 | Lemma 4.3, signs | `sign_joint` | the signed number of half-twists is the absolute value |
 | Lemma 4.4 | `mean_joint`, `le_sum_max` | the mean over c gives the sum of the maxima |
 | Lemma 6.1 | `ropeConst_lt` | c < 1/2.7, by hand: c <= 1/pi + pi/64 + pi^3/16384 + 0.29 pi^5/131072 |
@@ -33,7 +34,7 @@ All of these are hidden in `hmean`, which says arc index <= c L.
 - Lemma 4.1: approximation by a polygon.
 - Lemmas 4.2 and 4.3: the lifted curves are Legendrian and have the right link type and framings.
 - Section 5: the limit of small steps.
-- So the one assumption of our own in `alternating_le_length` is `ViewInequality`, Theorem 1.3. It also asks that the link is C^2, a smaller class than in the paper.
+- So the one assumption of our own, in `alternating_le_length_of_twistBound`, is `TwistBound`: for almost every direction there is a division of the link whose half-twist count (`twists`) is at least twice the arc index, for every window shift. This is Sections 3 and 4 of the paper: straightening, the lifts, Dynnikov-Prasolov and the framing count. It also asks that the link is C^2, a smaller class than in the paper.
 - Link types, crossing number and arc index have no definitions here. They enter as numbers and as a set of lengths. `ThickLink` defines links of thickness at least 1, but it is not yet connected with `Main.lean`.
 
 `PLAN.md` has the plan for the remaining work.
