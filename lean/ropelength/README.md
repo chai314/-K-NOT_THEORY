@@ -35,6 +35,8 @@ All of these are hidden in `hmean`, which says arc index <= c L.
 - Lemmas 4.2 and 4.3: the lifted curves are Legendrian and have the right link type and framings.
 - Section 5: the limit of small steps.
 - So the one assumption of our own, in `alternating_le_length_of_twistBound`, is `TwistBound`: for almost every direction there is a division of the link whose half-twist count (`twists`) is at least twice the arc index, for every window shift. This is Sections 3 and 4 of the paper: straightening, the lifts, Dynnikov-Prasolov and the framing count. It also asks that the link is C^2, a smaller class than in the paper.
+
+**Caution.** `TwistBound` is phrased for the smooth lifts of PLAN.md section 3 (values taken at division points of the curve itself), not for the polygon of the paper (Lemmas 4.1 to 4.4). The paper and its referee do not cover that version. Before relying on it, check it on paper, or restate it for the polygon.
 - Link types, crossing number and arc index have no definitions here. They enter as numbers and as a set of lengths. `ThickLink` defines links of thickness at least 1, but it is not yet connected with `Main.lean`.
 
 `PLAN.md` has the plan for the remaining work.
