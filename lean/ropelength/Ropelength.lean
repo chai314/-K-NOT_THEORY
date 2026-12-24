@@ -5,6 +5,8 @@ import Ropelength.Window
 import Ropelength.Constant
 import Ropelength.Main
 import Ropelength.ViewMean
+import Ropelength.Straight
+import Ropelength.Finite
 
 #print axioms Ropelength.arc_monotone
 #print axioms Ropelength.two_le_chord
@@ -18,3 +20,5 @@ import Ropelength.ViewMean
 #print axioms Ropelength.ropeConst_lt
 #print axioms Ropelength.ropelength_alternating
 #print axioms Ropelength.ThickLink.alternating_le_length
+#print axioms Ropelength.ThickLink.exists_choice
+#print axioms Ropelength.ThickLink.exists_listing
