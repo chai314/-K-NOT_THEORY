@@ -142,3 +142,13 @@ The limit is 1/pi = 0.3183, so the best value leaves no useful room for near pai
 The extremal solution is a mixture of about 88% nearly closed circles and 12% straight rope; no rope has these windows.
 Every convex relaxation in the second moments allows such mixtures. Next idea: split into cases by the size of a few chords.
 Windows with l > pi would also need new proofs that the averaged rope is embedded and has the same type.
+
+### Status of the route above pi: stopped at the average cost
+
+The case splitting was tried and does not give a feasible proof; see `AVERAGE_COST_ATTEMPTS.md`. Local searches (l = 3.4, lambda = 0.53)
+find a worst mean cost of about 0.312 over stretches of length pi/2 and 0.301 over length pi; the limit is 0.3183.
+Splitting by one or two windows with a concave majorant gives at least 0.3265 and 0.3204, too much.
+
+Proved for the gap: for any measure-preserving matching of two windows with horizontal difference |W_h| < 2 everywhere,
+gap >= mean of sqrt(4 - |W_h|^2). Its worst case is not proved; a search gives lambda about 0.575 at l = 3.
+With the present repair estimate this gives only about 2.82 for all links (`total_with_repair.py`, floating point).
