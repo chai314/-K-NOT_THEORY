@@ -1,0 +1,97 @@
+# Improving the constant 2.7: working notes
+
+Not part of the paper. Not checked in Lean and not reviewed by a human expert. The published draft and the Lean proof use 2.7.
+
+Claim: R(K) >= 2.80 alpha(K) for every link, so R(K) >= 2.80 (Cr(K)+2) for non-split alternating links.
+Replace the rope by its moving average over a window of length l = 2.8, press the heights by 1/sqrt(4-l^2/6), straighten
+near pairs up to arc separation 2.71, and repair the few remaining close crossings with bumps.
+The final numbers use ordinary floating point quadrature, not certified arithmetic.
+
+- `check_near.py`: adversarial search for near pairs; it found nothing below the claimed gap bound.
+- `check_final.py`: second, separately written computation of the constants (2.764, 2.789, 2.800, 2.803 for l = 2, 2.5, 2.8, 3).
+
+No constant above pi holds for all links (unit circle: length 2 pi, arc index 2).
+
+## W1: the relaxed rule and the LP (proved)
+Diagram D of K, projected direction theta (half-turns), turns in (-1,1) at joints. Let kappa_R,kappa_L be any reals at the
+crossing points with, at each crossing (o over u), delta=frac(theta_o-theta_u):
+kappa_R(o)-kappa_R(u) >= delta, kappa_L(o)-kappa_L(u) >= 1-delta. Theta_e = total signed turning along the stretch e of rope
+between consecutive crossing points. Then
+  alpha(K) <= V(D) = 1/2 sum_e ( |d_e kappa_R - Theta_e| + |d_e kappa_L + Theta_e| )      (loop with no crossing: |its rotation|).
+Proof. Put H_R=theta+n, n=ceil(kappa_R-theta+c) at crossing points, one c; choose n monotone in between (integer steps).
+Then n_o-n_u >= ceil(theta_u-theta_o), so H_R(o)>H_R(u): the diagram is kept. At a joint X=dn, D=dH=X+t with |t|<1, so
+sgn D = sgn X unless X=0: the half-twist count of lem:joint is |X|. Monotone n gives |n_b-n_a| per stretch; its mean over c
+is |x_b-x_a| (x=kappa-theta), since it takes two consecutive integers. Same for L with H=-theta+n. Use cor:fr.
+This contains thm:view (kappa=z/2) and needs no thickness, gap or heights: it is a statement about diagrams.
+
+## BARYCENTRE LEMMA (proved, one line) - answers "can moved strands cross?"
+If all points a of an arc set A and b of B satisfy |a-b|>=2, and p=E a, q=E b for probability measures on A, B, then
+   |p-q|^2 = E|a-b|^2 - Var a - Var b >= 4 - V_A - V_B.
+So any rope moved to barycentres of its own pieces keeps gap sqrt(4-V_A-V_B). (Applies when the windows are not joined
+by short arcs, i.e. arc distance >= pi + window; nearer pairs must be checked directly.)
+- Unit semicircle -> its diameter: V=1-x^2<=1. Gap >= sqrt2 against another moved bend, sqrt3 against unmoved rope.
+  bends.py (485 random starts) attains sqrt2. The straight homotopy has variance V t(2-t)<=V, so it is an isotopy.
+  Chain of semicircles with diameters on one line (serpentine, planar or not): neighbours project monotonically.
+  All pairs moved: alpha <= (1/sqrt2)*(1/2)*(2/pi) L = 0.2251 L, so L >= 4.44 alpha (< 1/pi). The blocking example is gone.
+  Mixed with unmoved rope: kappa is one global lambda*z. lambda=1/sqrt2 overcharges the unmoved parts; lambda=1/2 plus
+  bumps needs a density bound (crude M=36 gives 0.225+0.097 for moved/moved, just above 1/pi). NOT closed.
+- Helix, curvature 1, radius r, h^2=r-r^2, turns >=2 apart (r in [.114,.886]) -> axis. Window phases +-pi/2:
+  V = r^2 + pi^2 h^2/4, cost per length sqrt(1-r)/(2 sqrt(4-2V)) <= 0.253 < 1/pi (all r).  (L >= 3.9 alpha for coils.)
+- Circle arc radius 1 -> radius rho: V=1-rho^2, cost ratio rho/sqrt(2+2 rho^2) < 1/2, -> 0: only turning remains, 1/pi.
+  So closed-circle-like parts reach exactly pi, not more.
+- Also for the 2.7x line: moving average over length l has V<=l^2/12, gap >= sqrt(4-l^2/6) ~ 2-l^2/24
+  (twice better than chord distance bound 2-l^2/12).
+NOT DONE: a flattening rule for a general curvature-1 rope (which windows), near-along-rope pairs in general,
+mixed global lambda, random curves.
+
+## Whole-rope moving average: near pairs and isotopy closed -> R >= 2.80 alpha for EVERY link
+(proof by me, not checked by anyone else; final numbers from 1-D quadratures, full.py)
+p(s)=mean of gamma over [s-l/2,s+l/2], l<=pi, r=sin(l/2)/(l/2), g=sqrt(4-l^2/6), lambda=1/g. sigma = shorter arc separation.
+(a) |p'|=|chord|/l >= r (Schur), |p''|<=r: p is C^2 and regular.
+(b) sigma<=sigma1: <p'(u),p(s')-p(s)> >= F(u-s)+F(s'-u) >0, F(x)=int_0^x E cos(min(|w+D|,pi))dw, D=b-a, a,b uniform in
+    the window. sigma1 = first zero of F (2.93 at l=2.8).
+(c) sigma<=pi: |p(s+sigma)-p(s)| >= 2 sin(sigma/2) r (dot with T(mid), same a on both sides; circle is equality).
+    sigma>pi: |p-q|^2 >= E 4sin^2(min(sigma-|D|,pi)/2) - l^2/6 (lemma; arc distance of a,b >= min(sigma-|D|,pi)).
+    So gap B(sigma) >= max of these, and = g for sigma >= pi+l.
+(d) Straightening: call a pair short if sigma<=sigma* (<=sigma1). Short arcs of p are monotone. Width: farthest point a
+    from the vertical line has p'(a) perp e, |p'(u)-p'(a)|<=r|u-a|, so h<=r sigma*^2/8. lem:discs/lem:straight go through if
+    2h < m = min B over sigma>=sigma* (then h<m, h_i+h_j<m force short, hence monotone, arcs). sigma*=2.714: 2h<m=1.297.
+(e) Isotopy: window t*l, t in [0,1]: p_t regular by (a); injective by (b) for sigma<=sigma1(t l) and by (c) (B>0) else.
+(f) Crossings with sigma>=pi+l need no repair. sigma in [sigma*,pi+l]: bumps as before, mean cost per length
+    <= (2/16) int_{sigma*}^{pi+l} (1-lambda B)_+^2/B^2 dsigma  (lambda B >= .79 here).
+(g) Height/turn cost, worst window: x=|p'|, Q=|p''_perp|/x, phi=angle between T at window ends. |p''|=2 sin(phi/2)/l, and
+    r <= x <= 1-(phi-2 sin(phi/2))/l  (angle(T(t),e) >= alpha_end - distance to that end, alpha_+ + alpha_- >= phi,
+    alpha-sin alpha convex). Cost C(x,Q) increasing in Q, convex in x with Q=y/x, so it is <= a one-variable max over phi
+    at the two ends of the x range. Numerically that max is at phi=l, the circle. So "circle is worst" is proved up to a 1-D check.
+ l     circle cost  repair   total     constant
+ 2.0   .36161       .00018   .36180    2.764
+ 2.5   .35789       .00067   .35856    2.789
+ 2.8   .35560       .00150   .35710    2.800
+ 3.0   .35412       .00264   .35676    2.803
+ pi    .35311       .00406   .35717    2.800
+Weakest: (d) (re-read lem:discs, lem:straight line by line), and no certified arithmetic for sigma1, B, the phi-maximum.
+Room: (d) is what forces repair; a sharper width bound would give up to 2.824 at l=3.
+
+## Repair lemma (bumps), with the weaker bound 2.73
+
+## STATUS (repair lemma) -- supersedes "no improvement" above
+
+**R(K) >= 2.73 alpha(K)** (analytic bound 2.737), modulo the lemma's checks below.
+Numerical only: 2.75 (disc LP, repair_lp.py).
+
+Lemma checks:
+- bumps cost h in total only if at most one structure needs one: true when kappa-difference >= 1/2
+  (holds: lambda*gap >= 2*lambda = 0.91). Otherwise cost is (delta-d)_+ + (1-delta-d)_+.
+- a bump is put on the one step of the upper strand containing the crossing; small steps hold at most one
+  crossing; no crossing is at a vertex or on a vertical segment (paper's generic shift). The case of a third
+  point on the line of a vertical segment (triple point) is a null set of v (Sard); say so in the paper.
+- short double pairs (distance < 2) are straightened as before; crossings left have gap >= 2 and are a subset.
+
+Analytic bound, lambda = 0.455. u=min(delta,1-delta), sin(pi u) is the projected angle factor in |det|.
+  sin(pi u)(1-u-d) <= pi (1-d)^2/4.  So repair per unit length <= int g dN, g(r)=(1-lambda r)_+^2/(16 r^2),
+  N(r) <= 4/3((r+1)^3-1) (tubes of radius 1 in the shell [1,r+1]).
+  <= g(2)*104/3 + int_2^{1/lambda} 4(r+1)^2 g dr <= 0.004388+0.000300 = 0.00469.
+  main = 1/pi + pi l^2/16 + pi^3(2l)^4/16384 + 0.29 pi^5(2l)^6/131072 <= 0.36065.
+  total <= 0.36534 < 1/2.73.
+Weaker points: the only use of the other strands is the volume count; main series bound needs pi*lambda/2<=4/5 (0.715 ok).
+
