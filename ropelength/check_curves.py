@@ -1,4 +1,4 @@
-"""Numerical illustration, not part of the proof: tests alpha(K) <= integral of max(|dz|/2,|dtheta|/pi) (ropelength.tex, Theorem 1.2)\non torus knots and rounded lattice polygons, for random views. Needs numpy. Run in this folder."""
+"""Numerical illustration, not part of the proof: tests alpha(K) <= integral of max(|dz|/2,|dtheta|/pi) (ropelength.tex, Theorem 1.3)\non torus knots and rounded lattice polygons, for random views. Needs numpy. Run in this folder."""
 import numpy as np
 rng=np.random.default_rng(1)
 def thick(P):

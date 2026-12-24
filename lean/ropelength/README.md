@@ -17,7 +17,7 @@ Lean 4.25.0 with Mathlib v4.25.0. Build with `lake build`; it also prints the ax
 `ropeConst` is c after the substitution a = sin t.
 
 ## Assumed: published theorems
-- `hMB`: arc index >= crossing number + 2 for non-split alternating links. H. R. Morton, E. Beltrami, *Arc index and the Kauffman polynomial*, Math. Proc. Cambridge Philos. Soc. 123 (1998), 41-48.
+- `hMB`: arc index >= crossing number + 2 for non-split alternating links. H. R. Morton, E. Beltrami, *Arc index and the Kauffman polynomial*, Math. Proc. Cambridge Philos. Soc. 123 (1998), 41-48, with crossing number <= a-breadth of the Kauffman polynomial for alternating links: P. R. Cromwell, *Arc presentations of knots and links*, Banach Center Publ. 42 (1998), 57-64; M. B. Thistlethwaite, *On the Kauffman polynomial of an adequate link*, Invent. Math. 93 (1988), 285-296. Both as quoted in arXiv:1704.01787, Section 2.
 - Used inside `hmean`: TB(K) + TB(mK) = -(arc index). I. Dynnikov, M. Prasolov, *Bypasses for rectangular diagrams*, arXiv:1206.0898, equation (2) and Corollary 3.
 
 ## Assumed: our own steps, not yet formalised

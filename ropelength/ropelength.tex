@@ -11,7 +11,7 @@
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage{microtype}
 \usepackage{flafter}
-\usepackage[hidelinks,pdfauthor={Chaitanya Chhabra and Srinjoy Som},pdftitle={Arc index bounds the ropelength of knots and links}]{hyperref}
+\usepackage[hidelinks,pdfauthor={Chaitanya Chhabra and Srinjoy Som},pdftitle={The ropelength of alternating links}]{hyperref}
 \usepackage[capitalise,nameinlink,noabbrev]{cleveref}
 \emergencystretch=1.5em
 \setlength{\parskip}{0.3em}
@@ -41,19 +41,19 @@
 
 
 \newcommand{\Sph}{S^2}
-\title{Arc index bounds the ropelength of knots and links}
+\title{The ropelength of alternating links}
 \author{Chaitanya Chhabra \and Srinjoy Som}
 \date{\today}
 \begin{document}\maketitle
 \begin{abstract}
-The ropelength $R(K)$ of a knot or link type $K$ is the least length of rope of radius $1$ that is needed to form a link of type $K$. Let $\alpha(K)$ be the arc index of $K$. We prove that $R(K)\ge2.7\,\alpha(K)$.
-It follows that $R(K)\ge5.4\,b(K)$, where $b(K)$ is the braid index, and that $R(K)\ge2.7\,(\operatorname{Cr}(K)+2)$ if $K$ is a non-split alternating link with crossing number $\operatorname{Cr}(K)$.
-For alternating knots a linear bound was proved by Diao, who left the case of alternating links open.
-The proof looks at the rope from a direction, places it in two contact structures at once, uses a theorem of Dynnikov and Prasolov, and takes the mean over all directions.
+The ropelength $R(K)$ of a link type $K$ is the least length of rope of radius $1$ that is needed to form a link of type $K$. We prove that
+$R(K)\ge2.7\,(\operatorname{Cr}(K)+2)$ for every non-split alternating link $K$ with crossing number $\operatorname{Cr}(K)$. So the ropelength of alternating links grows at least linearly with the crossing number.
+Diao proved such a bound for alternating knots and left the case of links open.
+The proof places the rope in two contact structures at once, uses a theorem of Dynnikov and Prasolov on the arc index, and takes the mean over all directions of view.
 \end{abstract}
 
 \section{Statements}
-A \emph{link} has one or more components, and a knot is a link with one component. All links are oriented. Let $\gamma$ be a union of finitely many disjoint closed curves in $\R^3$, parametrised by arc length, with a continuous unit tangent vector $T(s)$. Let $L$ be the sum of their lengths. We write $\int_0^L$ for the integral over all components. Distances between parameters are measured along the curve. We say that $\gamma$ has \emph{thickness at least $1$} if
+A \emph{link} has one or more components, and a knot is a link with one component. All links are oriented. Let $\gamma$ be a union of finitely many disjoint simple closed curves in $\R^3$, parametrised by arc length, with a continuous unit tangent vector $T(s)$. Let $L$ be the sum of their lengths. We write $\int_0^L$ for the integral over all components. Distances between parameters are measured along the curve. We say that $\gamma$ has \emph{thickness at least $1$} if
 \begin{enumerate}[label=(T\arabic*),nosep]
 \item for $s$ and $s'$ on one component the angle between $T(s)$ and $T(s')$ is at most the distance of $s$ and $s'$ (the curvature is at most $1$);
 \item the open discs of radius $1$ that are centred at the points of $\gamma$ and normal to $\gamma$ are pairwise disjoint.
@@ -62,11 +62,28 @@ So $\gamma$ is the centre line of a rope of radius $1$. For smooth curves (T2) i
 
 An \emph{arc presentation} of a link is an embedding in finitely many half-planes that share one boundary line, such that each half-plane contains one simple arc with both ends on this line. The \emph{arc index} $\alpha(K)$ is the least number of half-planes in an arc presentation of $K$.
 
+The \emph{crossing number} $\operatorname{Cr}(K)$ is the least number of crossings in a diagram of $K$. A link is \emph{alternating} if it has a diagram in which each component passes alternately over and under at the crossings that it meets.
+A link is \emph{split} if a sphere in its complement separates some of its components from the others.
+
+\begin{theorem}\label{thm:alt}
+Let $K$ be a non-split alternating link. Then $R(K)\ge2.7\,(\operatorname{Cr}(K)+2)$.
+\end{theorem}
+
+Diao proved $R(K)>\frac1{56}\operatorname{Cr}(K)$ for alternating knots \cite{Di2}. His proof does not apply to links with more than one component, and he states that the case of alternating links remains open \cite[Remark 3.3]{Di2}.
+For some families of alternating links, for example the $(2,2n)$ torus links, a linear bound follows from his bound by the braid index \cite{Di1}. \Cref{thm:alt} covers all non-split alternating links.
+
+We obtain \cref{thm:alt} from a bound that holds for every link.
+
 \begin{theorem}\label{thm:main}
 For every link $K$, $R(K)\ge2.7\,\alpha(K)$.
 \end{theorem}
 
-This is the mean of a statement about a single direction of view. Let $v\in\Sph$ be a unit vector. We call $v$ \emph{vertical} and project along $v$ to the plane normal to $v$. The \emph{height} of a point $x$ is $z(x)=\langle x,v\rangle$.
+\begin{proof}[Proof of \cref{thm:alt} from \cref{thm:main}]
+Let $F_K(a,z)$ be the Kauffman polynomial and $\beta$ the difference of its highest and lowest degree in $a$. Morton and Beltrami proved $\alpha(K)\ge\beta+2$ for every link \cite{MB}. For a non-split alternating link $\beta\ge\operatorname{Cr}(K)$ \cite{Cr2,Th}; see also \cite[Section 2]{JL}.
+So $\alpha(K)\ge\operatorname{Cr}(K)+2$.
+\end{proof}
+
+\Cref{thm:main} is the mean of a statement about a single direction of view. Let $v\in\Sph$ be a unit vector. We call $v$ \emph{vertical} and project along $v$ to the plane normal to $v$. The \emph{height} of a point $x$ is $z(x)=\langle x,v\rangle$.
 If $T(s)\ne\pm v$ for all $s$, the projection of $\gamma$ has a direction $\theta(s)$, an angle that we measure in half-turns. It is a Lipschitz function of $s$, so it has a derivative $\theta'(s)$ for almost all $s$.
 
 \begin{theorem}\label{thm:view}
@@ -74,29 +91,8 @@ Let $\gamma$ be a curve of type $K$ and length $L$ with thickness at least $1$. 
 \[ \alpha(K)\ \le\ \int_0^L\max\Bigl(\tfrac12\,|z'(s)|,\ |\theta'(s)|\Bigr)\,ds .\]
 \end{theorem}
 
-\begin{corollary}\label{cor:braid}
-Let $b(K)$ be the braid index of $K$, the least number of strands of a braid whose closure is $K$. Then $R(K)\ge5.4\,b(K)$.
-\end{corollary}
-\begin{proof}
-We show $\alpha(K)\ge2\,b(K)$; this is due to Cromwell \cite{Cromwell}. An arc presentation of $K$ with $n=\alpha(K)$ half-planes gives a diagram of $K$ with $n$ horizontal and $n$ vertical edges, in which vertical edges pass over horizontal edges at every crossing \cite{Cromwell}.
-Orient $K$. We may assume that at most $\frac n2$ horizontal edges point to the left; otherwise reverse the orientation. Regard the diagram as a diagram on the sphere $S^2$.
-Replace each horizontal edge that points to the left by the arc that leaves its starting point to the right, goes once around behind everything else, and comes to its end point from the left. The old and the new arc lie below all vertical edges and have the same ends, and different new arcs can be kept at the heights of the old edges. So the knot type does not change.
-Now all horizontal parts run to the right on the annulus that we get by joining the left side and the right side of the diagram. After a small tilt of the vertical edges the diagram is a closed braid. Its number of strands is the number of new arcs, since only these pass from the right side to the left side. This number is at most $\frac n2$, so $b(K)\le\frac n2$.
-
-\end{proof}
-
-\begin{corollary}\label{cor:alt}
-Let $K$ be a non-split alternating link with crossing number $\operatorname{Cr}(K)$. Then $R(K)\ge2.7\,(\operatorname{Cr}(K)+2)$.
-\end{corollary}
-\begin{proof}
-Morton and Beltrami proved $\alpha(K)\ge\operatorname{Cr}(K)+2$ for these links \cite{MB}. Use \cref{thm:main}.
-\end{proof}
-
-Diao proved $R(K)>\frac1{14}b(K)$ for all knots \cite{Di1} and $R(K)>\frac1{56}\operatorname{Cr}(K)$ for alternating knots \cite{Di2}. \Cref{cor:braid,cor:alt} have the same form with larger constants.
-The proof in \cite{Di2} does not apply to links with more than one component, and it is stated there that a linear bound for alternating links remains open \cite[arXiv version, Remark 3.3]{Di2}. \Cref{cor:alt} gives such a bound.
-
 \paragraph{Plan of the proof.} In a rope of radius $1$, two strands that cross in the projection have a vertical distance of at least $2$, except if they are the two ends of a short arc that goes upwards all the time. In \cref{sec:short} we straighten these arcs. In \cref{sec:legendrian} we keep the projection and press the heights together by a factor close to $\frac12$.
-The remaining distance is at least $1$, and this leaves enough room to make the curve Legendrian in two contact structures without changing the crossings. In \cref{sec:limit,sec:mean} we compute the bound and take the mean over $v$.
+The remaining distance is at least $1$, and this leaves enough room to make the curve Legendrian in two contact structures without changing the crossings. In \cref{sec:limit,sec:mean} we compute the bound and take the mean over $v$. \Cref{sec:more} contains a consequence for all links.
 
 \section{Two contact structures}
 
@@ -154,7 +150,7 @@ Then $\alpha(K)\le f_{\mathrm R}-f_{\mathrm L}$.
 \end{corollary}
 \begin{proof}
 By \cref{lem:sign}, $f_{\mathrm L}\le\TB(K)$. The reflection of \cref{lem:sign} carries $P_{\mathrm R}$ to a Legendrian link of type $mK$ in $\xil$ and changes the sign of linking numbers, so $-f_{\mathrm R}\le\TB(mK)$.
-Add the two inequalities and use \cref{thm:dp}: $f_{\mathrm L}-f_{\mathrm R}\le-\alpha(K)$.
+This is the direction of \cref{thm:dp} that gives an upper bound for $\alpha(K)$. Add the two inequalities and use \cref{thm:dp}: $f_{\mathrm L}-f_{\mathrm R}\le-\alpha(K)$.
 \end{proof}
 
 
@@ -196,8 +192,9 @@ Let $a$ be a point of the arc with the greatest distance $h$ from the line. Supp
 One end of the arc has a distance $w<\frac\pi2$ from $a$ along the arc. By (T1) the angle between $T$ and $T(a)$ at distance $r\le w$ is at most $r$, so $|\langle T,e\rangle|\le\sin r$ there. Hence $h\le\int_0^w\sin r\,dr=1-\cos w<1$.
 \end{proof}
 
-\paragraph{Choice of the arcs.} Choose a short double pair whose short arc is not contained in a larger short arc of another short double pair. Remove from the list this pair and all pairs with an end in the interior of the chosen arc. Repeat this with the remaining list until no short pairs are left. Let $A_1,\dots,A_k$ be the chosen arcs, with $A_i$ from $x_i$ up to $y_i$.
-Two chosen arcs have at most end points in common. Indeed, a later pair has no end in the interior of an earlier arc, and its arc does not contain the earlier arc, because that one was maximal.
+\paragraph{Choice of the arcs.} The short arc of a short double pair is unique, since each component has length at least $2\pi$. Start with the list of all short double pairs. Choose a pair in the list whose short arc is not contained in a larger short arc of another pair in the list.
+Remove from the list this pair and all pairs with an end in the interior of the chosen arc. Repeat this with the remaining list until it is empty. Let $A_1,\dots,A_r$ be the chosen arcs, with $A_i$ from $x_i$ up to $y_i$.
+Two chosen arcs have at most end points in common. To see this, let $A$ be chosen before $B$. The arc $B$ has no end in the interior of $A$, because its pair was still in the list. So if $B$ meets the interior of $A$, then $B$ contains $A$. This is impossible, because the pair of $B$ was in the list when $A$ was chosen.
 
 Let $D_i$ be the union of all horizontal segments from a point of $A_i$ to the vertical line through $x_i$ and $y_i$ (\cref{fig:short}). There is one such segment for each height between $z(x_i)$ and $z(y_i)$, since the height is monotone on $A_i$.
 
@@ -261,18 +258,18 @@ If two or more of the vertical segments are joined end to end, we regard them as
 
 \section{Legendrian curves}\label{sec:legendrian}
 \paragraph{A polygon.} Divide each part of $\gamma'$ between two consecutive vertical segments (or the whole component, if it has no vertical segment) into pieces of equal length, at most $\eta$ and at least $\frac\eta2$, for a small $\eta>0$. Let $P$ be the inscribed polygon with these division points as vertices. It contains the vertical segments.
-Move the vertices horizontally by a very small generic amount, the same amount for both ends of a vertical segment, so that no crossing of the projection is at a vertex, no turn is exactly a half-turn, and no vertical segment projects to a point of another side. We still write $P$. The non-vertical sides are called \emph{steps}.
+Move the vertices horizontally by a generic amount of at most $\eta^2$, the same amount for both ends of a vertical segment, so that no crossing of the projection is at a vertex, no turn is exactly a half-turn, and no vertical segment projects to a point of another side. We still write $P$. The non-vertical sides are called \emph{steps}.
 
 \begin{lemma}\label{lem:poly}
-For small $\eta$ and small shifts $P$ has type $K$, and there is $\delta(\eta)\to0$ as $\eta\to0$ such that at each crossing of the projection of $P$ the levels of the midpoints of the two steps differ by at least $2-\delta(\eta)$, in the same order as the two strands at the crossing.
+For small $\eta$ the polygon $P$ has type $K$, and there is $\delta(\eta)\to0$ as $\eta\to0$ such that at each crossing of the projection of $P$ the levels of the midpoints of the two steps differ by at least $2-\delta(\eta)$, in the same order as the two strands at the crossing.
 \end{lemma}
 \begin{proof}
-The link $\gamma'$ is embedded and consists of finitely many $C^1$ arcs. At the ends of a vertical segment the direction does not reverse, by \cref{lem:arc}. So inscribed polygons with small pieces, and small changes of them, have the same type.
+The link $\gamma'$ is embedded and consists of finitely many $C^1$ arcs. At the ends of a vertical segment the direction does not reverse, by \cref{lem:arc}. So inscribed polygons with small pieces, and small changes of them, have the same type. The steps have length at least a constant times $\eta$, so shifts of at most $\eta^2$ change their directions by $O(\eta)$.
 
-For the second claim suppose that there are $\eta_n\to0$, shifts that tend to $0$, and crossings for which the points on the two steps have vertical distance at most $2-\epsilon$ for a fixed $\epsilon>0$. After passing to a subsequence these points converge to points $p$ and $q$ of $\gamma'$ with the same projection and distance at most $2-\epsilon$. By \cref{lem:straight}, $p=q$ or both are on one vertical segment.
+For the second claim suppose that there are $\eta_n\to0$, polygons as above, and crossings for which the points on the two steps have vertical distance at most $2-\epsilon$ for a fixed $\epsilon>0$. After passing to a subsequence these points converge to points $p$ and $q$ of $\gamma'$ with the same projection and distance at most $2-\epsilon$. By \cref{lem:straight}, $p=q$ or both are on one vertical segment.
 If $p=q$ is not on a vertical segment, then the two steps belong to a short piece of $\gamma'$ whose projection has almost constant direction. The projection of the polygon has then almost constant direction as well, and it does not cross itself, a contradiction.
 Otherwise both points are on one vertical segment, from $x$ to $y$. Near its projection $\bar x$, the projection of $\gamma'$ consists of two arcs that end at $\bar x$, one before $x$ and one after $y$. Their directions at $\bar x$ are not parallel, since $\{x,y\}$ is a double pair and $v$ is a regular value. So close to $\bar x$ the two arcs lie in two disjoint narrow sectors with the apex $\bar x$.
-The same holds for the polygon, whose two parts start at the same shifted point. So these steps do not cross, a contradiction.
+The same holds for the polygon. Its two parts start at the same shifted point, and a polygonal path whose edges all have directions in a narrow convex cone stays in this cone, with the apex at its starting point. So these steps do not cross, a contradiction.
 
 The points on the steps at a crossing differ in height from the midpoints of the steps by at most $\eta$. This gives the claim with a function $\delta$ that contains $2\eta$.
 \end{proof}
@@ -297,7 +294,7 @@ For every $c$,
 \[\alpha(K)\le\tfrac12\sum_{i=1}^n\bigl(|\Dr^i-t_i|+|\Dl^i+t_i|\bigr),\qquad \Dr^i=\Hr(s_{i+1})-\Hr(s_i),\quad \Dl^i=\Hl(s_{i+1})-\Hl(s_i).\]
 \end{lemma}
 \begin{proof}
-The \emph{blackboard framing} of a link with a diagram pushes the link in the direction $\bd_z$. Its linking number is the writhe $w$ of the diagram. We compare the contact framings with it. Along a horizontal segment the contact plane is spanned by the segment and $\bd_z$. So both framings agree there.
+The \emph{blackboard framing} of a link with a diagram pushes the link in the direction $\bd_z$. Its linking number is the writhe $w$ of the diagram, the sum of the signs of all crossings, also of those between different components. We compare the contact framings with it. Along a horizontal segment the contact plane is spanned by the segment and $\bd_z$. So both framings agree there.
 
 Consider the vertical segment $V$ of a joint with turn $t$ and height change $D$. Replace the turn of the projection by a small smooth turn, so that the joint becomes an arc $h_\varepsilon$ that changes height by $D$ while its horizontal direction turns by $t$ half-turns; $\varepsilon$ is the horizontal size (\cref{fig:twist}). The blackboard framing along $h_\varepsilon$ is the part of $\bd_z$ normal to $h_\varepsilon$.
 As $\varepsilon\to0$ the arc becomes $V$, and the normal part of $\bd_z$, scaled to length one, becomes the opposite of the horizontal direction of travel if $D>0$, and that direction itself if $D<0$. So along $V$ the blackboard framing turns about the vertical by $t$ half-turns to the left.
@@ -309,7 +306,7 @@ So the contact framing turns relative to the blackboard framing by $D-t$ half-tu
 \begin{scope}
 \draw[very thick] (-1.6,0)--(0,0)--(0,2)--(1.1,2.6);
 \fill (0,0) circle(1.3pt) (0,2) circle(1.3pt);
-\foreach \y/\a in {.25/0,.65/45,1.05/90,1.45/135,1.8/180}{\draw[ca,thick] ({-.42*cos(\a)},{\y-.12*sin(\a)})--({.42*cos(\a)},{\y+.12*sin(\a)});}
+\foreach \y/\a in {.25/0,.65/22.5,1.05/45,1.45/67.5,1.8/90}{\draw[ca,thick] ({-.42*cos(\a)},{\y-.12*sin(\a)})--({.42*cos(\a)},{\y+.12*sin(\a)});}
 \draw[<->] (.8,0)--(.8,2) node[midway,right]{$D$};
 \node at (0,-.55) {(a) contact line along $V$};
 \end{scope}
@@ -325,7 +322,7 @@ So the contact framing turns relative to the blackboard framing by $D-t$ half-tu
 \node at (0,-.55) {(c) from above};
 \end{scope}
 \end{tikzpicture}
-\caption{A joint, here with a left quarter turn. (a) The contact line (orange) turns by $D$ half-turns along the vertical segment $V$. (b) The arc $h_\varepsilon$ turns only by $t$. The blackboard framing (blue) points up. (c) The turn $t$ of the direction of travel, seen from above.}\label{fig:twist}
+\caption{A joint, here with a left quarter turn. (a) The contact line (orange) turns by $D$ half-turns along the vertical segment $V$; here $D=\frac12$. (b) The arc $h_\varepsilon$ turns only by $t$. The blackboard framing (blue) points up. (c) The turn $t$ of the direction of travel, seen from above.}\label{fig:twist}
 \end{figure}
 
 A turn to the left seen from above, made while going up, is a right-handed twist, and it counts as positive in linking numbers. Made while going down it is a left-handed twist. So the signed number of half-twists is $\operatorname{sgn}(D)(D-t)$ in $\xir$ and $-\operatorname{sgn}(D)(D+t)$ in $\xil$.
@@ -351,11 +348,11 @@ For $(u,w)\in\R^2$ let $N(u,w)=\max(|u|,|w|)$. This is a norm. Put $F(s)=\bigl(\
 Let $\bar\theta$ and $\rho_0$ be the means of $\theta$ and $\rho$ over $I$. On $I$ we have $\theta-\bar\theta=O(\eta)$ and $\rho-\rho_0=O(\eta)$, so
 \[\int_I\rho\,e^{i\pi(\theta-\bar\theta)}ds=\ell\rho_0+i\pi\rho_0\int_I(\theta-\bar\theta)\,ds+O(\eta^2)\ell=\ell\rho_0+O(\eta^2)\ell .\]
 Since $\rho$ is bounded below by a positive constant, the direction of the chord is $\bar\theta+O(\eta^2)$, and
-\[ t_i=\frac1\ell\int_I\bigl(\theta(s+\ell)-\theta(s)\bigr)ds+O(\eta^2)=\int_{I\cup I'}k\,\theta'\,ds+O(\eta^2),\]
-where $k$ is the function on $I\cup I'$ that is $1$ at the common end, $0$ at the two other ends, and linear in between.
-The midpoint of a chord has the mean height of its ends. So $m_{i+1}-m_i$ is half of the change of $z$ over $I\cup I'$. Since $z'$ is Lipschitz, this is $\int_{I\cup I'}k\,z'\,ds+O(\eta^2)$. As $N$ is a norm,
-\[\max(|\kappa_{i+1}-\kappa_i|,|t_i|)\le N\Bigl(\int kF\,ds\Bigr)+O(\eta^2)\le\int k\,N(F)\,ds+O(\eta^2).\]
-At each parameter the functions $k$ of all joints add up to at most $1$. There are $O(1/\eta)$ joints. So these joints contribute at most the integral of $N(F)$ over the part of $\gamma$ that was not replaced, plus $O(\eta)$.
+\[ t_i=\frac1\ell\int_I\bigl(\theta(s+\ell)-\theta(s)\bigr)ds+O(\eta^2)=\int_{I\cup I'}\chi\,\theta'\,ds+O(\eta^2),\]
+where $\chi$ is the function on $I\cup I'$ that is $1$ at the common end, $0$ at the two other ends, and linear in between.
+The midpoint of a chord has the mean height of its ends. So $m_{i+1}-m_i$ is half of the change of $z$ over $I\cup I'$. Since $z'$ is Lipschitz, this is $\int_{I\cup I'}\chi\,z'\,ds+O(\eta^2)$. As $N$ is a norm,
+\[\max(|\kappa_{i+1}-\kappa_i|,|t_i|)\le N\Bigl(\int\chi F\,ds\Bigr)+O(\eta^2)\le\int\chi\,N(F)\,ds+O(\eta^2).\]
+At each parameter the functions $\chi$ of all joints add up to at most $1$. There are $O(1/\eta)$ joints. So these joints contribute at most the integral of $N(F)$ over the part of $\gamma$ that was not replaced, plus $O(\eta)$.
 
 \emph{Joints at a vertical segment.} Let the segment from $x$ to $y$ replace the arc $A$ of $\gamma$, which may consist of several arcs $A_i$. The heights of the neighbouring midpoints differ from $z(x)$ and $z(y)$ by $O(\eta)$, and the directions of the neighbouring steps differ from $\theta$ at the ends of $A$ by $O(\eta)$.
 So $\kappa_{i+1}-\kappa_i=\int_A\mu z'\,ds+O(\eta)$. The turn $t_i$ differs from $\int_A\theta'\,ds$ by an even integer and $O(\eta)$. The projected directions at the ends of $A$ are not parallel, so $t_i$ is the representative with the least absolute value, and $|t_i|\le|\int_A\theta'\,ds|+O(\eta)$.
@@ -367,35 +364,61 @@ Together, $\alpha(K)\le\int_0^L\max(\mu|z'|,|\theta'|)\,ds+O(\eta)$. For $\eta\t
 \section{The mean over all directions}\label{sec:mean}
 \begin{lemma}\label{lem:const}
 Let
-\[ c=\frac2\pi\int_0^1\int_0^{\pi/2}\max\Bigl(\frac a2,\ \frac{\cos\beta}{\pi\sqrt{1-a^2}}\Bigr)\,d\beta\,da .\]
-Then $c<\frac1{2.7}$.
+\[ c_0=\frac2\pi\int_0^1\int_0^{\pi/2}\max\Bigl(\frac a2,\ \frac{\cos\beta}{\pi\sqrt{1-a^2}}\Bigr)\,d\beta\,da .\]
+Then $c_0<\frac1{2.7}$.
 \end{lemma}
 \begin{proof}
-The function under the integral increases with $a$ and decreases with $\beta$. So on each cell of a grid its value at one corner is an upper bound. The script \texttt{check\_constant.py} adds these bounds over a grid of $5999\times4000$ cells for $0\le a\le a_0$ with $a_0=1-6000^{-4}$. The cells are smaller near $a_0$.
-For $a_0\le a\le1$ it replaces the maximum by the sum of the two terms. Together with the factor $\frac2\pi$ the integral of this sum is $\frac{1-a_0^2}4+\frac2{\pi^2}\bigl(\frac\pi2-\arcsin a_0\bigr)$.
-The result is $c<0.3703$, and $\frac1{2.7}>0.37037$. The computed upper sum is smaller than $0.3703$ by much more than the rounding errors.
+Put $a=\sin t$, so $da=\cos t\,dt$, and $g=\frac\pi2\sin t\cos t=\frac\pi4\sin2t$. Then
+\[ c_0=\frac2{\pi^2}\int_0^{\pi/2}\Phi(g)\,dt,\qquad \Phi(g)=\int_0^{\pi/2}\max(g,\cos\beta)\,d\beta=\sqrt{1-g^2}+g\arcsin g .\]
+For the last equation note that $\cos\beta\ge g$ exactly for $\beta\le\arccos g$, and $\frac\pi2-\arccos g=\arcsin g$. We have $0\le g\le\frac\pi4<\frac45$.
+
+\emph{A bound for $\arcsin$.} For $0\le g\le\frac45$ we claim $\arcsin g\le g+\frac{g^3}6+0.174\,g^5$. Both sides are $0$ at $g=0$, so it is enough to compare the derivatives. With $u=g^2\le0.64$ we need $(1-u)^{-1/2}\le1+\frac u2+0.87u^2$. This follows from
+\[ \bigl(1+\tfrac u2+0.87u^2\bigr)^2(1-u)-1=u^2\bigl(0.99-1.12u-0.1131u^2-0.7569u^3\bigr)\ge0,\]
+because the last bracket decreases with $u$ and is larger than $0.02$ at $u=0.64$.
+
+\emph{A bound for $\Phi$.} $\Phi(0)=1$ and $\Phi'(g)=\arcsin g$. By integration $\Phi(g)\le1+\frac{g^2}2+\frac{g^4}{24}+0.029\,g^6$.
+
+\emph{The integral.} The integrals of $\sin^2 2t$, $\sin^42t$ and $\sin^62t$ over $[0,\frac\pi2]$ are $\frac\pi4$, $\frac{3\pi}{16}$ and $\frac{5\pi}{32}$. Hence
+\[ c_0\le\frac1\pi+\frac\pi{64}+\frac{\pi^3}{16384}+\frac{0.29\,\pi^5}{131072}<0.3184+0.0491+0.0019+0.0007=0.3701<\frac1{2.7}.\qedhere\]
 \end{proof}
 
 \begin{proof}[Proof of \cref{thm:main}]
-Let $\gamma$ be a curve of type $K$ and length $L$ with thickness at least $1$. Take the mean of \cref{thm:view} over $v\in\Sph$, and exchange the mean with the integral over $s$. It is enough to show that for almost every $s$ the mean over $v$ of $\max(\frac12|z'|,|\theta'|)$ is at most $c$.
+Let $\gamma$ be a curve of type $K$ and length $L$ with thickness at least $1$. Take the mean of \cref{thm:view} over $v\in\Sph$, and exchange the mean with the integral over $s$; this is allowed because the function is measurable and not negative. It is enough to show that for almost every $s$ the mean over $v$ of $\max(\frac12|z'|,|\theta'|)$ is at most $c_0$.
 
 Fix $s$ such that $T'(s)$ exists, and write $T'=kN$ with a unit vector $N\perp T$ and $0\le k\le1$. Let $B=T\times N$. If $k=0$, choose any $N$. We have $z'=\langle T,v\rangle$. The projection of $\gamma$ has the tangent vector $\bar T=T-\langle T,v\rangle v$ of length $\sqrt{1-\langle T,v\rangle^2}$. Its direction, as an angle, has the derivative
 $\frac{\langle\bar T\times\bar T',v\rangle}{|\bar T|^2}=\frac{\langle T\times T',v\rangle}{1-\langle T,v\rangle^2}$. In half-turns this gives
 \[\theta'=\frac{k\,\langle B,v\rangle}{\pi\,(1-\langle T,v\rangle^2)} .\]
-For $v$ uniformly distributed on $\Sph$, $\langle T,v\rangle$ is uniformly distributed in $[-1,1]$ by Archimedes' theorem. Independently of it, $\langle B,v\rangle=\sqrt{1-\langle T,v\rangle^2}\,\cos\beta$ with $\beta$ uniformly distributed in $[0,2\pi)$. Put $a=|\langle T,v\rangle|$. By symmetry we may take $\beta\in[0,\frac\pi2]$. Since $k\le1$, the mean is at most $c$.
+For $v$ uniformly distributed on $\Sph$, $\langle T,v\rangle$ is uniformly distributed in $[-1,1]$ by Archimedes' theorem. Independently of it, $\langle B,v\rangle=\sqrt{1-\langle T,v\rangle^2}\,\cos\beta$ with $\beta$ uniformly distributed in $[0,2\pi)$. Put $a=|\langle T,v\rangle|$. By symmetry we may take $\beta\in[0,\frac\pi2]$. Since $k\le1$, the mean is at most $c_0$.
 
-So $\alpha(K)\le cL$ for every such $\gamma$, and $R(K)\ge\alpha(K)/c\ge2.7\,\alpha(K)$.
+So $\alpha(K)\le c_0L$ for every such $\gamma$, and $R(K)\ge\alpha(K)/c_0\ge2.7\,\alpha(K)$.
 \end{proof}
+
+\section{A bound by the braid index}\label{sec:more}
+\begin{corollary}\label{cor:braid}
+Let $K$ be a link. Let $B(K)$ be the greatest braid index that $K$ has for any choice of the orientations of its components, where the braid index is the least number of strands of a braid whose closure is the link. Then $R(K)\ge5.4\,B(K)$.
+\end{corollary}
+\begin{proof}
+The arc index and the ropelength do not depend on orientations. So we can fix orientations with braid index $b(K)=B(K)$. We show $\alpha(K)\ge2\,b(K)$; this is due to Cromwell \cite{Cromwell}. An arc presentation of $K$ with $n=\alpha(K)$ half-planes gives a diagram of $K$ with $n$ horizontal and $n$ vertical edges, in which vertical edges pass over horizontal edges at every crossing \cite{Cromwell}.
+We may assume that at most $\frac n2$ horizontal edges point to the left; otherwise reverse the orientations of all components, which does not change $b(K)$. Regard the diagram as a diagram on the sphere $S^2$.
+Replace each horizontal edge that points to the left by the arc that leaves its starting point to the right, goes once around behind everything else, and comes to its end point from the left. The old and the new arc lie below all vertical edges and have the same ends, and different new arcs can be kept at the heights of the old edges. So the knot type does not change.
+Now all horizontal parts run to the right on the annulus that we get by joining the left side and the right side of the diagram. After a small tilt of the vertical edges the diagram is a closed braid. Its number of strands is the number of new arcs, since only these pass from the right side to the left side. This number is at most $\frac n2$, so $b(K)\le\frac n2$.
+
+Now use \cref{thm:main}.
+\end{proof}
+Diao proved $R(K)>\frac1{14}B(K)$ \cite[Theorem 3.1]{Di1}.
 
 \section*{Acknowledgements}
 We thank Professor K. V. Srikanth. The diagrams were made with Claude (Anthropic).
 
 \begin{thebibliography}{9}
 \bibitem{Cromwell} P.~R.~Cromwell, \emph{Embedding knots and links in an open book I: Basic properties}, Topology and its Applications 64 (1995), 37--58.
-\bibitem{Di1} Y.~Diao, \emph{Braid index bounds ropelength from below}, arXiv:1901.10663.
-\bibitem{Di2} Y.~Diao, \emph{The ropelength conjecture of alternating knots}, Mathematical Proceedings of the Cambridge Philosophical Society; arXiv:2208.00123.
+\bibitem{Di1} Y.~Diao, \emph{Braid index bounds ropelength from below}, Journal of Knot Theory and Its Ramifications 29 (2020), 2050019; arXiv:1901.10663.
+\bibitem{Di2} Y.~Diao, \emph{The ropelength conjecture of alternating knots}, Mathematical Proceedings of the Cambridge Philosophical Society 177 (2024), 367--369. The version arXiv:2208.00123v1 has the constant $\frac1{59.5}$.
 \bibitem{DP} I.~Dynnikov, M.~Prasolov, \emph{Bypasses for rectangular diagrams. Proof of Jones' conjecture and related questions}, arXiv:1206.0898v2 (2013).
 \bibitem{LSDR} R.~A.~Litherland, J.~Simon, O.~Durumeric, E.~Rawdon, \emph{Thickness of knots}, Topology and its Applications 91 (1999), 233--244.
 \bibitem{MB} H.~R.~Morton, E.~Beltrami, \emph{Arc index and the Kauffman polynomial}, Mathematical Proceedings of the Cambridge Philosophical Society 123 (1998), 41--48.
+\bibitem{Cr2} P.~R.~Cromwell, \emph{Arc presentations of knots and links}, in: Knot Theory (Warsaw, 1995), Banach Center Publications 42 (1998), 57--64.
+\bibitem{JL} G.~T.~Jin, H.~Lee, \emph{Mutation invariance of the arc index for some Montesinos knots}, arXiv:1704.01787.
+\bibitem{Th} M.~B.~Thistlethwaite, \emph{On the Kauffman polynomial of an adequate link}, Inventiones Mathematicae 93 (1988), 285--296.
 \end{thebibliography}
 \end{document}

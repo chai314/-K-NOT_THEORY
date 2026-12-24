@@ -338,3 +338,5 @@ For almost every direction v: a(K) <= integral of max(|z'|/2, |theta'|) ds, thet
 - Extended to links. Dynnikov-Prasolov Theorem 7 and Corollary 3 are stated for links; different components are at least 2 apart (Lemma 3.2). For non-split alternating links R >= 2.7(Cr + 2), using only a >= Cr + 2 (Morton-Beltrami).
   Diao (arXiv 2208.00123v1, Remark 3.3) says that the linear bound for alternating links is open. A search in December 2026 found no later proof.
 - Sanity: Hopf link a = 4, bound 10.8, true ropelength 8 pi = 25.1. Trefoil a = 5, bound 13.5; the known bound 31.32 (Denne-Diao-Sullivan) is better. The theorem is strong only for large knots.
+- An AI referee read the whole paper (December 2026): minor revision, no fatal error; one small gap (size of the shifts in Lemma 4.1), repaired. It tested the framing formula on 14 curves and found f_R - f_L = a for the Hopf link, T(2,4) and the trefoil. No human expert has read the paper.
+- The paper now leads with alternating links. The constant is proved by hand and in Lean (`lean/ropelength`); `check_constant.py` was removed.
