@@ -13,7 +13,7 @@
 \begin{abstract}
 Let $\Len(K)$ be the least number of edges of a polygon of knot type $K$ in the cubic lattice. We prove that $\Len(K)>\Vol(S^3\setminus K)/305$ for every hyperbolic knot $K$.
 The proof fills the space around the polygon with cubes whose size grows with the distance to the polygon. The number of cubes is linear in the length.
-As a consequence, the length grows at least linearly in the number of twist regions for a large class of diagrams that need not be alternating.
+Linear growth in the volume is best possible, and the ropelength satisfies a bound of the same kind. As a consequence, the length grows at least linearly in the number of twist regions for a large class of diagrams that need not be alternating.
 \end{abstract}
 
 \section{Statements}
@@ -41,8 +41,31 @@ Futer, Kalfagianni and Purcell proved that $K$ is hyperbolic and $\Vol(K)>0.7073
 The diagram in \cref{cor:tw} need not be alternating. If each twist region has exactly $7$ crossings, the crossing number of $K$ is at most $7\tw(D)$.
 The general lower bound for the length of a knot by its crossing number $c$ has the form $\text{const}\cdot c^{3/4}$ \cite{BS}. For these knots such a bound is at most a constant times $\tw(D)^{3/4}$, and \cref{cor:tw} is linear in $\tw(D)$.
 
+\paragraph{Ropelength.} The \emph{ropelength} $R(K)$ of a knot type is the least length of a curve of this type with an embedded tube of radius $1$ around it. It is known that $\Len(K)<14\,R(K)$; see \cite[proof of Theorem 3.1]{Di2}. So \cref{thm:main} also bounds the ropelength.
+
+\begin{corollary}\label{cor:rope}
+For every hyperbolic knot $K$, $R(K)>\Vol(K)/4270$.
+\end{corollary}
+
+The next statement shows that the volume cannot be replaced by a function of the volume that grows faster than linearly.
+
+\begin{theorem}\label{thm:sharp}
+There are a constant $A$ and hyperbolic knots $K$ of arbitrarily large volume with $\Len(K)\le A\Vol(K)$.
+\end{theorem}
+\begin{proof}
+Let $K_k$ be the closure of the $3$-braid $(\sigma_1\sigma_2^{-1})^k$, where $k$ is not divisible by $3$. The permutation of $\sigma_1\sigma_2^{-1}$ is a cycle of length $3$, and so is its $k$-th power. So $K_k$ is a knot.
+Futer, Kalfagianni and Purcell proved that $K_k$ is hyperbolic with $\Vol(K_k)>4v_3k-277$, if the braid is not conjugate to $\sigma_1^p\sigma_2^q$ for any integers $p,q$ \cite[Theorem 5.6]{FKP2}. This condition holds for $k\ge2$:
+the closure of $\sigma_1^p\sigma_2^q$ is a connected sum of the closures of two $2$-braids, with $|p|$ and $|q|$ crossings. The sum of the exponents of the braid does not change under conjugation. It is $0$ for $(\sigma_1\sigma_2^{-1})^k$, so $q=-p$.
+On the other hand, the standard diagram of $K_k$ is alternating, reduced and prime with $2k\ge4$ crossings, so $K_k$ is a nontrivial prime knot \cite{Me}. A connected sum of the closures of $\sigma_1^p$ and $\sigma_1^{-p}$ is not a prime knot: it is composite for odd $|p|\ge3$, trivial for $|p|=1$, and not a knot for even $p$. So $\Vol(K_k)\ge2v_3k$ for large $k$.
+
+Fix one realisation of the braid $\sigma_1\sigma_2^{-1}$ by three disjoint lattice paths in a box $[0,a]\times[0,b]\times[0,c]$, such that the paths start at three points of the bottom $z=0$, end at the points above them in the top $z=c$, and meet the top and the bottom only in these points. Let $\ell$ be the total number of edges.
+Put $k$ copies of this box on top of each other. The three ends at the top are joined to the three ends at the bottom by three disjoint lattice paths outside the boxes: they leave the top, run down beside the boxes, and come back to the bottom, in planes that are parallel to each other. This gives the closure of the braid.
+The vertical parts of these paths have a total length of at most $3kc$ plus a constant, and the other parts have a length that does not depend on $k$. So $\Len(K_k)\le(\ell+3c)k+A'$ with a constant $A'$. Together with $\Vol(K_k)\ge2v_3k$ this proves the claim.
+\end{proof}
+
 \paragraph{Related work.} Gromov and Guth bound another measure of a knot by a volume. The \emph{conformal length} of $K\subset\R^3$ is the largest value of $\frac1r\,\mathrm{length}(K\cap B(x,r))$ over all balls $B(x,r)$.
 They prove that it is at least a constant times $hV$, if a closed hyperbolic $3$-manifold with volume $V$ and Cheeger constant $h$ is a $3$-fold cover of $S^3$ ramified over $K$ \cite[Theorem 4.2]{GG}. Their proof also cuts space into blocks around the knot.
+Diao proved that $\Len(K)$ is greater than the braid index of $K$ \cite{Di2}. This is also a linear bound for many knots, by a different invariant.
 \Cref{thm:main} concerns the length itself, uses the volume of the complement of the knot, and has no factor $h$.
 
 \paragraph{Plan of the proof.} In \cref{sec:cubes} we divide $S^3$ into cubes and one outer cell, such that the polygon runs along edges of cubes, and count the cells. In \cref{sec:tet} we count tetrahedra. In \cref{sec:vol} we compare this number with the volume.
@@ -169,8 +192,11 @@ We thank Professor K. V. Srikanth. The diagrams were made with Claude (Anthropic
 \begin{thebibliography}{9}
 \bibitem{BS} G. Buck, J. Simon, \emph{Thickness and crossing number of knots}, Topology and its Applications 91 (1999), 245--257.
 \bibitem{D} Y. Diao, \emph{Minimal knotted polygons on the cubic lattice}, Journal of Knot Theory and its Ramifications 2 (1993), 413--425.
+\bibitem{Di2} Y. Diao, \emph{Braid index bounds ropelength from below}, arXiv:1901.10663.
 \bibitem{FKP} D. Futer, E. Kalfagianni, J. S. Purcell, \emph{Dehn filling, volume, and the Jones polynomial}, Journal of Differential Geometry 78 (2008), 429--464.
+\bibitem{FKP2} D. Futer, E. Kalfagianni, J. S. Purcell, \emph{Cusp areas of Farey manifolds and applications to knot theory}, International Mathematics Research Notices 2010, no. 23, 4434--4497.
 \bibitem{GG} M. Gromov, L. Guth, \emph{Generalizations of the Kolmogorov--Barzdin embedding estimates}, Duke Mathematical Journal 161 (2012), 2549--2603.
+\bibitem{Me} W. Menasco, \emph{Closed incompressible surfaces in alternating knot and link complements}, Topology 23 (1984), 37--44.
 \bibitem{Th} W. P. Thurston, \emph{The geometry and topology of three-manifolds}, Princeton lecture notes, 1980.
 \end{thebibliography}
 \end{document}

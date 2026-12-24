@@ -317,7 +317,9 @@ Not tried: heights that depend on the type of a step; keeping some corners uncut
 
 ## 18. Bounds by other invariants
 
-**Hyperbolic volume.** `../length_volume/length_volume.tex`: Len(K) > Vol(K)/305 for hyperbolic K, and Vol(K) <= v3(722/3 L + 133 log2 L + 783). Not reviewed by anyone else.
+**Braid index.** Diao (arXiv 1901.10663, Theorem 3.1) proves B(K) < Len(K) < 14 R(K), R = ropelength, thickness = radius. With a >= 2b (Cromwell) and 29a <= 9 Len we get Len >= (58/9) b, 6.4 times stronger than Diao's lattice bound. Now a corollary in `arc_index_bound.tex`. Least Len/b among the 801 table knots: 9.6 (8_3).
+
+**Hyperbolic volume.** `../length_volume/length_volume.tex`: Len(K) > Vol(K)/305 and R(K) > Vol(K)/4270 for hyperbolic K, linear growth is best possible (closures of (s1 s2^-1)^k), and Vol(K) <= v3(722/3 L + 133 log2 L + 783). Not reviewed by anyone else.
 A web search found no earlier inequality between lattice length (or ropelength) and volume. That is not proof that it is new. Related: Gromov-Guth, arXiv 1103.3423 (thickness of embeddings, branched covers); their Theorem 4.2 bounds the conformal length sup (1/r) length(K in B(x,r)) below by const*h*V, for a 3-fold branched cover with volume V and Cheeger constant h. It is close in spirit but a different statement; the paper cites it.
 In our table of 801 knots the smallest known Len/Vol is 3.36 (K11a266, 68 / 20.23). So 305 is very far from what the data suggest, and for small knots the arc index bound is much stronger.
 

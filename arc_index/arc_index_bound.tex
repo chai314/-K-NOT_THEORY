@@ -50,7 +50,7 @@
 Let $\Len(K)$ be the least number of edges of a polygon of knot type $K$ in the cubic lattice, and let $\alpha(K)$ be the arc index of $K$.
 We prove that every lattice polygon of a nontrivial type $K$ with $L$ edges and $C$ corners satisfies $6\,\alpha(K)\le L+C$.
 Hence $\Len(K)\ge 3\,\alpha(K)$ for every nontrivial knot, and $\Len(K)\ge 4\,\alpha(K)$ if some shortest polygon of $K$ has at most $\Len(K)/2$ corners.
-We then improve the general bound to $\Len(K)\ge\frac{29}9\,\alpha(K)$.
+We then improve the general bound to $\Len(K)\ge\frac{29}9\,\alpha(K)$. It follows that $\Len(K)$ is at least $\frac{58}9$ times the braid index.
 The proofs place the polygon in two contact structures at once and use a theorem of Dynnikov and Prasolov. The second bound also uses a finite computation with integers.
 We also state the conjecture $\Len(K)\ge 4\,\alpha(K)+4$, with equality only for the trefoil.
 \end{abstract}
@@ -86,6 +86,21 @@ For every nontrivial knot $K$, $\Len(K)\ge\frac{29}9\,\alpha(K)$.
 \end{theorem}
 
 The number $\frac{29}9$ is about $3.22$. The proof of \cref{thm:better} uses \cref{thm:main} and a finite computation with integers (\cref{lem:words}).
+
+The \emph{braid index} $b(K)$ is the least number of strands of a braid whose closure is $K$.
+
+\begin{corollary}\label{cor:braid}
+For every nontrivial knot $K$, $\Len(K)\ge\frac{58}9\,b(K)$.
+\end{corollary}
+\begin{proof}
+We show $\alpha(K)\ge2\,b(K)$; this is due to Cromwell \cite{Cromwell}. An arc presentation of $K$ with $n=\alpha(K)$ half-planes gives a diagram of $K$ with $n$ horizontal and $n$ vertical edges, in which vertical edges pass over horizontal edges at every crossing \cite{Cromwell}.
+Orient $K$. We may assume that at most $\frac n2$ horizontal edges point to the left; otherwise reverse the orientation. Regard the diagram as a diagram on the sphere $S^2$.
+Replace each horizontal edge that points to the left by the arc that leaves its starting point to the right, goes once around behind everything else, and comes to its end point from the left. The old and the new arc lie below all vertical edges and have the same ends, and different new arcs can be kept at the heights of the old edges. So the knot type does not change.
+Now all horizontal parts run to the right on the annulus that we get by joining the left side and the right side of the diagram. After a small tilt of the vertical edges the diagram is a closed braid. Its number of strands is the number of new arcs, since only these pass from the right side to the left side. This number is at most $\frac n2$, so $b(K)\le\frac n2$.
+With \cref{thm:better}, $\Len(K)\ge\frac{29}9\cdot2\,b(K)$.
+\end{proof}
+
+Diao proved $\Len(K)>b(K)$ \cite{Di}. \Cref{cor:braid} improves the constant from $1$ to $\frac{58}9$, which is about $6.4$.
 
 The unknot must be excluded. The unit square has $L=C=4$, and $6\cdot 2>8$.
 
@@ -769,6 +784,7 @@ We thank Professor K.~V.~Srikanth. The diagrams were made with Claude (Anthropic
 
 \begin{thebibliography}{9}
 \bibitem{Cromwell} P.~R.~Cromwell, \emph{Embedding knots and links in an open book I: Basic properties}, Topology and its Applications 64 (1995), 37--58.
+\bibitem{Di} Y.~Diao, \emph{Braid index bounds ropelength from below}, arXiv:1901.10663.
 \bibitem{DP} I.~Dynnikov, M.~Prasolov, \emph{Bypasses for rectangular diagrams. Proof of Jones' conjecture and related questions}, arXiv:1206.0898v2 (2013).
 \end{thebibliography}
 \end{document}
