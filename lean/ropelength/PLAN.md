@@ -24,6 +24,7 @@ If `../tophyp/.lake/packages` exists, make `.lake/packages` a link to it. The fi
 | `Window.lean` | `H`, `H_mem`, `H_lt`, `sign_joint`, `mean_joint`, `le_sum_max` | Lemmas 4.2 (order), 4.3 (signs), 4.4 |
 | `Constant.lean` | `ropeConst`, `ropeConst_lt` | Lemma 6.1 |
 | `Main.lean` | last deduction from the assumption `hmean` | end of Section 6 |
+| `Mean.lean`, `ViewMean.lean` | A1, A3 and E2: `alternating_le_length` follows from `ViewInequality` for C^2 links | Section 6 |
 
 ## 3. A shorter route than the paper: no polygon
 The paper replaces the curve by a polygon (Lemma 4.1) and then lets the steps go to 0 (Section 5). **For Lean do not do this.** Keep the smooth projection and change only the heights. This idea has been checked on paper and the averaging formula numerically; the referee has not seen it.

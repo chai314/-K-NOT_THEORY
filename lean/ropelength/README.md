@@ -11,6 +11,8 @@ Lean 4.25.0 with Mathlib v4.25.0. Build with `lake build`; it also prints the ax
 | Lemmas 3.1 to 3.3 for links | `ThickLink`, `arc_up`, `near`, `width` | points at distance less than 2 are joined by an arc shorter than pi; such an arc stays within distance 1 of its vertical chord; every component has length at least 2 pi |
 | Lemma 3.4 | `disc_inter_link`, `disc_inter_disc` | the discs used for straightening meet the link only in their own arcs, and each other at most in end points |
 | Lemma 4.2, order of heights | `H_lt` | strands at pressed distance at least 1 keep their order |
+| Section 6, mean over directions | `mean_viewCost`, `mean_cost` | the mean of the cost over all directions is at most c |
+| Theorem 1.2 from Theorem 1.3 | `le_const_mul_length`, `alternating_le_length` | for C^2 thick links: the inequality for one direction (`ViewInequality`) gives the bound on the length |
 | Lemma 4.3, signs | `sign_joint` | the signed number of half-twists is the absolute value |
 | Lemma 4.4 | `mean_joint`, `le_sum_max` | the mean over c gives the sum of the maxima |
 | Lemma 6.1 | `ropeConst_lt` | c < 1/2.7, by hand: c <= 1/pi + pi/64 + pi^3/16384 + 0.29 pi^5/131072 |
@@ -19,7 +21,7 @@ Lean 4.25.0 with Mathlib v4.25.0. Build with `lake build`; it also prints the ax
 `ropeConst` is c after the substitution a = sin t.
 
 ## Assumed: published theorems
-- `hMB`: arc index >= crossing number + 2 for non-split alternating links. H. R. Morton, E. Beltrami, *Arc index and the Kauffman polynomial*, Math. Proc. Cambridge Philos. Soc. 123 (1998), 41-48, with crossing number <= a-breadth of the Kauffman polynomial for alternating links: P. R. Cromwell, *Arc presentations of knots and links*, Banach Center Publ. 42 (1998), 57-64; M. B. Thistlethwaite, *On the Kauffman polynomial of an adequate link*, Invent. Math. 93 (1988), 285-296. Both as quoted in arXiv:1704.01787, Section 2.
+- `hMB`: arc index >= crossing number + 2 for non-split alternating links. H. R. Morton, E. Beltrami, *Arc index and the Kauffman polynomial*, Math. Proc. Cambridge Philos. Soc. 123 (1998), 41-48, with crossing number <= a-breadth of the Kauffman polynomial for alternating links: P. R. Cromwell, *Arc presentations of knots and links*, Banach Center Publ. 42 (1998), 57-64; M. B. Thistlethwaite, *Kauffman's polynomial and alternating links*, Topology 27 (1988), 311-318. Both as quoted in arXiv:1704.01787, Section 2.
 - Used inside `hmean`: TB(K) + TB(mK) = -(arc index). I. Dynnikov, M. Prasolov, *Bypasses for rectangular diagrams*, arXiv:1206.0898, equation (2) and Corollary 3.
 
 ## Assumed: our own steps, not yet formalised
@@ -28,7 +30,7 @@ All of these are hidden in `hmean`, which says arc index <= c L.
 - Lemma 4.1: approximation by a polygon.
 - Lemmas 4.2 and 4.3: the lifted curves are Legendrian and have the right link type and framings.
 - Section 5: the limit of small steps.
-- Section 6: the mean over the sphere of directions equals the integral that defines c.
+- So the one assumption of our own in `alternating_le_length` is `ViewInequality`, Theorem 1.3. It also asks that the link is C^2, a smaller class than in the paper.
 - Link types, crossing number and arc index have no definitions here. They enter as numbers and as a set of lengths. `ThickLink` defines links of thickness at least 1, but it is not yet connected with `Main.lean`.
 
 `PLAN.md` has the plan for the remaining work.
