@@ -1,0 +1,49 @@
+{
+ "accepted": 0,
+ "audit_mismatches": 0,
+ "campaign": "N46-rc",
+ "chunks_accepted": 0,
+ "chunks_audited": 0,
+ "complete": false,
+ "core_s": {},
+ "covered_tasks": 0,
+ "credit": {},
+ "disputed": [],
+ "done": 0,
+ "elapsed_s": {},
+ "generated": "2026-12-24T11:47:23Z",
+ "mode": "range",
+ "n_wus": 22699,
+ "need0": [],
+ "need1": [],
+ "nodes": {},
+ "open": true,
+ "perm": "affine-phi-v1",
+ "perm_a": 14028,
+ "quorum": 2,
+ "remaining": [
+  [
+   0,
+   22699
+  ]
+ ],
+ "remaining_intervals": 1,
+ "total_check42_s": 0.0,
+ "total_chunks": 0,
+ "total_core_s": 0.0,
+ "total_gw_calls": 0,
+ "total_gw_dead": 0,
+ "total_gw_states": 0,
+ "total_nodes": 0,
+ "total_tasks": 22699,
+ "total_words": 0,
+ "totals": {
+  "check42_s": 0.0,
+  "core_s": 0.0,
+  "gw_calls": 0,
+  "gw_dead": 0,
+  "gw_states": 0,
+  "nodes": 0,
+  "words": 0
+ }
+}

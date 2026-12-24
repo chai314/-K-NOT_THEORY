@@ -1,0 +1,25 @@
+{
+ "core_s": {},
+ "covered": [],
+ "credit": {},
+ "elapsed_s": {},
+ "entries": 0,
+ "mode": "range",
+ "nodes": {},
+ "remaining": [
+  [
+   0,
+   22442
+  ]
+ ],
+ "total_tasks": 22442,
+ "totals": {
+  "check42_s": 0.0,
+  "core_s": 0.0,
+  "gw_calls": 0,
+  "gw_dead": 0,
+  "gw_states": 0,
+  "nodes": 0,
+  "words": 0
+ }
+}
