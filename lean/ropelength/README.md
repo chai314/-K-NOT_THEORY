@@ -6,7 +6,7 @@ Lean 4.25.0 with Mathlib v4.25.0. Build with `lake build`; it also prints the ax
 
 ## The statement
 `link_lemma` in `Defs.lean`: for every C^2 link of thickness at least 1 that is alternating and not split, length >= 2.7 (crossing number + 2).
-Link types, arc index, crossing number, alternating and split are defined there. **The definitions have not been reviewed**; read them before trusting the statement. A first draft of the arc index was wrong (it allowed a segment of the axis, giving the unknot index 1 and so making `MortonBeltrami` false and the theorem empty). `not_isArcPresentation_one` now rules that out, but no other example has been checked.
+Link types, arc index, crossing number, alternating and split are defined there. **The definitions have not been reviewed**; read them before trusting the statement. A first draft of the arc index was wrong (it allowed a segment of the axis, giving the unknot index 1 and so making `MortonBeltrami` false and the theorem empty). `not_isArcPresentation_one` now rules that out, A second flaw of the same kind: the empty link (no components) also made `MortonBeltrami` false; it now asks for at least one component. No other example has been checked.
 It has two hypotheses:
 - `MortonBeltrami`: published (references below).
 - `TopologicalStep`: **our own, not proved.** For every C^2 thick link, `TwistBound` holds at its arc index.

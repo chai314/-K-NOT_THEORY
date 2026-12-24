@@ -236,9 +236,10 @@ def toLink : Link where
     exact zero_ne_one this
 end ThickLink
 
-/-- The published input: Morton–Beltrami with Cromwell and Thistlethwaite (references in README.md). -/
+/-- The published input: Morton–Beltrami with Cromwell and Thistlethwaite (references in README.md).
+Links have at least one component; for the empty link the inequality is false. -/
 def MortonBeltrami : Prop :=
-  ∀ L : Link, L.Alternating → ¬L.Split → L.crossingNumber + 2 ≤ L.arcIndex
+  ∀ L : Link, 0 < L.n → L.Alternating → ¬L.Split → L.crossingNumber + 2 ≤ L.arcIndex
 
 /-- **What is left to prove**, with the published theorems it may use still to be added as hypotheses:
 for every C² thick link, `TwistBound` at its arc index. -/
@@ -247,7 +248,7 @@ def TopologicalStep : Prop :=
 
 /-- **The link lemma**, for C² links, from the published bound and the topological step. -/
 theorem link_lemma (mb : MortonBeltrami) (top : TopologicalStep) (n : ℕ) (K : ThickLink E3 (Fin n))
-    (hC : ∀ i, ContDiff ℝ 1 (K.T i)) (alt : K.toLink.Alternating) (ns : ¬K.toLink.Split) :
+    (hC : ∀ i, ContDiff ℝ 1 (K.T i)) (hn : 0 < n) (alt : K.toLink.Alternating) (ns : ¬K.toLink.Split) :
     2.7 * ((K.toLink.crossingNumber : ℝ) + 2) ≤ K.length :=
-  K.alternating_le_length_of_twistBound hC _ _ (by exact_mod_cast mb _ alt ns) (top n K hC)
+  K.alternating_le_length_of_twistBound hC _ _ (by exact_mod_cast mb _ hn alt ns) (top n K hC)
 end Ropelength
