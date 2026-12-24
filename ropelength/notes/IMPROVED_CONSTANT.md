@@ -127,3 +127,18 @@ But a crossing with angle beta needs only lambda*gap >= 1 - beta/pi, and the sma
 These are costs before the repair of near pairs. Still not proved: the angle-dependent gap, the average cost, near pairs for this lambda.
 Components of a non-split nontrivial link have length >= 4 pi, by Theorem 21 with Proposition 20 and Theorem 19 of
 Cantarella-Kusner-Sullivan (this includes the Whitehead link).
+
+### Average cost: what second moments can and cannot do
+
+`lp_average_cost.py` bounds the mean window cost by a linear program over the law of (|T(s+l/2)-T(s-l/2)|, chord) and the spectrum of T.
+It uses curvature <= 1 and chord >= 2 on [pi, 3 pi]. It works on a grid with floating point, so its values are not certified.
+
+| l | 3.2 | 3.9 | 4.6 | 5.5 | 6.0 | 6.6 | 7.2 |
+|---|---|---|---|---|---|---|---|
+| lambda = 0.52 | 0.3305 | 0.3233 | 0.3195 | 0.3173 | 0.3169 | 0.3168 | 0.3176 |
+| lambda = 0.55 | 0.3344 | 0.3267 | 0.3225 | 0.3199 | 0.3192 | 0.3189 | 0.3192 |
+
+The limit is 1/pi = 0.3183, so the best value leaves no useful room for near pairs: this method alone does not give a bound above pi.
+The extremal solution is a mixture of about 88% nearly closed circles and 12% straight rope; no rope has these windows.
+Every convex relaxation in the second moments allows such mixtures. Next idea: split into cases by the size of a few chords.
+Windows with l > pi would also need new proofs that the averaged rope is embedded and has the same type.
