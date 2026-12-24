@@ -152,3 +152,13 @@ Splitting by one or two windows with a concave majorant gives at least 0.3265 an
 Proved for the gap: for any measure-preserving matching of two windows with horizontal difference |W_h| < 2 everywhere,
 gap >= mean of sqrt(4 - |W_h|^2). Its worst case is not proved; a search gives lambda about 0.575 at l = 3.
 With the present repair estimate this gives only about 2.82 for all links (`total_with_repair.py`, floating point).
+
+### The true repair cost (search, step 0.2 in the separation, l = 3; scripts in `repair/`)
+
+| lambda | integral of the largest payment found | estimate Phi in the proof | constant for all links with the first value |
+|---|---|---|---|
+| 0.53 | 0.00047 | 0.0108 | about 2.91 |
+| 0.575 | 0.00010 | 0.0060 | about 2.88 |
+
+So Phi is 23 to 60 times too large. This is a local search, not a proof. Halving Phi at lambda = 0.574 would already pass 2.85,
+if the worst case of the gap is also proved. For the route above pi at l = 3 the coil leaves a margin of only 0.0004.
