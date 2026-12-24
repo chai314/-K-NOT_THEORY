@@ -50,7 +50,7 @@
 Let $\Len(K)$ be the least number of edges of a polygon of knot type $K$ in the cubic lattice, and let $\alpha(K)$ be the arc index of $K$.
 We prove that every lattice polygon of a nontrivial type $K$ with $L$ edges and $C$ corners satisfies $6\,\alpha(K)\le L+C$.
 Hence $\Len(K)\ge 3\,\alpha(K)$ for every nontrivial knot, and $\Len(K)\ge 4\,\alpha(K)$ if some shortest polygon of $K$ has at most $\Len(K)/2$ corners.
-We then improve the general bound to $\Len(K)\ge\frac{19}6\,\alpha(K)$.
+We then improve the general bound to $\Len(K)\ge\frac{29}9\,\alpha(K)$.
 The proofs place the polygon in two contact structures at once and use a theorem of Dynnikov and Prasolov. The second bound also uses a finite computation with integers.
 We also state the conjecture $\Len(K)\ge 4\,\alpha(K)+4$, with equality only for the trefoil.
 \end{abstract}
@@ -82,10 +82,10 @@ Take a shortest polygon, so $L=\Len(K)$. (i) Since $C\le L$, \cref{thm:main} giv
 \end{proof}
 
 \begin{theorem}\label{thm:better}
-For every nontrivial knot $K$, $\Len(K)\ge\frac{19}6\,\alpha(K)$.
+For every nontrivial knot $K$, $\Len(K)\ge\frac{29}9\,\alpha(K)$.
 \end{theorem}
 
-The number $\frac{19}6$ is about $3.17$. The proof of \cref{thm:better} uses \cref{thm:main} and a finite computation with integers (\cref{lem:words}).
+The number $\frac{29}9$ is about $3.22$. The proof of \cref{thm:better} uses \cref{thm:main} and a finite computation with integers (\cref{lem:words}).
 
 The unknot must be excluded. The unit square has $L=C=4$, and $6\cdot 2>8$.
 
@@ -602,8 +602,10 @@ If both steps are horizontal, $\delta\ge1$.
 In all cases $\delta\ge0$, so \eqref{eq:window} gives the last statement.
 \end{proof}
 
+The straight steps need more care. A \emph{hook} is a vertex $v_i$ of $P$ such that the four edges of $P$ from $v_{i-2}$ to $v_{i+2}$ have directions $c,a,a,-c$ with $c\perp a$ (\cref{fig:hook}(a)). We say that the hook \emph{belongs} to the view with vertical direction $\pm c$ and to the halved polygon that contains $v_i$.
+
 \begin{lemma}\label{lem:straight}
-The vectors $\sigma(v)$ can be chosen so that the mean of $b(c)$ over $c$ is at most $N+O(\varepsilon)$, where $N$ is the number of straight steps that are not vertical. At every bad crossing the heights differ by less than $1$.
+Let $N$ be the number of straight steps that are not vertical, and $h$ the number of hooks that belong to the view and to the halved polygon. The vectors $\sigma(v)$ can be chosen so that the mean of $b(c)$ over $c$ is at most $\frac N2+\frac h4+O(\varepsilon)$. At every bad crossing the heights differ by less than $1$.
 \end{lemma}
 \begin{proof}
 Let $s$ be a straight step that is not vertical. Choose coordinates with $s$ from $(0,0,0)$ to $(2,0,0)$; then the vertices of $Q$ are points with even $x+y+z$, and the middle vertex $u=(1,0,0)$ is a vertex of $P$. Let $s'$ be another non-vertical step that crosses $s$. Assume that $s'$ is higher; the reflection in the plane of $z=0$ gives the other case.
@@ -620,15 +622,14 @@ In the perpendicular case the differences in \eqref{eq:window} are in $\frac12+\
 \end{itemize}
 So bad crossings with a higher step come only from steps with an end at $w=(1,0,1)$.
 
-\emph{The rule for the shifts.} The coordinates $x$ and $y$ are treated in the same way; we describe the $y$-component of $\sigma$. A \emph{column} is a vertex of $Q$, or a maximal sequence of vertices joined by vertical steps. All vertices of a column have the same $\sigma$.
-Exactly two non-vertical steps start at a column. The \emph{side} of such a step is the sign of its $y$-component, seen from the column: $+$, $-$ or $0$.
-A column is \emph{one-sided} if one of its two steps has a non-zero side and the other one does not have the opposite side. Let
+\emph{Columns and sides.} The coordinates $x$ and $y$ are treated in the same way; we describe the $y$-component of $\sigma$. A \emph{column} is a vertex of $Q$ that is not on a vertical step, or a maximal sequence of vertices joined by vertical steps. All vertices of a column have the same $\sigma$.
+Exactly two non-vertical steps start at a column. The \emph{side} of such a step is the sign of its $y$-component, seen from the column: $+$, $-$ or $0$. Let
 \[ g(x)=2-\frac{x^2}{M},\]
-with $M$ so large that $1<g\le2$ at all vertices of $Q$. A one-sided column over a point with first coordinate $x$ gets the $y$-component $g(x)$ if its non-zero side is $+$, and $-g(x)$ if it is $-$. All other columns get values in $(-1,1)$. Then we change all values by a very small generic amount.
-The function $g$ is strictly concave: $g(x)>\frac12\bigl(g(x-1)+g(x+1)\bigr)$. This is the property that we need.
+with $M$ so large that $1<g\le2$ at all vertices of $Q$. A column over a point with first coordinate $x$ gets the $y$-component $g(x)$ or $-g(x)$. We choose the sign below. After that we change all values by a very small generic amount, which does not depend on the signs.
+The function $g$ is strictly concave: $g(x)>\frac12\bigl(g(x-1)+g(x+1)\bigr)$. This has the following consequence.
 
-\emph{A step that leaves $w$ from a one-sided column to its side does not cross $s$.} Suppose the side is $+$. Over the point $(1,0)$, the shift of $s$ in direction $y$ is $\varepsilon$ times the mean of the $y$-components at its two ends, which have first coordinates $0$ and $2$.
-This mean is at most $\frac12(g(0)+g(2))<g(1)$. So $w$ lies on the side $+$ of $s$ after the shift. The step goes further to this side, while the slope of $s$ is $O(\varepsilon)$. So it does not cross $s$. The side $-$ is symmetric.
+\emph{Position of $w$.} Over the point $(1,0)$, the shift of $s$ in direction $y$ is, up to $O(\varepsilon^2)$, $\varepsilon$ times the mean of the $y$-components at its two ends, which have first coordinates $0$ and $2$. The absolute value of this mean is at most $\frac12(g(0)+g(2))<g(1)$, also after the small change.
+So if the column of $w$ has the sign $+$, then $w$ lies on the side $+$ of $s$ after the shift. A step with side $+$ goes further to this side, while the slope of $s$ is $O(\varepsilon)$. So it does not cross $s$. The same holds with $-$ in place of $+$.
 
 \emph{The mean number of bad crossings of one step with an end at $w$.} Let $s'$ be such a step, let $r\in\{-1,0,1\}$ be its change of level when it starts at $w$. Then $m(s')=1+\frac r2$ and $\delta=\frac12+\frac r4$.
 For given $\Hr$ or $\Hl$ the difference $H(s')-H(s)$ takes at most two values, which differ by $1$, and its mean is $\delta$.
@@ -639,22 +640,69 @@ For given $\Hr$ or $\Hl$ the difference $H(s')-H(s)$ takes at most two values, w
 \item \emph{$s'$ parallel to $s$.} The directions differ by $O(\varepsilon)$, so the difference is close to $0$ or to $1$, and it is close to $0$ with probability $1-\delta$. In this case it is $\theta(s')-\theta(s)$ for $\Hr$ and $\theta(s)-\theta(s')$ for $\Hl$. These have opposite signs. So the crossing is bad in only one of the two structures, and the mean is $1-\delta$.
 If $s'$ is slanted, then $r=1$, because for $r=-1$ it would end at an end of $s$. This gives $\frac14$. If $s'$ is straight, then $r=0$, and this gives $\frac12$. In this case $s$ is also a step with an end over the midpoint of $s'$, at distance $1$. So we count the crossing with $\frac14$ for $s$ and with $\frac14$ for $s'$.
 \end{itemize}
-All these values hold up to $O(\varepsilon)$. Since $\delta\ge\frac14>0$, the heights at a bad crossing differ by less than $1$. So a step at $w$ counts at most $\frac12$ if its side is not $0$, and at most $\frac14$ if its side is $0$.
+All these values hold up to $O(\varepsilon)$. Since $\delta\ge\frac14>0$, the heights at a bad crossing differ by less than $1$.
+We write $\varphi(r)$ for the bound for a step with non-zero side: $\varphi(-1)=\frac12$, $\varphi(0)=\frac14$, $\varphi(1)=0$. A step with side $0$ counts at most $\frac14$, and only if it crosses $s$. For a vertex below $s$ instead of above, the reflection in a horizontal plane replaces $r$ by $-r$. Note that
+\begin{equation}\label{eq:phi}
+\varphi(r)+\varphi(-r)\le\tfrac12 .
+\end{equation}
 
-\emph{Adding up.} Since $u=(1,0,0)$ is a vertex of $P$ and the middle of $s$, no vertical step goes down from $w$. If one goes up from $w$, then only one non-vertical step has its end at $w$, and it counts at most $\frac12$. Otherwise two non-vertical steps start at $w$, and there are these cases:
-\begin{itemize}[nosep]
-\item The sides are opposite. After the shift $w$ lies on one side of $s$. The step to this side does not cross $s$, so at most one of the two steps crosses $s$. It counts at most $\frac12$.
-\item The column is one-sided. The steps with non-zero side do not cross $s$. If there is a step with side $0$, it counts at most $\frac14$.
-\item Both sides are $0$. The two steps count at most $\frac14$ each.
-\end{itemize}
-So the steps at $w$ count at most $\frac12$. By symmetry the steps at $(1,0,-1)$ count at most $\frac12$ as well. So $s$ is charged with at most $1$. The sum over all straight steps that are not vertical is at most $N$, up to $O(\varepsilon)$.
+\emph{Contacts.} We call $(s,w)$ a \emph{contact} if $s$ is a non-vertical straight step and $w$ is a vertex of $Q$ directly above or below the middle vertex of $s$, at distance $1$. The \emph{charge} of a contact is the mean number of bad crossings of $s$ with steps that end at $w$, counted as above. We have shown that the mean of $b(c)$ is at most the sum of all charges, up to $O(\varepsilon)$. Each $s$ is in at most two contacts.
+We show that the signs can be chosen so that the sum of the charges is at most $\frac14$ for each contact, plus $\frac14$ for each hook. This proves the lemma.
+
+Consider a column and the contacts $(s,w)$ with $w$ in the column and $s$ parallel to $x$. If $s$ is below $w$, then no vertical step goes down from $w$, because it would pass through the middle vertex of $s$. So $w$ is the lowest vertex of the column. In the same way, if $s$ is above $w$, then $w$ is the highest vertex.
+So there are at most two such contacts, a \emph{lower} one and an \emph{upper} one. Only the $y$-components of $\sigma$ matter for them. We choose the sign of the column by the sides of its two steps.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[scale=1.15,>=Stealth]
+\begin{scope}
+\draw[very thick] (-1,0)--(-1,1)--(1,1)--(1,0);
+\draw[thick,ca,densely dashed] (-1,0)--(0,1)--(1,0);
+\fill (0,1) circle(2pt) node[above]{$w$}; \fill[cb] (0,0) circle(2.6pt) node[below]{$s$};
+\node at (0,-.9) {(a) a hook};
+\end{scope}
+\begin{scope}[xshift=3.9cm]
+\draw[very thick,ca] (-1,0)--(0,1)--(1,1);
+\node[ca] at (-.85,.6) {$\frac12$}; \node[ca] at (.6,1.25) {$\frac14$};
+\fill (0,1) circle(2pt) node[above]{$w$}; \fill[cb] (0,0) circle(2.6pt) node[below]{$s$};
+\node at (0,-.9) {(b) opposite sides};
+\end{scope}
+\begin{scope}[xshift=7.8cm]
+\draw[very thick,ca] (-1,2)--(0,2)--(0,0)--(1,0);
+\fill (0,0) circle(2pt) node[left]{$w$}; \fill (0,2) circle(2pt) node[right]{$w'$};
+\fill[cb] (0,-.6) circle(2.6pt) node[right]{$s$}; \fill[cb] (0,2.6) circle(2.6pt) node[right]{$s'$};
+\node at (0,-1.1) {(c) a column of two vertices};
+\end{scope}
+\end{tikzpicture}
+\caption{Contacts, seen along the straight step $s$ (blue dot). The $y$-direction points to the right and the vertical direction points up. (a) The path of $P$ (black) hooks over $s$. Both steps at $w$ (dashed) go down. (b) The sign $-$ makes only the step on the right cross $s$. (c) A lower and an upper contact.}\label{fig:hook}
+\end{figure}
+
+\emph{Case 1: one step has a non-zero side, and the other does not have the opposite side.} We take this side as the sign. Then no step with non-zero side crosses $s$ in a contact of the column. At most one step has side $0$, and it counts at most $\frac14$. So each contact has charge at most $\frac14$.
+
+\emph{Case 2: opposite sides, and the column is one vertex $w$.} Let $r_+$ and $r_-$ be the changes of level of the steps with sides $+$ and $-$, starting at $w$ (\cref{fig:hook}(b)). With the sign $+$ only the step with side $-$ can cross. So the lower contact has charge at most $\varphi(r_-)$ and the upper contact has charge at most $\varphi(-r_-)$.
+If both contacts exist, their sum is at most $\frac12$ by \eqref{eq:phi}, that is, $\frac14$ for each. If only the lower contact exists, we can choose between the bounds $\varphi(r_-)$ and $\varphi(r_+)$. One of them is at most $\frac14$, except if $r_+=r_-=-1$. In this exceptional case the charge is at most $\frac12=\frac14+\frac14$, and we show that $w$ is a hook.
+Let $w=(1,0,1)$ and $s$ from $(0,0,0)$ to $(2,0,0)$. The steps at $w$ go to $(1,1,0)$ and $(1,-1,0)$. The middle vertex of the first one is $(1,0,0)$ or $(1,1,1)$. It is not $(1,0,0)$, because the neighbours of this point in $P$ are $(0,0,0)$ and $(2,0,0)$. So it is $(1,1,1)$, and for the second step it is $(1,-1,1)$.
+Hence $P$ contains the path $(1,-1,0),(1,-1,1),(1,0,1),(1,1,1),(1,1,0)$, in one of the two directions. Its directions have the form $c,a,a,-c$ with $c$ vertical, so $w$ is a hook that belongs to the view and to $Q$. If only the upper contact exists, the same argument works after the reflection.
+A hook is used for only one contact: $a$ is parallel to $y$, so $s$ is parallel to $x$, and the other contact of this kind does not exist.
+
+\emph{Case 3: opposite sides, and the column has a lowest vertex $w$ and a different highest vertex $w'$} (\cref{fig:hook}(c)). One step starts at $w$ and the other at $w'$. If we take the side of the step at $w$ as the sign, the lower contact has charge $0$, and the upper contact has charge at most $\frac12$. This is at most $\frac14$ for each contact if both exist, and also if only the lower one exists. If only the upper contact exists, we take the side of the step at $w'$, and the charge is $0$.
+
+\emph{Case 4: both sides are $0$.} We choose the sign at random, $+$ and $-$ with probability $\frac12$ each, independently for all columns in this case. We show that a step $s'$ with an end at $w$ and side $0$ crosses $s$ with probability at most $\frac12$, for a contact $(s,w)$ of the column.
+Let $w$ be over $(1,0)$ and let $s'$ go in the direction of the positive $x$-axis; the other direction is symmetric. Then the projections of $s$ and $s'$ before the shift have the part from $(1,0)$ to $(2,0)$ in common. Fix the signs of all other columns.
+For $x=1$ and $x=2$ let $d(x)$ be the difference of the $y$-components of $\sigma$ on $s'$ and on $s$, where $\sigma$ is continued linearly along the steps. If $s$ and $s'$ end in the same column over $(2,0)$, they do not cross, by (P2). Otherwise $d(2)\ne0$, because $\sigma$ is generic, and for small $\varepsilon$ the steps cross only if $d(1)$ and $d(2)$ have opposite signs.
+The sign of $d(1)$ is the sign of the column of $w$, by the statement on the position of $w$. The ends of $s$ are not over $(1,0)$, so they are in other columns. The number $d(2)$ is $\sigma$ at the point of $s'$ over $(2,0)$ minus $\sigma$ at an end of $s$. So $d(2)$ does not get smaller if we change the sign of the column of $w$ from $-$ to $+$.
+If the steps cross for both signs, then $d(2)<0$ for the sign $+$ and $d(2)>0$ for the sign $-$. This is a contradiction. So they cross for at most one of the two signs.
+
+A step with side $0$ counts at most $\frac14$ if it crosses. At most two steps start at $w$. So the mean charge of the contact over the random signs is at most $2\cdot\frac12\cdot\frac14=\frac14$.
+
+\emph{Conclusion.} In Cases 1, 2 and 3 the bounds hold for all choices of the signs of the other columns. So the mean of the sum of all charges over the random signs is at most $\frac14$ for each contact, plus $\frac14$ for each hook. Hence there is a choice of signs with at most this sum.
+The choice for the $y$-components concerns the contacts with $s$ parallel to $x$, and the choice for the $x$-components concerns the contacts with $s$ parallel to $y$. So both can be made. There are at most $2N$ contacts. The sum of the charges is at most $\frac{2N}4+\frac h4$.
 \end{proof}
 
 \begin{corollary}\label{cor:view}
-For a halved polygon and a view let $T$ be the sum of $\max(|\kappa_{i+1}-\kappa_i|,|t_i|)$ over the joints between consecutive non-vertical steps, where $t_i$ is the turn before the shift. Let $N$ be the number of straight steps that are not vertical. Then $\alpha(K)\le T+N$.
+For a halved polygon and a view let $T$ be the sum of $\max(|\kappa_{i+1}-\kappa_i|,|t_i|)$ over the joints between consecutive non-vertical steps, where $t_i$ is the turn before the shift. Let $N$ and $h$ be as in \cref{lem:straight}. Then $\alpha(K)\le T+\frac N2+\frac h4$.
 \end{corollary}
 \begin{proof}
-By \cref{lem:order,lem:straight} the hypothesis of \cref{lem:general} holds. Take the mean over $c$ and use \cref{lem:mean}. The exceptional sets have measure $O(\varepsilon)$, and the number of crossings is bounded independently of $\varepsilon$. So $\alpha(K)\le T_\varepsilon+N+O(\varepsilon)$,
+By \cref{lem:order,lem:straight} the hypothesis of \cref{lem:general} holds. Take the mean over $c$ and use \cref{lem:mean}. The exceptional sets have measure $O(\varepsilon)$, and the number of crossings is bounded independently of $\varepsilon$. So $\alpha(K)\le T_\varepsilon+\frac N2+\frac h4+O(\varepsilon)$,
 where $T_\varepsilon$ is the sum for the shifted polygon. The numbers $\kappa_i$ do not depend on $\varepsilon$, and $|t_i|$ tends to its value before the shift. Let $\varepsilon\to0$.
 \end{proof}
 
@@ -663,14 +711,14 @@ where $T_\varepsilon$ is the sum for the shifted polygon. The numbers $\kappa_i$
 Let $T^*$ be the sum of the six numbers $T$ for the two halved polygons and the three views.
 
 \begin{lemma}\label{lem:tstar}
-Let $P$ be a shortest polygon of $K$ with $L$ edges and $C$ corners. Then $\alpha(K)\le\frac16T^*+\frac13(L-C)$.
+Let $P$ be a shortest polygon of $K$ with $L$ edges and $C$ corners. Let $h^*$ be the number of its hooks. Then $\alpha(K)\le\frac16T^*+\frac16(L-C)+\frac1{24}h^*$.
 \end{lemma}
 \begin{proof}
-Add the inequalities of \cref{cor:view} for the six cases. A vertex of $P$ that is not a corner is the middle of a straight step in exactly one of $Q$, $Q'$. This step is not vertical in exactly two of the three views. So the numbers $N$ add up to $2(L-C)$. Divide by $6$.
+Add the inequalities of \cref{cor:view} for the six cases. A vertex of $P$ that is not a corner is the middle of a straight step in exactly one of $Q$, $Q'$. This step is not vertical in exactly two of the three views. So the numbers $N$ add up to $2(L-C)$. Each hook belongs to one view and one halved polygon, so the numbers $h$ add up to $h^*$. Divide by $6$.
 \end{proof}
 
 \begin{lemma}[by a finite computation]\label{lem:words}
-Every lattice polygon of length greater than $6$ without three consecutive edges with directions $a,b,-a$ satisfies $6\,T^*+C\le 11\,L$.
+Every lattice polygon of length greater than $6$ without three consecutive edges with directions $a,b,-a$ satisfies $12\,T^*+5\,C+3\,h^*\le 25\,L$.
 \end{lemma}
 \begin{proof}
 \emph{The quantity is local.} We write $T^*$ as a sum over the vertices $v_i$ of $P$. Let $s$ be the step with middle vertex $v_i$ and let $s^-$, $s^+$ be the steps before and after it in the same halved polygon. These three steps are given by the six edges from $v_{i-3}$ to $v_{i+3}$.
@@ -681,18 +729,19 @@ For $j=1$ we give the cost $\max\bigl(\frac{|r_a+4\eta+r_b|}4,|t|\bigr)$ to the 
 In every case the cost given to a step $s$ is determined by $s^-,s,s^+$. Let $\tau(e_1,\dots,e_6)$ be the sum of these costs over the three views, for the six edges $e_1,\dots,e_6$ around $v_i$. Then $T^*=\sum_i\tau$.
 
 \emph{The graph.} Let $G$ be the directed graph whose vertices are the words of $5$ edges that are paths without a repeated point and without $a,b,-a$. Its arcs are the words $e_1\cdots e_6$ of $6$ edges with the same property; such an arc goes from $e_1\cdots e_5$ to $e_2\cdots e_6$. Give it the weight
-\[ \omega=6\,\tau(e_1,\dots,e_6)+[\,e_3\ne e_4\,]-11 ,\]
-where the bracket is $1$ if $e_3\ne e_4$, that is, if the middle vertex is a corner, and $0$ otherwise. A polygon as in the lemma gives a closed walk with $L$ arcs in $G$, and the weights add up to $6T^*+C-11L$.
+\[ \omega=12\,\tau(e_1,\dots,e_6)+5\,[\,e_3\ne e_4\,]+3\,[\,e_3=e_4,\ e_5=-e_2,\ e_2\perp e_3\,]-25 ,\]
+where a bracket is $1$ if the condition in it holds, and $0$ otherwise. The first condition says that the middle vertex is a corner, and the second says that it is a hook. A polygon as in the lemma gives a closed walk with $L$ arcs in $G$, and the weights add up to $12T^*+5C+3h^*-25L$.
 
 \emph{The potential.} It is enough to find a function $d$ on the vertices of $G$ with $d(v')\ge d(v)+\omega$ for every arc from $v$ to $v'$. Adding these inequalities along a closed walk gives $0\ge\sum\omega$.
-The graph has $2262$ vertices and $9534$ arcs, and $2\omega$ is an integer. The script \texttt{check\_words.py} starts with $d=0$ and raises $d(v')$ to $d(v)+2\omega$ as long as some inequality fails. This stops after $3$ rounds, with values of $d$ between $0$ and $15$. Then the script checks all $9534$ inequalities. It uses only integers.
+The graph has $2262$ vertices and $9534$ arcs, and $\omega$ is an integer. The script \texttt{check\_words.py} starts with $d=0$ and raises $d(v')$ to $d(v)+\omega$ as long as some inequality fails. This stops after $3$ rounds, with values of $d$ between $0$ and $13$. Then the script checks all $9534$ inequalities. It uses only integers.
 \end{proof}
 
 \begin{proof}[Proof of \cref{thm:better}]
-Let $P$ be a shortest polygon of $K$. A polygon of length at most $6$ is unknotted, so $L>6$. \Cref{lem:words} gives $T^*\le\frac{11L-C}6$. With \cref{lem:tstar},
-\[ \alpha(K)\le\frac{11L-C}{36}+\frac{L-C}3=\frac{23L-13C}{36}. \]
-\Cref{thm:main} gives $\alpha(K)\le\frac{L+C}6$. The first bound is good if there are many corners, the second if there are few. Take $\frac6{19}$ times the first and $\frac{13}{19}$ times the second:
-\[ \alpha(K)\ \le\ \frac{23L-13C}{114}+\frac{13L+13C}{114}=\frac{36L}{114}=\frac{6L}{19}.\qedhere \]
+Let $P$ be a shortest polygon of $K$. A polygon of length at most $6$ is unknotted, so $L>6$. \Cref{lem:tstar}, multiplied by $72$, and \cref{lem:words} give
+\[ 72\,\alpha(K)\le 12\,T^*+12(L-C)+3h^*\le 25L-5C+12L-12C=37L-17C .\]
+This bound is good if there are many corners. \Cref{thm:main} gives $6\,\alpha(K)\le L+C$, which is good if there are few. We add $17$ times the second bound to the first:
+\[ 174\,\alpha(K)\ \le\ 37L-17C+17L+17C=54L .\]
+So $\alpha(K)\le\frac{54}{174}L=\frac9{29}L$.
 \end{proof}
 
 \section{A stronger conjecture}
@@ -713,7 +762,7 @@ least value of $L-4\alpha$ & 4&6&6&8&8&8&10&10&12\\ \bottomrule
 \caption{The least known value of $L-4\alpha$ for each arc index. The value $4$ occurs only at the trefoil.}\label{tab:data}
 \end{table}
 
-\Cref{thm:main} gives the slope $4$ of the conjecture for polygons with few corners. In general \cref{thm:better} gives the slope $\frac{19}6$.
+\Cref{thm:main} gives the slope $4$ of the conjecture for polygons with few corners. In general \cref{thm:better} gives the slope $\frac{29}9$.
 
 \section*{Acknowledgements}
 We thank Professor K.~V.~Srikanth. The diagrams were made with Claude (Anthropic).

@@ -297,13 +297,12 @@ Proved in Section 8 of `arc_index_bound.tex` (not yet reviewed by anyone else): 
 
 **Where it can be improved.** The measured load of a straight step was at most 0.7, not 1. If straight steps cost nothing, the word computation alone would allow 60/17 = 3.529 (window of 5 edges). So this method as it stands does not reach slope 4.
 
-## 16. DRAFT, not proved in full: slope 29/9 = 3.222
+## 16. Slope 29/9 = 3.222
 
-Idea: in Section 15 the side to which a vertex w is shifted over a straight step s is a free choice. Use it to lower the charge.
-- The two steps at w go to opposite sides of s: only one of them crosses s. Choose the cheaper one. If straight steps in the same direction pass both below and above w, the two charges add up to at most 1/2 for either choice.
-- One-sided vertex: as before, charge at most 1/4.
-- Both steps at w are parallel to s: give the shift of w a random sign. Each step crosses s with probability at most 1/2, so the mean charge is at most 1/4.
-- Exception ("hook"): P runs c, a, a, -c with s passing under the middle vertex. Then both steps cost 1/2, and the charge is 1/2 instead of 1/4.
-So the mean charge would be 1/2 per straight step and view, plus 1/4 per hook, instead of 1. The word computation (5-edge words) then gives a <= (9/29) L, with weight 12/29 on this bound and 17/29 on 6a <= L + C.
-Missing: a full case analysis (vertical columns, both-sided neighbours, all choices of shifts made at the same time), and a numerical test.
-Without any charge for straight steps, the word computation alone gives 60/17 = 3.529. So slope 4 needs a different idea, not a better charge.
+Written out in full in Section 8 of `arc_index_bound.tex`, in place of 19/6 (not yet reviewed by anyone else).
+Compared with Section 15, the side to which a vertex is shifted over a straight step is now chosen well. A column of vertices is next to at most two parallel straight steps, one below and one above, so the choices do not disturb each other.
+- Mean number of wrong orders per halved polygon and view: at most N/2 + h/4 (N straight steps, h hooks c,a,a,-c), instead of N.
+- Word computation: 12T* + 5C + 3h* <= 25L (`check_words.py`). Hence 72a <= 37L - 17C, and with 6a <= L + C: 29a <= 9L.
+- `check_order.py` uses exactly the shift rule of the paper. It passes on the 249 stored polygons and on 150 dense random polygons in boxes of side 3 to 5.
+
+Without any charge for straight steps, the word computation alone gives 60/17 = 3.529 (5-edge words). So slope 4 needs a different idea, not a better charge.
