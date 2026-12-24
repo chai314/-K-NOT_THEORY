@@ -1,5 +1,5 @@
-/- The published theorems used by the topological step, as statements about general closed curves.
-`DynnikovPrasolov` enters the final theorem as a hypothesis, never as `axiom`; `IsotopyExtension` and `LinkingInvariance` are proved in other files. References and remarks are in README.md.
+/- General closed curves, and the statements about them that the topological step uses.
+The other published theorems are in IsotopyThm.lean, Contact.lean and Defs.lean. They enter the final theorem as hypotheses, never as `axiom`; `IsotopyExtension` and `LinkingInvariance` below are proved in other files. References and remarks are in README.md.
 
 A curve may *rest*: its parametrisation may be constant on some intervals. This is only a convention for the parameter. -/
 import Ropelength.Defs
@@ -70,14 +70,6 @@ def IsLegendrian (e1 e2 v : E3) (s : ℝ) (g : ℝ → E3) : Prop :=
 /-- the contact framing number of a Legendrian link: total linking number with its push-off along the contact normal -/
 noncomputable def contactFraming (e1 e2 v : E3) (s : ℝ) {n : ℕ} (P : Fin n → ℝ) (g : Fin n → ℝ → E3) (ε : ℝ) : ℝ :=
   ∑ i, ∑ j, gauss (P i) (P j) (g i) (fun x => g j x + ε • normalAt e1 e2 s ⟪g j x, v⟫)
-
-/-- **Dynnikov–Prasolov**: `TB(K) + TB(mK) = -α(K)`. Here `TB(K)` is at least the contact framing of a Legendrian
-representative in the positive structure, and `TB(mK)` at least minus that of one in the negative structure. -/
-def DynnikovPrasolov : Prop :=
-  ∀ (n : ℕ) (P : Fin n → ℝ) (gR gL : Fin n → ℝ → E3) (L : Link) (e1 e2 v : E3), Frame e1 e2 v → (∀ i, 0 < P i) →
-    HasType L P gR → HasType L P gL → (∀ i, PieceReg (P i) (gR i)) → (∀ i, PieceReg (P i) (gL i)) →
-    (∀ i, IsLegendrian e1 e2 v 1 (gR i)) → (∀ i, IsLegendrian e1 e2 v (-1) (gL i)) →
-    ∀ᶠ ε in 𝓝[>] (0:ℝ), (L.arcIndex : ℝ) ≤ contactFraming e1 e2 v 1 P gR ε - contactFraming e1 e2 v (-1) P gL ε
 
 /-! ### Coordinates in a frame -/
 

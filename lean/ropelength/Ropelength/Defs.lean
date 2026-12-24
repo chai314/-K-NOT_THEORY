@@ -3,7 +3,7 @@
 so a wrong statement here cannot make Lean inconsistent. -/
 import Ropelength.Reduce
 open Real Set MeasureTheory
-open scoped RealInnerProductSpace
+open scoped RealInnerProductSpace ContDiff
 
 namespace Ropelength
 
@@ -241,13 +241,13 @@ Links have at least one component; for the empty link the inequality is false. -
 def MortonBeltrami : Prop :=
   ∀ L : Link, 0 < L.n → L.Alternating → ¬L.Split → L.crossingNumber + 2 ≤ L.arcIndex
 
-/-- The topological step, proved in Final.lean (`topological_step`) from published theorems: for every C² thick link, `TwistBound` at its arc index. -/
+/-- The topological step, proved in Final.lean (`topological_step`) from published theorems: for every smooth thick link, `TwistBound` at its arc index. -/
 def TopologicalStep : Prop :=
-  ∀ n (K : ThickLink E3 (Fin n)), (∀ i, ContDiff ℝ 1 (K.T i)) → K.TwistBound (K.toLink.arcIndex)
+  ∀ n (K : ThickLink E3 (Fin n)), (∀ i, ContDiff ℝ ∞ (K.T i)) → K.TwistBound (K.toLink.arcIndex)
 
-/-- **The link lemma**, for C² links, from the published bound and the topological step. -/
+/-- **The link lemma**, for smooth links, from the published bound and the topological step. -/
 theorem link_lemma (mb : MortonBeltrami) (top : TopologicalStep) (n : ℕ) (K : ThickLink E3 (Fin n))
-    (hC : ∀ i, ContDiff ℝ 1 (K.T i)) (hn : 0 < n) (alt : K.toLink.Alternating) (ns : ¬K.toLink.Split) :
+    (hC : ∀ i, ContDiff ℝ ∞ (K.T i)) (hn : 0 < n) (alt : K.toLink.Alternating) (ns : ¬K.toLink.Split) :
     2.7 * ((K.toLink.crossingNumber : ℝ) + 2) ≤ K.length :=
-  K.alternating_le_length_of_twistBound hC _ _ (by exact_mod_cast mb _ hn alt ns) (top n K hC)
+  K.alternating_le_length_of_twistBound (fun i => (hC i).of_le (by exact_mod_cast le_top)) _ _ (by exact_mod_cast mb _ hn alt ns) (top n K hC)
 end Ropelength

@@ -5,7 +5,7 @@ Lean 4.25.0 with Mathlib v4.25.0. Build with `lake build`; it also prints the ax
 ## The theorem
 `ropelength_ge_of_alternating` in `Smooth.lean`: for every non-split alternating link type L, R(L) >= 2.7 (Cr(L) + 2).
 `ropelength_alternating_thick` is the same statement for one link of thickness at least 1. The links are those of the paper: the unit tangent need not be differentiable.
-`ropelength_alternating_link` in `Final.lean` is the case of C^2 links, from which the general case follows by smoothing.
+`ropelength_alternating_link` in `Final.lean` is the case of smooth links, from which the general case follows by smoothing.
 
 **No step of our own paper is assumed.** The theorem has three hypotheses, stated as `Prop` and listed below. Nothing is declared as an `axiom`.
 The invariance of the linking number and the change of framing used to be hypotheses too. They are now proved.
@@ -13,16 +13,17 @@ The invariance of the linking number and the change of framing used to be hypoth
 ## The hypotheses
 | Lean | Content | Reference | How close is the wording? |
 |---|---|---|---|
-| `IsotopyExtensionThm` (`IsotopyThm.lean`) | a locally flat isotopy of a compact manifold X in R^3 is covered by an ambient isotopy | S. Friedl, M. Nagel, P. Orson, M. Powell, arXiv:1910.07372, Definition 2.19 and Theorem 2.20, from R. D. Edwards, R. C. Kirby, Ann. of Math. 93 (1971), Corollary 1.4 | The quoted theorem, for X of dimension 1 without boundary and M = R^3. The quotation is in the file. |
-| `DynnikovPrasolov` (`Published.lean`) | TB(K) + TB(mK) = -(arc index), used as an inequality for Legendrian representatives | I. Dynnikov, M. Prasolov, *Bypasses for rectangular diagrams*, arXiv:1206.0898, equation (2) and Corollary 3 | **Our wording.** We changed coordinates, we use the maximality of TB, we measure the framing by the Gauss integral, and we allow corners, cusps and rests. These steps are not proved in Lean. |
+| `IsotopyExtensionThm` (`IsotopyThm.lean`) | a locally flat isotopy of a compact manifold X in R^3 is covered by an ambient isotopy | R. D. Edwards, R. C. Kirby, *Deformations of spaces of imbeddings*, Ann. of Math. (2) 93 (1971), 63-88, Corollary 1.4 | The quoted theorem, for X of dimension 1 without boundary and M = R^3. The quotation is in the file. |
+| `DynnikovPrasolovThm` (`Contact.lean`) | the largest tb of Legendrian links of type L and of type mL exist, and their sum is -(arc index of L) | I. Dynnikov, M. Prasolov, *Bypasses for rectangular diagrams. Proof of Jones' conjecture and related questions*, arXiv:1206.0898, Corollary 3 with equation (2) | Their contact form x dy + dz, their piecewise smooth Legendrian links (Section 2.1), their tb (Section 2.3). It joins two statements and identifies rectangular diagrams with arc presentations (Section 4.1); see below. |
 | `MortonBeltrami` (`Defs.lean`) | arc index >= crossing number + 2 for non-split alternating links | H. R. Morton, E. Beltrami, Math. Proc. Cambridge Philos. Soc. 123 (1998), 41-48; P. R. Cromwell, Banach Center Publ. 42 (1998), 57-64; M. B. Thistlethwaite, Topology 27 (1988), 311-318 | Combines three papers. Known to us only as quoted in arXiv:1704.01787, Section 2. |
 
-We read the isotopy extension theorem in arXiv:1910.07372, not in the paper of Edwards and Kirby.
-Definition 2.19 there asks for a compact M, while Theorem 2.20 says "a manifold M". We use M = R^3, which is not compact. For a compact X this is the usual reading, but it should be checked in Corollary 1.4 of Edwards and Kirby.
+The isotopy extension theorem was compared with the paper of Edwards and Kirby (page 64, and Section 2 for the conventions). Manifolds there are metric and otherwise arbitrary, so M = R^3 is allowed. They define local flatness with cubes, we use discs.
+
+For Dynnikov and Prasolov the quotations are at the top of `Contact.lean`. Equation (2) says -c(R) = tb(L_R) + tb(L_{R^y}), where R^y represents the mirror image. Corollary 3 says that tb(L_R) is the largest possible if R is the simplest diagram of its type. If R is simplest for L, then R^y is simplest for mL, so the two largest numbers add up to -c(R), and the least c(R) is the arc index. This short deduction is not in Lean, because rectangular diagrams are not defined there. The linking number is the Gauss integral.
 
 **Limits**
 - `ThickLink` asks for (T1) and, in place of (T2), that a chord normal to the link at both ends has length at least 2. `normal_of_discs` proves that (T2) gives this, so no link of the paper is left out.
-- If a hypothesis were stated wrongly, the theorem could be empty. No human expert has compared them with the sources. An AI reviewer found no counterexample to earlier versions; `IsotopyExtensionThm` in its present form was not part of that review. The sign in `DynnikovPrasolov` was tested numerically (circle, a non-planar curve, a square, one unknot with a cusp). The Hopf link, knotted examples and rests were not tested.
+- If a hypothesis were stated wrongly, the theorem could be empty. No human expert has compared them with the sources. An AI reviewer found no counterexample to earlier versions; `IsotopyExtensionThm` in its present form was not part of that review. `DynnikovPrasolovThm` in its present form was not part of it either. Its sign conventions were tested numerically with `check_tb.py` (unknot -1 and -1, trefoil 1 and -6, Hopf link 0 and -4; the sums are minus the arc indices 2, 5, 4).
 - The definitions (link type, arc index, crossing number, alternating, split) are in `Defs.lean` and have not been reviewed by a human expert. Two early drafts had errors that made a hypothesis false; `not_isArcPresentation_one` and the condition `0 < L.n` fixed them. `Examples.lean` checks the round circle only.
 - The Lean proof uses smooth lifts, not the polygon of the paper (Lemmas 4.1 to 4.4). It is a different proof of Theorem 1.3.
 
@@ -35,6 +36,16 @@ The proof needs `IsotopyExtension`: the link type does not change along a `Regul
 | `InverseCont.lean` | the inverses of an ambient isotopy depend continuously on the time |
 | `Collapse.lean` | the last curve, without its rests, is a component of a link |
 | `IsotopyDerive.lean` | [0,1] is covered by short intervals on which the family is locally flat; the ambient isotopies are composed |
+
+## From the theorem of Dynnikov and Prasolov to the lifts
+`arcIndex_le_framing`: for two curves of type L, Legendrian in the two contact structures of a frame, the arc index is at most the difference of the contact framing numbers.
+| File | Step |
+|---|---|
+| `LinIso.lean` | the change of coordinates is isotopic to the identity, up to a reflection for one of the two structures |
+| `Contact.lean` | the change of coordinates carries the contact form to x dy + dz and the push along the contact normal to the shift along e_z; mirror images |
+| `GaussMap.lean` | the Gauss integral under change of parameter, isotopy and reflection |
+| `Legend.lean` | the rests are removed, the result is a Legendrian link in the standard structure, its tb is the framing number up to sign |
+| `SmoothCells.lean` | the lifts are smooth on every cell and disjoint from their small pushes |
 
 ## The change of framing
 `Cells.frame_gauss`: if the contact normal makes N half-turns against the horizontal normal, the two linking numbers differ by N/2. No hypothesis is used.
@@ -57,10 +68,10 @@ The proof needs `IsotopyExtension`: the link type does not change along a `Regul
 | `Triple.lean` | for almost every direction no three points of the link lie on one line of sight |
 | `Concrete.lean` | this data for a thick link |
 | `Straighten.lean` | the straightening of the short arcs is a regular family |
-| `Final.lean` | `topological_step` and the theorem for C^2 links |
+| `Final.lean` | `topological_step` and the theorem for smooth links |
 | `LinkEquiv.lean` | isotopy is an equivalence relation; crossing number, alternating and split respect it |
 | `Robust.lean` | curves C^1-close to a thick link are embedded, have its link type, and have no short normal chord |
-| `Smooth.lean` | every thick link is a limit of C^2 thick links of the same type; the final theorems |
+| `Smooth.lean` | every thick link is a limit of smooth thick links of the same type; the final theorems |
 
 ## Proved
 | Paper | Lean | Content |

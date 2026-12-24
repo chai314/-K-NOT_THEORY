@@ -37,6 +37,8 @@ import Ropelength.IsotopyDerive
 import Ropelength.Zig
 import Ropelength.Track
 import Ropelength.Assemble
+import Ropelength.Legend
+import Ropelength.SmoothCells
 import Ropelength.Concrete
 import Ropelength.Straighten
 import Ropelength.Triple
@@ -82,3 +84,5 @@ import Ropelength.Smooth
 #print axioms Ropelength.ThickLink.smooth_approx
 #print axioms Ropelength.ropelength_alternating_thick
 #print axioms Ropelength.ropelength_ge_of_alternating
+#print axioms Ropelength.exists_legendrian
+#print axioms Ropelength.arcIndex_le_framing

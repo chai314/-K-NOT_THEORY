@@ -474,13 +474,13 @@ lemma gam_per {g : ℝ → E3} {P : ℝ} (hP : 0 < P) (hper : Function.Periodic 
   rfl
 
 /-- one output piece: `γ` is `g` shifted by `d` on `[a,b]`, and the shifted piece is regular -/
-def GoodPiece (g γ : ℝ → E3) (a b : ℝ) : Prop :=
-  ∃ d : ℝ, (∀ s ∈ Icc a b, γ s = g (s + d)) ∧ ContDiffOn ℝ 1 g (Icc (a + d) (b + d)) ∧
+def GoodPiece (Q : ℝ → ℝ → Prop) (g γ : ℝ → E3) (a b : ℝ) : Prop :=
+  ∃ d : ℝ, Q (a + d) (b + d) ∧ (∀ s ∈ Icc a b, γ s = g (s + d)) ∧ ContDiffOn ℝ 1 g (Icc (a + d) (b + d)) ∧
     ∀ t ∈ Icc (a + d) (b + d), derivWithin g (Icc (a + d) (b + d)) t ≠ 0
 
-lemma good_piece_gamma {g γ : ℝ → E3} {a b : ℝ} (hG : GoodPiece g γ a b) :
+lemma good_piece_gamma {Q : ℝ → ℝ → Prop} {g γ : ℝ → E3} {a b : ℝ} (hG : GoodPiece Q g γ a b) :
     ContDiffOn ℝ 1 γ (Icc a b) ∧ ∀ t ∈ Icc a b, derivWithin γ (Icc a b) t ≠ 0 := by
-  obtain ⟨d, hγd, hC, hder⟩ := hG
+  obtain ⟨d, -, hγd, hC, hder⟩ := hG
   have hmaps : MapsTo (fun s => s + d) (Icc a b) (Icc (a + d) (b + d)) :=
     fun s hs => ⟨by linarith [hs.1], by linarith [hs.2]⟩
   have hf : ContDiffOn ℝ 1 (fun s : ℝ => s + d) (Icc a b) :=
@@ -501,10 +501,13 @@ lemma good_piece_gamma {g γ : ℝ → E3} {a b : ℝ} (hG : GoodPiece g γ a b)
   rw [h1, derivWithin_comp_add_const, hset]
   exact hder (t + d) (hmaps ht)
 
+lemma rest_deriv {g : ℝ → E3} {a b : ℝ} (ab : a ≤ b) (r : ∀ w ∈ Icc a b, g w = g a) : derivWithin g (Icc a b) a = 0 := by
+  rw [derivWithin_congr (f := fun _ => g a) r rfl]; simp
+
 /-- the induction over the pieces, building the output partition -/
-lemma collapse_ind (g γ : ℝ → E3) (hγ : ∀ x, γ (tauF g x) = g x) {K : ℕ} {B : ℕ → ℝ}
-    (hD : PieceData g K B) : ∀ j ≤ K, ∃ k' : ℕ, ∃ c : ℕ → ℝ, c 0 = tauF g (B 0) ∧
-      c k' = tauF g (B j) ∧ (∀ i < k', c i < c (i+1)) ∧ (∀ i < k', GoodPiece g γ (c i) (c (i+1))) := by
+lemma collapse_ind (Q : ℝ → ℝ → Prop) (g γ : ℝ → E3) (hγ : ∀ x, γ (tauF g x) = g x) {K : ℕ} {B : ℕ → ℝ}
+    (hD : PieceData g K B) (hQ : ∀ j < K, (∀ w ∈ Icc (B j) (B (j+1)), g w = g (B j)) ∨ Q (B j) (B (j+1))) : ∀ j ≤ K, ∃ k' : ℕ, ∃ c : ℕ → ℝ, c 0 = tauF g (B 0) ∧
+      c k' = tauF g (B j) ∧ (∀ i < k', c i < c (i+1)) ∧ (∀ i < k', GoodPiece Q g γ (c i) (c (i+1))) := by
   intro j
   induction j with
   | zero =>
@@ -546,7 +549,7 @@ lemma collapse_ind (g γ : ℝ → E3) (hγ : ∀ x, γ (tauF g x) = g x) {K : �
           exact hgood i hik
         · have hik' : i = k' := by omega
           rw [hik', hc'lo k' le_rfl, hc'k1, hck]
-          refine ⟨d, fun s hs => ?_, ?_, ?_⟩
+          refine ⟨d, by rw [hA, hB]; exact (hQ j hjK).resolve_left fun r => hder (B j) ⟨le_rfl, (hD.1 j hjK).le⟩ (rest_deriv (hD.1 j hjK).le r), fun s hs => ?_, ?_, ?_⟩
           · have hle1 : B j ≤ s + d := by linarith [hs.1]
             have hle2 : s + d ≤ B (j+1) := by linarith [hs.2]
             have hsd : tauF g (s + d) = s := by
@@ -563,14 +566,19 @@ lemma collapse_ind (g γ : ℝ → E3) (hγ : ∀ x, γ (tauF g x) = g x) {K : �
 
 
 /-- A closed curve that rests on some pieces and is regular on the others is a regular closed curve run through with rests. -/
-theorem exists_collapse {P : ℝ} (P0 : 0 < P) (g : ℝ → E3) (cg : Continuous g) (per : Function.Periodic g P) (reg : PieceReg P g) (nc : ∃ x, g x ≠ g 0) :
+theorem exists_collapse_with (Q : ℝ → ℝ → Prop) {P : ℝ} (P0 : 0 < P) (g : ℝ → E3) (cg : Continuous g) (per : Function.Periodic g P) 
+    (reg : ∃ k : ℕ, ∃ b : Fin (k+1) → ℝ, StrictMono b ∧ b (Fin.last k) = b 0 + P ∧ ∀ j : Fin k, (∀ x ∈ Icc (b j.castSucc) (b j.succ), g x = g (b j.castSucc)) ∨
+      (ContDiffOn ℝ 1 g (Icc (b j.castSucc) (b j.succ)) ∧ ∀ x ∈ Icc (b j.castSucc) (b j.succ), derivWithin g (Icc (b j.castSucc) (b j.succ)) x ≠ 0) ∧
+        Q (b j.castSucc) (b j.succ)) (nc : ∃ x, g x ≠ g 0) :
     ∃ (γ : ℝ → E3) (ℓ : ℝ) (τ : ℝ → ℝ), 0 < ℓ ∧ Continuous γ ∧ Function.Periodic γ ℓ ∧
       (∃ k : ℕ, ∃ b : Fin (k+1) → ℝ, StrictMono b ∧ b (Fin.last k) = b 0 + ℓ ∧
-        ∀ j : Fin k, ContDiffOn ℝ 1 γ (Icc (b j.castSucc) (b j.succ)) ∧
+        ∀ j : Fin k, (ContDiffOn ℝ 1 γ (Icc (b j.castSucc) (b j.succ)) ∧
           ∀ t ∈ Icc (b j.castSucc) (b j.succ), derivWithin γ (Icc (b j.castSucc) (b j.succ)) t ≠ 0) ∧
+          ∃ d, Q (b j.castSucc + d) (b j.succ + d) ∧ ∀ s ∈ Icc (b j.castSucc) (b j.succ), γ s = g (s + d)) ∧
       Continuous τ ∧ Monotone τ ∧ (∀ x, τ (x + P) = τ x + ℓ) ∧ (∀ x, g x = γ (τ x)) ∧
       ∀ x y, x ≤ y → (∀ w ∈ Icc x y, g w = g x) → τ x = τ y := by
-  obtain ⟨K, bF, hmono, hbK, hpc⟩ := reg
+  obtain ⟨K, bF, hmono, hbK, hpc'⟩ := reg
+  have hpc := fun j => (hpc' j).imp id And.left
   obtain ⟨B, hB⟩ : ∃ B : ℕ → ℝ, ∀ j (hj : j ≤ K), B j = bF ⟨j, by omega⟩ :=
     ⟨fun j => bF ⟨min j K, by omega⟩, fun j hj => congrArg bF (Fin.ext (Nat.min_eq_left hj))⟩
   have hD : PieceData g K B := by
@@ -581,6 +589,11 @@ theorem exists_collapse {P : ℝ} (P0 : 0 < P) (g : ℝ → E3) (cg : Continuous
       have e2 : B (j+1) = bF (Fin.succ ⟨j, hj⟩) := hB (j+1) (by omega)
       rw [e1, e2]
       exact hpc ⟨j, hj⟩
+  have hQ : ∀ j < K, (∀ w ∈ Icc (B j) (B (j+1)), g w = g (B j)) ∨ Q (B j) (B (j+1)) := fun j hj => by
+    have e1 : B j = bF (Fin.castSucc ⟨j, hj⟩) := hB j (by omega)
+    have e2 : B (j+1) = bF (Fin.succ ⟨j, hj⟩) := hB (j+1) (by omega)
+    rw [e1, e2]
+    exact (hpc' ⟨j, hj⟩).imp id And.right
   have hBK : B K = B 0 + P := by
     rw [hB K le_rfl, hB 0 (Nat.zero_le _)]
     exact hbK
@@ -602,7 +615,7 @@ theorem exists_collapse {P : ℝ} (P0 : 0 < P) (g : ℝ → E3) (cg : Continuous
     intro s
     rw [hγdef]
     exact gam_per P0 per hD hBK cg hsurj s
-  obtain ⟨k', c, hc0, hck, hcinc, hgood⟩ := collapse_ind g γ hγ hD K le_rfl
+  obtain ⟨k', c, hc0, hck, hcinc, hgood⟩ := collapse_ind Q g γ hγ hD hQ K le_rfl
   refine ⟨γ, ellF g P, tauF g, hℓ, hγcont, hγper, ⟨k', fun i => c i, ?_, ?_, ?_⟩,
     tauF_continuous g, tauF_monotone g, fun x => tauF_add_period' per x,
     fun x => (hγ x).symm, fun x y hxy h => tauF_eq_of_const g hxy h⟩
@@ -610,6 +623,19 @@ theorem exists_collapse {P : ℝ} (P0 : 0 < P) (g : ℝ → E3) (cg : Continuous
   · show c k' = c 0 + ellF g P
     rw [hck, hc0, hBK, tauF_add_period' per]
   · intro j
-    exact good_piece_gamma (hgood j j.isLt)
+    refine ⟨good_piece_gamma (hgood j j.isLt), ?_⟩
+    obtain ⟨d, q, e, -⟩ := hgood j j.isLt
+    exact ⟨d, q, e⟩
+
+theorem exists_collapse {P : ℝ} (P0 : 0 < P) (g : ℝ → E3) (cg : Continuous g) (per : Function.Periodic g P) (reg : PieceReg P g) (nc : ∃ x, g x ≠ g 0) :
+    ∃ (γ : ℝ → E3) (ℓ : ℝ) (τ : ℝ → ℝ), 0 < ℓ ∧ Continuous γ ∧ Function.Periodic γ ℓ ∧
+      (∃ k : ℕ, ∃ b : Fin (k+1) → ℝ, StrictMono b ∧ b (Fin.last k) = b 0 + ℓ ∧
+        ∀ j : Fin k, ContDiffOn ℝ 1 γ (Icc (b j.castSucc) (b j.succ)) ∧
+          ∀ t ∈ Icc (b j.castSucc) (b j.succ), derivWithin γ (Icc (b j.castSucc) (b j.succ)) t ≠ 0) ∧
+      Continuous τ ∧ Monotone τ ∧ (∀ x, τ (x + P) = τ x + ℓ) ∧ (∀ x, g x = γ (τ x)) ∧
+      ∀ x y, x ≤ y → (∀ w ∈ Icc x y, g w = g x) → τ x = τ y := by
+  obtain ⟨k, b, m, l, h⟩ := reg
+  obtain ⟨γ, ℓ, τ, a1, a2, a3, ⟨k', b', m', l', h'⟩, r⟩ := exists_collapse_with (fun _ _ => True) P0 g cg per ⟨k, b, m, l, fun j => (h j).imp id fun q => ⟨q, trivial⟩⟩ nc
+  exact ⟨γ, ℓ, τ, a1, a2, a3, ⟨k', b', m', l', fun j => (h' j).1⟩, r⟩
 
 end Ropelength

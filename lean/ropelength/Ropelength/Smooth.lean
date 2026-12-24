@@ -1,9 +1,10 @@
-/- Every thick link is a limit of C² thick links of the same type: average over a short window, parametrise by arc length, scale a little.
-So the link lemma holds for all links of thickness at least 1, not only for C² links. -/
+/- Every thick link is a limit of smooth thick links of the same type: average over a short window with a smooth weight, parametrise by arc length, scale a little.
+So the link lemma holds for all links of thickness at least 1, not only for smooth links. -/
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 import Ropelength.Robust
 import Ropelength.Final
 open Real Set MeasureTheory Filter
-open scoped RealInnerProductSpace Topology
+open scoped RealInnerProductSpace Topology ContDiff
 
 namespace Ropelength
 
@@ -138,43 +139,52 @@ theorem lipschitz_γ (i) : LipschitzWith 1 (K.γ i) :=
   lipschitzWith_of_nnnorm_deriv_le (fun s => (K.hasDeriv i s).differentiableAt) fun s => by
     rw [(K.hasDeriv i s).deriv, ← NNReal.coe_le_coe, coe_nnnorm, K.unit]; simp
 
-/-- the averaged link -/
-theorem averaged {δ : ℝ} (δ0 : 0 < δ) : ∃ g V, K.Close δ g V ∧ (∀ i, ContDiff ℝ 1 (V i)) ∧ (∀ i s, ‖V i s‖ ≤ 1) ∧ ∀ i, LipschitzWith 1 (V i) := by
-  let V : Fin n → ℝ → E3 := fun i s => δ⁻¹ • (K.γ i (s + δ) - K.γ i s)
-  have dV : ∀ i s, HasDerivAt (V i) (δ⁻¹ • (K.T i (s + δ) - K.T i s)) s := fun i s =>
-    (((K.hasDeriv i (s + δ)).comp_add_const s δ).fun_sub (K.hasDeriv i s)).fun_const_smul δ⁻¹
-  have small : ∀ f : ℝ → E3, LipschitzWith 1 f → ∀ s, ‖δ⁻¹ • (f (s + δ) - f s)‖ ≤ 1 := fun f hf s => by
-    have := hf.dist_le_mul (s + δ) s
-    rw [NNReal.coe_one, one_mul, dist_eq_norm, Real.dist_eq, add_sub_cancel_left, abs_of_pos δ0] at this
-    rw [norm_smul, norm_inv, Real.norm_eq_abs, abs_of_pos δ0, inv_mul_le_iff₀ δ0, mul_one]; exact this
-  have cV : ∀ i, Continuous (V i) := fun i => continuous_iff_continuousAt.2 fun s => (dV i s).continuousAt
-  refine ⟨fun i s => δ⁻¹ • ∫ u in s..s+δ, K.γ i u, V, ⟨fun i s => ?_, cV, fun i s => ?_, fun i s => avg_close _ (K.lipschitz_γ i) δ0 s, fun i s => ?_⟩,
-    fun i => ?_, fun i s => small _ (K.lipschitz_γ i) s, fun i => ?_⟩
-  · have F : ∀ s, HasDerivAt (fun s => ∫ u in (0:ℝ)..s, K.γ i u) (K.γ i s) s := fun s => ((K.γ_cont i).integral_hasStrictDerivAt 0 s).hasDerivAt
-    have e : (fun s => ∫ u in s..s+δ, K.γ i u) = fun s => (∫ u in (0:ℝ)..s+δ, K.γ i u) - ∫ u in (0:ℝ)..s, K.γ i u := by
-      funext s
-      rw [intervalIntegral.integral_interval_sub_left ((K.γ_cont i).intervalIntegrable _ _) ((K.γ_cont i).intervalIntegrable _ _)]
-    have h : HasDerivAt (fun s => ∫ u in s..s+δ, K.γ i u) (K.γ i (s+δ) - K.γ i s) s := by
-      rw [e]; exact ((F (s+δ)).comp_add_const s δ).sub (F s)
-    exact h.const_smul δ⁻¹
-  · have := intervalIntegral.integral_comp_add_right (a := s) (b := s+δ) (fun u => K.γ i u) (K.ℓ i)
-    simp only [K.periodic i _] at this
-    change δ⁻¹ • (∫ u in s + K.ℓ i..s + K.ℓ i + δ, K.γ i u) = _
-    rw [this, show s + K.ℓ i + δ = s + δ + K.ℓ i by ring]
-  · have e : K.γ i (s + δ) - K.γ i s = ∫ u in s..s+δ, K.T i u :=
-      (intervalIntegral.integral_eq_sub_of_hasDerivAt (fun u _ => K.hasDeriv i u) ((K.cont i).intervalIntegrable _ _)).symm
-    simp only [V, e]; exact avg_close _ (K.lipschitz_T i) δ0 s
-  · rw [contDiff_one_iff_deriv]
-    have d : deriv (V i) = fun s => δ⁻¹ • (K.T i (s + δ) - K.T i s) := funext fun s => (dV i s).deriv
-    refine ⟨fun s => (dV i s).differentiableAt, ?_⟩
-    rw [d]
-    exact (((K.cont i).comp (continuous_id.add continuous_const)).sub (K.cont i)).const_smul _
-  · exact lipschitzWith_of_nnnorm_deriv_le (fun s => (dV i s).differentiableAt) fun s => by
-      rw [(dV i s).deriv, ← NNReal.coe_le_coe, coe_nnnorm]; exact small _ (K.lipschitz_T i) s
+/-- the link averaged with a smooth weight -/
+theorem averaged {δ : ℝ} (δ0 : 0 < δ) : ∃ g V, K.Close δ g V ∧ (∀ i, ContDiff ℝ ∞ (V i)) ∧ (∀ i s, ‖V i s‖ ≤ 1) ∧ ∀ i, LipschitzWith 1 (V i) := by
+  let φ : ContDiffBump (0:ℝ) := ⟨δ/2, δ, by linarith, by linarith⟩
+  let ρ : ℝ → ℝ := φ.normed volume
+  have cρ : Continuous ρ := φ.continuous_normed
+  have ρ0 : ∀ t, 0 ≤ ρ t := φ.nonneg_normed
+  have ρ1 : ∫ t, ρ t = 1 := φ.integral_normed
+  have ρc : HasCompactSupport ρ := φ.hasCompactSupport_normed
+  have iρ : Integrable ρ := cρ.integrable_of_hasCompactSupport ρc
+  have int : ∀ f : ℝ → E3, Continuous f → Integrable fun t => ρ t • f t := fun f cf => (cρ.smul cf).integrable_of_hasCompactSupport ρc.smul_right
+  have bd : ∀ f : ℝ → E3, ∀ C : ℝ, Continuous f → (∀ t, ‖f t‖ ≤ C) → ‖∫ t, ρ t • f t‖ ≤ C := fun f C cf h => by
+    refine (norm_integral_le_of_norm_le (iρ.mul_const C) (Eventually.of_forall fun t => ?_)).trans_eq ?_
+    · rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (ρ0 t)]; exact mul_le_mul_of_nonneg_left (h t) (ρ0 t)
+    · rw [integral_mul_const, ρ1, one_mul]
+  let av : (ℝ → E3) → ℝ → E3 := fun f s => ∫ t, ρ t • f (s - t)
+  have sh : ∀ (f : ℝ → E3), Continuous f → ∀ s, Continuous fun t => f (s - t) := fun f cf s => cf.comp (by fun_prop)
+  have sm : ∀ f : ℝ → E3, Continuous f → ContDiff ℝ ∞ (av f) := fun f cf =>
+    ρc.contDiff_convolution_left (ContinuousLinearMap.lsmul ℝ ℝ) φ.contDiff_normed cf.locallyIntegrable
+  have close : ∀ f : ℝ → E3, LipschitzWith 1 f → ∀ s, ‖av f s - f s‖ ≤ δ := fun f hf s => by
+    have := φ.dist_normed_convolution_le (μ := volume) (g := f) (x₀ := s) (ε := δ) hf.continuous.aestronglyMeasurable fun x hx => by
+      have a := hf.dist_le_mul x s
+      rw [NNReal.coe_one, one_mul] at a
+      exact a.trans (Metric.mem_ball.1 hx).le
+    rw [dist_eq_norm] at this; exact this
+  have cT := K.cont
+  have uT : ∀ i t, ‖K.T i t‖ ≤ 1 := fun i t => (K.unit i t).le
+  refine ⟨fun i => av (K.γ i), fun i => av (K.T i), ⟨fun i s => ?_, fun i => (sm _ (cT i)).continuous, fun i s => ?_, fun i s => close _ (K.lipschitz_γ i) s,
+    fun i s => close _ (K.lipschitz_T i) s⟩, fun i => sm _ (cT i), fun i s => bd _ 1 (sh _ (cT i) s) fun t => uT i _, fun i => LipschitzWith.of_dist_le_mul fun x y => ?_⟩
+  · refine (hasDerivAt_integral_of_dominated_loc_of_deriv_le (F := fun s t => ρ t • K.γ i (s - t)) (F' := fun s t => ρ t • K.T i (s - t)) (bound := ρ)
+      (ε_pos := one_pos) (Eventually.of_forall fun x => (int _ (sh _ (K.γ_cont i) x)).aestronglyMeasurable) (int _ (sh _ (K.γ_cont i) s))
+      (int _ (sh _ (cT i) s)).aestronglyMeasurable (Eventually.of_forall fun t x _ => ?_) iρ (Eventually.of_forall fun t x _ => ?_)).2
+    · rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (ρ0 t)]; exact mul_le_of_le_one_right (ρ0 t) (uT i _)
+    · exact ((K.hasDeriv i (x - t)).comp_sub_const x t).const_smul (ρ t)
+  · simp only [av]; congr 1; funext t
+    rw [show s + K.ℓ i - t = s - t + K.ℓ i by ring, K.periodic i]
+  · rw [NNReal.coe_one, one_mul, dist_eq_norm]
+    simp only [av]
+    rw [← integral_sub (int _ (sh _ (cT i) x)) (int _ (sh _ (cT i) y))]
+    simp only [← smul_sub]
+    refine bd _ _ ((sh _ (cT i) x).sub (sh _ (cT i) y)) fun t => ?_
+    have := (K.lipschitz_T i).dist_le_mul (x - t) (y - t)
+    rwa [NNReal.coe_one, one_mul, dist_sub_right, dist_eq_norm] at this
 
 /-- **Smoothing.** -/
 theorem smooth_approx (IE : IsotopyExtension) {lam : ℝ} (hl : 1 < lam) :
-    ∃ K' : ThickLink E3 (Fin n), (∀ i, ContDiff ℝ 1 (K'.T i)) ∧ K'.length ≤ lam * K.length ∧ K.toLink.Equiv K'.toLink := by
+    ∃ K' : ThickLink E3 (Fin n), (∀ i, ContDiff ℝ ∞ (K'.T i)) ∧ K'.length ≤ lam * K.length ∧ K.toLink.Equiv K'.toLink := by
   have l0 : 0 < lam := by linarith
   have d2 : 2 / lam < 2 := by rw [div_lt_iff₀ l0]; linarith
   have c1 : ∀ᶠ δ in 𝓝[>] (0:ℝ), 1 < lam * (1 - δ)^2 := by
@@ -205,14 +215,20 @@ theorem smooth_approx (IE : IsotopyExtension) {lam : ℝ} (hl : 1 < lam) :
   let N : Fin n → ℝ → E3 := fun i x => ‖V i (r i x)‖⁻¹ • V i (r i x)
   have uN : ∀ i x, ‖N i x‖ = 1 := fun i x => by
     simp only [N]; rw [norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ (norm_ne_zero_iff.2 (ne i _))]
-  have sr : ∀ i, ContDiff ℝ 1 (r i) := fun i => by
-    rw [contDiff_one_iff_deriv]
+  have sr : ∀ i, ContDiff ℝ ∞ (r i) := fun i => by
     have d : deriv (r i) = fun x => (lam * ‖V i (r i x)‖)⁻¹ := funext fun x => (dr i x).deriv
-    refine ⟨fun x => (dr i x).differentiableAt, ?_⟩
-    rw [d]
-    exact (continuous_const.mul ((C.cV i).comp (cr i)).norm).inv₀ fun x => (mul_pos l0 (norm_pos_iff.2 (ne i _))).ne'
-  have sN : ∀ i, ContDiff ℝ 1 (N i) := fun i => by
-    have a : ContDiff ℝ 1 fun x => V i (r i x) := (sV i).comp (sr i)
+    rw [contDiff_infty]
+    intro m
+    induction m with
+    | zero => exact contDiff_zero.2 (cr i)
+    | succ m ih =>
+      rw [Nat.cast_add, Nat.cast_one, contDiff_succ_iff_deriv]
+      refine ⟨fun x => (dr i x).differentiableAt, fun h => absurd h (by exact_mod_cast WithTop.coe_ne_top), ?_⟩
+      rw [d]
+      exact (contDiff_const.mul ((((sV i).of_le (by exact_mod_cast le_top)).comp ih).norm ℝ fun x => ne i _)).inv
+        fun x => (mul_pos l0 (norm_pos_iff.2 (ne i _))).ne'
+  have sN : ∀ i, ContDiff ℝ ∞ (N i) := fun i => by
+    have a : ContDiff ℝ ∞ fun x => V i (r i x) := (sV i).comp (sr i)
     exact ((a.norm ℝ fun x => ne i _).inv fun x => norm_ne_zero_iff.2 (ne i _)).smul a
   have lr : ∀ i x y, |r i x - r i y| ≤ (lam * (1 - δ))⁻¹ * |x - y| := fun i x y => by
     have := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le (f := r i) (f' := fun x => (lam * ‖V i (r i x)‖)⁻¹) (C := (lam * (1 - δ))⁻¹)
@@ -258,7 +274,7 @@ theorem smooth_approx (IE : IsotopyExtension) {lam : ℝ} (hl : 1 < lam) :
       simple := fun i j x y e => by
         have z : g j (r j y) - g i (r i x) = 0 := by rw [smul_right_injective E3 l0.ne' e, sub_self]
         exact chord i j x y (by rw [z, inner_zero_left]) (by rw [z, inner_zero_left]) (by rw [z, norm_zero]; positivity)
-      curv := fun i => curv_of_lipschitz _ (sN i) (uN i) (lN i)
+      curv := fun i => curv_of_lipschitz _ ((sN i).of_le (by exact_mod_cast le_top)) (uN i) (lN i)
       normal := fun i j x y h1 h2 h3 => by
         rw [← smul_sub, real_inner_smul_left] at h1 h2
         rw [← smul_sub, norm_smul, Real.norm_eq_abs, abs_of_pos l0] at h3
@@ -308,7 +324,7 @@ end ThickLink
 
 /-- **The ropelength of alternating links.** A non-split alternating link of thickness at least 1 has length at least `2.7 (Cr + 2)`.
 The tangent need only be continuous; the hypotheses are the published theorems of Published.lean and Defs.lean. -/
-theorem ropelength_alternating_thick (IE : IsotopyExtensionThm) (DP : DynnikovPrasolov)
+theorem ropelength_alternating_thick (IE : IsotopyExtensionThm) (DP : DynnikovPrasolovThm)
     (MB : MortonBeltrami) (n : ℕ) (K : ThickLink E3 (Fin n)) (hn : 0 < n)
     (alt : K.toLink.Alternating) (ns : ¬K.toLink.Split) : 2.7 * ((K.toLink.crossingNumber : ℝ) + 2) ≤ K.length := by
   have key : ∀ᶠ lam in 𝓝[>] (1:ℝ), 2.7 * ((K.toLink.crossingNumber : ℝ) + 2) ≤ lam * K.length := by
@@ -328,7 +344,7 @@ noncomputable def ropelength (L : Link) : EReal :=
   ⨅ (n : ℕ) (K : ThickLink E3 (Fin n)) (_ : L.Equiv K.toLink), (K.length : EReal)
 
 /-- **R(L) ≥ 2.7 (Cr(L) + 2)** for every non-split alternating link type. -/
-theorem ropelength_ge_of_alternating (IE : IsotopyExtensionThm) (DP : DynnikovPrasolov)
+theorem ropelength_ge_of_alternating (IE : IsotopyExtensionThm) (DP : DynnikovPrasolovThm)
     (MB : MortonBeltrami) (L : Link) (hn : 0 < L.n) (alt : L.Alternating) (ns : ¬L.Split) :
     ((2.7 * ((L.crossingNumber : ℝ) + 2) : ℝ) : EReal) ≤ ropelength L := by
   refine le_iInf fun n => le_iInf fun K => le_iInf fun eq => EReal.coe_le_coe_iff.2 ?_

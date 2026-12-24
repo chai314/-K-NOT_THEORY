@@ -1,5 +1,6 @@
 /- The contact framings of the two lifts, and the bound of the arc index by their half-twists. -/
 import Ropelength.FrameTurn
+import Ropelength.SmoothCells
 open Real Set Filter
 open scoped RealInnerProductSpace Topology
 
@@ -76,8 +77,8 @@ theorem framing (F : Frame e1 e2 v) (hs : s = 1 ∨ s = -1) :
 end Cells
 
 /-- **The arc index is at most half the number of half-twists of the two lifts.** -/
-theorem arcIndex_le (IE : IsotopyExtension) (DP : DynnikovPrasolov)
-    {n : ℕ} {M q : ℝ} (R : Cells n M q 1) (L : Cells n M q (-1)) (hP : R.P = L.P) (hc : R.c = L.c) (hz : R.z = L.z) (hb : R.b = L.b)
+theorem arcIndex_le (IE : IsotopyExtension) (DP : DynnikovPrasolovThm)
+    {n : ℕ} {M q : ℝ} (R : Cells n M q 1) (L : Cells n M q (-1)) (hP : R.P = L.P) (hc : R.c = L.c) (hz : R.z = L.z) (hb : R.b = L.b) (sR : R.Smooth) (sL : L.Smooth)
     {e1 e2 v : E3} (F : Frame e1 e2 v) (K : Link) (hK : HasType K (fun i => (R.P i : ℝ)) (R.fam e1 e2 v 0)) :
     (K.arcIndex : ℝ) ≤ (1/2) * ∑ i, ∑ m ∈ Finset.range (R.P i), (|R.X i m| + |L.X i m|) := by
   have f0 : L.fam e1 e2 v 0 = R.fam e1 e2 v 0 := by
@@ -88,9 +89,9 @@ theorem arcIndex_le (IE : IsotopyExtension) (DP : DynnikovPrasolov)
   have hK' : HasType K (fun i => (L.P i : ℝ)) (L.fam e1 e2 v 0) := by rw [f0, ← hP]; exact hK
   have tR := IE n _ _ (R.regular F) (fun i => R.fam_reg F i) K hK
   have tL := IE n _ _ (L.regular F) (fun i => L.fam_reg F i) K hK'
-  have regL : ∀ i, PieceReg ((R.P i : ℕ) : ℝ) (L.fam e1 e2 v 1 i) := fun i => by rw [hP]; exact L.fam_reg F i
-  have main := DP n (fun i => (R.P i : ℝ)) _ _ K e1 e2 v F (fun i => Nat.cast_pos.2 (R.P_pos i)) tR (by rw [hP]; exact tL)
-    (fun i => R.fam_reg F i) regL (fun i => R.fam_legendrian F i) (fun i => L.fam_legendrian F i)
+  have legL : ∀ i, LegReg e1 e2 v (-1) ((R.P i : ℕ) : ℝ) (L.fam e1 e2 v 1 i) := fun i => by rw [hP]; exact sL.legReg F i
+  have main := arcIndex_le_framing DP F (P := fun i => (R.P i : ℝ)) (fun i => Nat.cast_pos.2 (R.P_pos i)) tR (by rw [hP]; exact tL)
+    (fun i => sR.legReg F i) legL (R.push_off F (Or.inl rfl)) (L.push_off F (Or.inr rfl))
   obtain ⟨ε, h1, h2, h3⟩ := (main.and (eR.and eL)).exists
   rw [f0] at h3
   simp only [nn] at h3

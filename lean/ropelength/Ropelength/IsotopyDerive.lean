@@ -369,10 +369,10 @@ theorem cov_all (IE : IsotopyExtensionThm) (nc : ∀ t ∈ I01, ∀ i, ∃ x, G 
 end RegularFamily
 
 /-- two parameters with the same rests differ by an increasing bijection -/
-theorem exists_change {f τ : ℝ → ℝ} {P ℓ : ℝ} (P0 : 0 < P) (l0 : 0 < ℓ) (cf : Continuous f) (mf : Monotone f) (pf : ∀ x, f (x + P) = f x + 1)
+theorem exists_change {f τ : ℝ → ℝ} {P ℓ c : ℝ} (P0 : 0 < P) (l0 : 0 < ℓ) (c0 : 0 < c) (cf : Continuous f) (mf : Monotone f) (pf : ∀ x, f (x + P) = f x + c)
     (cτ : Continuous τ) (mτ : Monotone τ) (pτ : ∀ x, τ (x + P) = τ x + ℓ) (same : ∀ x y, x ≤ y → (f x = f y ↔ τ x = τ y)) :
-    ∃ α : ℝ ≃o ℝ, (∀ x, α (f x) = τ x) ∧ ∀ z, α (z + 1) = α z + ℓ := by
-  have sf := shift_surjective P0 one_pos cf pf
+    ∃ α : ℝ ≃o ℝ, (∀ x, α (f x) = τ x) ∧ ∀ z, α (z + c) = α z + ℓ := by
+  have sf := shift_surjective P0 c0 cf pf
   have sτ := shift_surjective P0 l0 cτ pτ
   have same' : ∀ x y, f x = f y ↔ τ x = τ y := fun x y => by
     rcases le_total x y with h | h
@@ -383,13 +383,13 @@ theorem exists_change {f τ : ℝ → ℝ} {P ℓ : ℝ} (P0 : 0 < P) (l0 : 0 < 
   have val : ∀ x, τ (s (f x)) = τ x := fun x => (same' _ _).1 (hs _)
   have mono : StrictMono fun z => τ (s z) := fun z z' h => by
     have : s z ≤ s z' := by
-      by_contra c; push_neg at c
-      have := mf c.le; rw [hs, hs] at this; exact absurd h (not_lt.2 this)
+      by_contra q; push_neg at q
+      have := mf q.le; rw [hs, hs] at this; exact absurd h (not_lt.2 this)
     refine lt_of_le_of_ne (mτ this) fun e => ?_
     have := (same' _ _).2 e; rw [hs, hs] at this; exact h.ne this
   refine ⟨mono.orderIsoOfSurjective _ fun w => ?_, val, fun z => ?_⟩
   · obtain ⟨x, rfl⟩ := sτ w; exact ⟨f x, val x⟩
-  · change τ (s (z + 1)) = τ (s z) + ℓ
+  · change τ (s (z + c)) = τ (s z) + ℓ
     rw [← pτ, ← val (s z + P), pf, hs]
 
 /-- **The link type does not change along a regular family**: a consequence of the isotopy extension theorem of Edwards and Kirby. -/
@@ -415,7 +415,7 @@ theorem isotopyExtension_of_thm (IE : IsotopyExtensionThm) : IsotopyExtension :=
   -- a parameter that does not move keeps the curve at rest
   have still : ∀ {f : ℝ → ℝ}, Monotone f → ∀ {x y}, f x = f y → ∀ w ∈ Icc x y, f w = f x := fun mf x y e w hw =>
     le_antisymm ((mf hw.2).trans e.ge) (mf hw.1)
-  choose α hα pα using fun i => exists_change (R.pos i) (L'.ℓ_pos (e i)) (RegularFamily.Par.cont R par t0 i) (hφ i 0 t0).1 (hφ i 0 t0).2.1 (c0 i) (m0 i) (p0 i) fun x y xy => by
+  choose α hα pα using fun i => exists_change (R.pos i) (L'.ℓ_pos (e i)) one_pos (RegularFamily.Par.cont R par t0 i) (hφ i 0 t0).1 (hφ i 0 t0).2.1 (c0 i) (m0 i) (p0 i) fun x y xy => by
     constructor
     · intro h
       by_contra ne
@@ -425,7 +425,7 @@ theorem isotopyExtension_of_thm (IE : IsotopyExtensionThm) : IsotopyExtension :=
       exact k ((hφ i 0 t0).2.2.1 _ _ (still (hφ i 0 t0).1 h z hz))
     · intro h
       exact (hφ i 0 t0).2.2.2 x y xy fun w hw => by rw [g0, g0, still (m0 i) h w hw]
-  choose β hβ pβ using fun i => exists_change (R.pos i) (l1 i) (RegularFamily.Par.cont R par t1 i) (hφ i 1 t1).1 (hφ i 1 t1).2.1 (c1 i) (m1 i) (p1 i) fun x y xy =>
+  choose β hβ pβ using fun i => exists_change (R.pos i) (l1 i) one_pos (RegularFamily.Par.cont R par t1 i) (hφ i 1 t1).1 (hφ i 1 t1).2.1 (c1 i) (m1 i) (p1 i) fun x y xy =>
     ⟨fun h => r1 i x y xy fun w hw => (hφ i 1 t1).2.2.1 _ _ (still (hφ i 1 t1).1 h w hw),
      fun h => (hφ i 1 t1).2.2.2 x y xy fun w hw => by rw [g1, g1, still (m1 i) h w hw]⟩
   let L1 : Link :=

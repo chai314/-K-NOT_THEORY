@@ -4,7 +4,7 @@ import Ropelength.ArcBound
 import Ropelength.IsotopyDerive
 import Ropelength.Triple
 open Real Set Filter MeasureTheory
-open scoped RealInnerProductSpace Topology
+open scoped RealInnerProductSpace Topology ContDiff
 set_option linter.unusedSectionVars false
 
 namespace Ropelength
@@ -216,8 +216,8 @@ theorem hasType_self (L : Link) {P : Fin L.n → ℝ} (τ : Fin L.n → ℝ → 
 
 set_option maxHeartbeats 1000000 in
 /-- **The topological step for one direction of view.** -/
-theorem View.bound (IE : IsotopyExtension) (DP : DynnikovPrasolov)
-    (V : K.View e1 e2 v) {μ : ℝ} (hμ : 1/2 < μ) : ∃ D : K.Division, ∀ c, (K.toLink.arcIndex : ℝ) ≤ (1/2) * twists D e1 e2 v μ c := by
+theorem View.bound (IE : IsotopyExtension) (DP : DynnikovPrasolovThm)
+    (V : K.View e1 e2 v) (hC : ∀ i, ContDiff ℝ ∞ (K.T i)) {μ : ℝ} (hμ : 1/2 < μ) : ∃ D : K.Division, ∀ c, (K.toLink.arcIndex : ℝ) ≤ (1/2) * twists D e1 e2 v μ c := by
   classical
   obtain ⟨S, hS⟩ := exists_listing V.gen
   obtain ⟨C, h⟩ := exists_choice hS
@@ -232,6 +232,9 @@ theorem View.bound (IE : IsotopyExtension) (DP : DynnikovPrasolov)
   refine ⟨D, fun c => ?_⟩
   choose T hN hℓ hS hA hg hf hϑ hω htt hθ using fun i => V.exists_track (M := M) (q := q) G (hn i) h (hM i) hq
   have gap := V.gap G hn h T hN hℓ hS hA hg hf
+  have sg : ∀ i, ContDiff ℝ ∞ (T i).g := fun i => by rw [hg]; exact proj_smooth (γ_smooth hC i)
+  have sf : ∀ i, ContDiff ℝ ∞ (T i).f := fun i => by rw [hf]; exact (γ_smooth hC i).inner ℝ contDiff_const
+  have sϑ : ∀ i, ContDiff ℝ ∞ (T i).ϑ := fun i => by rw [hϑ]; exact V.th_smooth hC i
   -- the windows
   set W : ℝ → Fin n → ℤ → ℝ := fun s i k => H (s * dz' K e1 e2 D i k) (μ * ⟪K.γ i (sz D i k), v⟫) c with hW
   have win : ∀ s : ℝ, (s = 1 ∨ s = -1) → ∀ i, (T i).Win s (W s i) μ δ c := by
@@ -339,7 +342,7 @@ theorem View.bound (IE : IsotopyExtension) (DP : DynnikovPrasolov)
     beta_reduce; rw [show (fun x => str K D v 1 i ((T i).sig x)) = R.fam e1 e2 v 0 i from congrFun end1 i]
     exact R.fam0_reg V.F i) K.toLink t0
   have t1' : HasType K.toLink (fun i => (R.P i : ℝ)) (R.fam e1 e2 v 0) := by rw [← end1]; exact t1
-  refine (arcIndex_le IE DP R L rfl rfl rfl rfl V.F K.toLink t1').trans ?_
+  refine (arcIndex_le IE DP R L rfl rfl rfl rfl (Track.cells_smooth _ _ _ _ _ _ _ _ sg sf sϑ) (Track.cells_smooth _ _ _ _ _ _ _ _ sg sf sϑ) V.F K.toLink t1').trans ?_
   refine mul_le_mul_of_nonneg_left ?_ (by norm_num)
   unfold twists
   refine Finset.sum_le_sum fun i _ => ?_
@@ -393,18 +396,18 @@ theorem ae_view (hC : ∀ i, ContDiff ℝ 1 (K.T i)) : ∀ᵐ w : E3, ∀ e1 e2,
   · simp
   · simp [Units.smul_def, smul_smul, w0]
 
-theorem topological_step (IE : IsotopyExtensionThm) (DP : DynnikovPrasolov) : TopologicalStep := by
+theorem topological_step (IE : IsotopyExtensionThm) (DP : DynnikovPrasolovThm) : TopologicalStep := by
   intro n K hC
   unfold TwistBound
   refine ae_restrict_of_ae ?_
-  filter_upwards [ae_view hC] with w V μ hμ e1 e2 F
-  exact (V e1 e2 F).bound (isotopyExtension_of_thm IE) DP hμ
+  filter_upwards [ae_view fun i => (hC i).of_le (by exact_mod_cast le_top)] with w V μ hμ e1 e2 F
+  exact (V e1 e2 F).bound (isotopyExtension_of_thm IE) DP hC hμ
 end ThickLink
 
-/-- **The ropelength of alternating links.** A non-split alternating link with C² components and thickness at least 1 has length at least
+/-- **The ropelength of alternating links.** A non-split alternating link with smooth components and thickness at least 1 has length at least
 `2.7 (Cr + 2)`. The hypotheses are the published theorems stated in Published.lean and Defs.lean. -/
-theorem ropelength_alternating_link (IE : IsotopyExtensionThm) (DP : DynnikovPrasolov)
-    (MB : MortonBeltrami) (n : ℕ) (K : ThickLink E3 (Fin n)) (hC : ∀ i, ContDiff ℝ 1 (K.T i)) (hn : 0 < n)
+theorem ropelength_alternating_link (IE : IsotopyExtensionThm) (DP : DynnikovPrasolovThm)
+    (MB : MortonBeltrami) (n : ℕ) (K : ThickLink E3 (Fin n)) (hC : ∀ i, ContDiff ℝ ∞ (K.T i)) (hn : 0 < n)
     (alt : K.toLink.Alternating) (ns : ¬K.toLink.Split) : 2.7 * ((K.toLink.crossingNumber : ℝ) + 2) ≤ K.length :=
   link_lemma MB (ThickLink.topological_step IE DP) n K hC hn alt ns
 end Ropelength
