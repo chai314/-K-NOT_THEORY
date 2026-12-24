@@ -236,8 +236,9 @@ def toLink : Link where
     exact zero_ne_one this
 end ThickLink
 
-/-- The published input: Morton–Beltrami with Cromwell and Thistlethwaite (references in README.md).
-Links have at least one component; for the empty link the inequality is false. -/
+/-- H. R. Morton, E. Beltrami, *Arc index and the Kauffman polynomial*, Math. Proc. Cambridge Philos. Soc. 123 (1998), 41-48, page 47:
+"Corollary 6. Let L be an alternating link with crossing number c(L); then α(L) ≥ c(L) + 2."
+We assume it only for non-split links, which is all the proof needs. Links have at least one component; for the empty link the inequality is false. -/
 def MortonBeltrami : Prop :=
   ∀ L : Link, 0 < L.n → L.Alternating → ¬L.Split → L.crossingNumber + 2 ≤ L.arcIndex
 
