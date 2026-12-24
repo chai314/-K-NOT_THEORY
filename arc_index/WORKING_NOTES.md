@@ -296,3 +296,14 @@ Proved in Section 8 of `arc_index_bound.tex` (not yet reviewed by anyone else): 
 `check_order.py` tests steps 2 and 3 on the 249 stored polygons (floating point, illustration only). It needs: concavity 1/M >> random nudge >> eps. With eps larger than the nudge, collinear steps that meet end to end appear to cross.
 
 **Where it can be improved.** The measured load of a straight step was at most 0.7, not 1. If straight steps cost nothing, the word computation alone would allow 60/17 = 3.529 (window of 5 edges). So this method as it stands does not reach slope 4.
+
+## 16. DRAFT, not proved in full: slope 29/9 = 3.222
+
+Idea: in Section 15 the side to which a vertex w is shifted over a straight step s is a free choice. Use it to lower the charge.
+- The two steps at w go to opposite sides of s: only one of them crosses s. Choose the cheaper one. If straight steps in the same direction pass both below and above w, the two charges add up to at most 1/2 for either choice.
+- One-sided vertex: as before, charge at most 1/4.
+- Both steps at w are parallel to s: give the shift of w a random sign. Each step crosses s with probability at most 1/2, so the mean charge is at most 1/4.
+- Exception ("hook"): P runs c, a, a, -c with s passing under the middle vertex. Then both steps cost 1/2, and the charge is 1/2 instead of 1/4.
+So the mean charge would be 1/2 per straight step and view, plus 1/4 per hook, instead of 1. The word computation (5-edge words) then gives a <= (9/29) L, with weight 12/29 on this bound and 17/29 on 6a <= L + C.
+Missing: a full case analysis (vertical columns, both-sided neighbours, all choices of shifts made at the same time), and a numerical test.
+Without any charge for straight steps, the word computation alone gives 60/17 = 3.529. So slope 4 needs a different idea, not a better charge.
