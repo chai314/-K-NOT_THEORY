@@ -23,9 +23,25 @@ structure ThickLink (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   simple : ∀ i j s s', γ i s = γ j s' → i = j ∧ ∃ n : ℤ, s' = s + n * ℓ i
   /-- (T1): the angle between `T s` and `T s'` is at most `|s - s'|` -/
   curv : ∀ i s s', |s - s'| ≤ π → cos (s - s') ≤ ⟪T i s, T i s'⟫
-  /-- (T2): the open normal discs of radius 1 at different points are disjoint -/
-  discs : ∀ i j s s' p, ⟪p - γ i s, T i s⟫ = 0 → ‖p - γ i s‖ < 1 → ⟪p - γ j s', T j s'⟫ = 0 → ‖p - γ j s'‖ < 1 →
-    γ i s = γ j s'
+  /-- a chord that is normal to the link at both ends has length at least 2.
+  This follows from condition (T2) of the paper, see `normal_of_discs`, so the class of links is at least as large. -/
+  normal : ∀ i j s s', ⟪γ j s' - γ i s, T i s⟫ = 0 → ⟪γ j s' - γ i s, T j s'⟫ = 0 → ‖γ j s' - γ i s‖ < 2 → γ i s = γ j s'
+
+/-- Condition (T2) of the paper, that the open normal discs of radius 1 at different points are disjoint, gives `ThickLink.normal`. -/
+theorem normal_of_discs {ι : Type*} {γ T : ι → ℝ → E} (discs : ∀ i j s s' p, ⟪p - γ i s, T i s⟫ = 0 → ‖p - γ i s‖ < 1 →
+    ⟪p - γ j s', T j s'⟫ = 0 → ‖p - γ j s'‖ < 1 → γ i s = γ j s') (i j : ι) (s s' : ℝ) (h1 : ⟪γ j s' - γ i s, T i s⟫ = 0)
+    (h2 : ⟪γ j s' - γ i s, T j s'⟫ = 0) (hd : ‖γ j s' - γ i s‖ < 2) : γ i s = γ j s' := by
+  set x := γ i s
+  set y := γ j s'
+  have e1 : x + (1/2:ℝ) • (y - x) - x = (1/2:ℝ) • (y - x) := by abel
+  have e2 : x + (1/2:ℝ) • (y - x) - y = (-(1/2):ℝ) • (y - x) := by
+    have : x - y = (-1:ℝ) • (y - x) := by rw [neg_one_smul, neg_sub]
+    rw [show x + (1/2:ℝ) • (y - x) - y = (x - y) + (1/2:ℝ) • (y - x) by abel, this, ← add_smul]; norm_num
+  refine discs i j s s' (x + (1/2:ℝ) • (y - x)) ?_ ?_ ?_ ?_
+  · rw [e1, inner_smul_left, h1, mul_zero]
+  · rw [e1, norm_smul]; norm_num; linarith
+  · rw [e2, inner_smul_left, h2, mul_zero]
+  · rw [e2, norm_smul]; norm_num; linarith
 
 namespace ThickLink
 variable {ι : Type*} (K : ThickLink E ι)
@@ -75,18 +91,8 @@ theorem two_pi_le (i : ι) : 2 * π ≤ K.ℓ i := by
 
 /-- If the chord is normal to the link at both ends and shorter than 2, the ends are the same point. -/
 theorem eq_of_normal (i j : ι) (s s' : ℝ) (h1 : ⟪K.γ j s' - K.γ i s, K.T i s⟫ = 0)
-    (h2 : ⟪K.γ j s' - K.γ i s, K.T j s'⟫ = 0) (hd : ‖K.γ j s' - K.γ i s‖ < 2) : K.γ i s = K.γ j s' := by
-  set x := K.γ i s
-  set y := K.γ j s'
-  have e1 : x + (1/2:ℝ) • (y - x) - x = (1/2:ℝ) • (y - x) := by abel
-  have e2 : x + (1/2:ℝ) • (y - x) - y = (-(1/2):ℝ) • (y - x) := by
-    have : x - y = (-1:ℝ) • (y - x) := by rw [neg_one_smul, neg_sub]
-    rw [show x + (1/2:ℝ) • (y - x) - y = (x - y) + (1/2:ℝ) • (y - x) by abel, this, ← add_smul]; norm_num
-  refine K.discs i j s s' (x + (1/2:ℝ) • (y - x)) ?_ ?_ ?_ ?_
-  · rw [e1, inner_smul_left, h1, mul_zero]
-  · rw [e1, norm_smul]; norm_num; linarith
-  · rw [e2, inner_smul_left, h2, mul_zero]
-  · rw [e2, norm_smul]; norm_num; linarith
+    (h2 : ⟪K.γ j s' - K.γ i s, K.T j s'⟫ = 0) (hd : ‖K.γ j s' - K.γ i s‖ < 2) : K.γ i s = K.γ j s' :=
+  K.normal i j s s' h1 h2 hd
 
 theorem γ_cont (i : ι) : Continuous (K.γ i) :=
   continuous_iff_continuousAt.2 fun s => (K.hasDeriv i s).continuousAt

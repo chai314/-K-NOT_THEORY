@@ -94,7 +94,7 @@ noncomputable def circle : ThickLink E3 (Fin 1) where
     exact circle_eq e0 e1
   curv _ s s' _ := by
     rw [inner3]; simp [circleT]; rw [cos_sub]; linarith
-  discs _ _ s s' p h1 n1 h2 n2 := by
+  normal := normal_of_discs fun _ _ s s' p h1 n1 h2 n2 => by
     have key : ∀ t, ⟪p - circleH t, circleT t⟫ = 0 → ‖p - circleH t‖ < 1 →
         0 < p 0 * cos t + p 1 * sin t ∧ p 0 = (p 0 * cos t + p 1 * sin t) * cos t ∧
           p 1 = (p 0 * cos t + p 1 * sin t) * sin t := by

@@ -3,13 +3,15 @@
 Lean 4.25.0 with Mathlib v4.25.0. Build with `lake build`; it also prints the axioms (only `propext`, `Classical.choice`, `Quot.sound`).
 
 ## The theorem
-`ropelength_alternating_link` in `Final.lean`: every C^2 link of thickness at least 1 that is alternating and not split has length >= 2.7 (crossing number + 2).
+`ropelength_ge_of_alternating` in `Smooth.lean`: for every non-split alternating link type L, R(L) >= 2.7 (Cr(L) + 2).
+`ropelength_alternating_thick` is the same statement for one link of thickness at least 1. The links are those of the paper: the unit tangent need not be differentiable.
+`ropelength_alternating_link` in `Final.lean` is the case of C^2 links, from which the general case follows by smoothing.
 
 **No step of our own paper is assumed.** The theorem has five hypotheses, all published theorems, stated as `Prop` and listed below. Nothing is declared as an `axiom`.
 
 **Limits**
-- The link must be C^2. The paper allows curves whose tangent is only Lipschitz (C^{1,1}). That passage is not formalised.
-- The five hypotheses are our wording of the published theorems. If one were stated wrongly, the theorem could be empty. No human expert has compared them with the sources.
+- `ThickLink` asks for (T1) and, in place of (T2), that a chord normal to the link at both ends has length at least 2. `normal_of_discs` proves that (T2) gives this, so no link of the paper is left out.
+- The five hypotheses are our wording of the published theorems. If one were stated wrongly, the theorem could be empty. No human expert has compared them with the sources. An AI reviewer looked for counterexamples and found none: the signs of `FramingChange` and `DynnikovPrasolov` were tested numerically (circle, a non-planar curve, a square, one unknot with a cusp; the bound is sharp for the unknot), the other three were checked by reasoning only. The Hopf link, knotted examples and rests were not tested numerically.
 - The definitions (link type, arc index, crossing number, alternating, split) are in `Defs.lean` and have not been reviewed by a human expert. Two early drafts had errors that made a hypothesis false; `not_isArcPresentation_one` and the condition `0 < L.n` fixed them. `Examples.lean` checks the round circle only.
 - The Lean proof uses smooth lifts, not the polygon of the paper (Lemmas 4.1 to 4.4). It is a different proof of Theorem 1.3.
 
@@ -38,7 +40,10 @@ Remarks on the wording:
 | `Triple.lean` | for almost every direction no three points of the link lie on one line of sight |
 | `Concrete.lean` | this data for a thick link |
 | `Straighten.lean` | the straightening of the short arcs is a regular family |
-| `Final.lean` | `topological_step` and the final theorem |
+| `Final.lean` | `topological_step` and the theorem for C^2 links |
+| `LinkEquiv.lean` | isotopy is an equivalence relation; crossing number, alternating and split respect it |
+| `Robust.lean` | curves C^1-close to a thick link are embedded, have its link type, and have no short normal chord |
+| `Smooth.lean` | every thick link is a limit of C^2 thick links of the same type; the final theorems |
 
 ## Proved
 | Paper | Lean | Content |

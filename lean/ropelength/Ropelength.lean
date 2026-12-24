@@ -25,6 +25,9 @@ import Ropelength.Concrete
 import Ropelength.Straighten
 import Ropelength.Triple
 import Ropelength.Final
+import Ropelength.LinkEquiv
+import Ropelength.Robust
+import Ropelength.Smooth
 
 #print axioms Ropelength.arc_monotone
 #print axioms Ropelength.two_le_chord
@@ -57,3 +60,6 @@ import Ropelength.Final
 #print axioms Ropelength.ae_no_triple
 #print axioms Ropelength.ThickLink.topological_step
 #print axioms Ropelength.ropelength_alternating_link
+#print axioms Ropelength.ThickLink.smooth_approx
+#print axioms Ropelength.ropelength_alternating_thick
+#print axioms Ropelength.ropelength_ge_of_alternating
