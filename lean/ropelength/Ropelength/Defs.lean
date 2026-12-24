@@ -37,11 +37,127 @@ def axis : Set E3 := {p | p 0 = 0 ∧ p 1 = 0}
 
 def Link.image (L : Link) : Set E3 := ⋃ i, range (L.γ i)
 
-/-- an arc presentation with `m` half-planes, each holding one arc of the link, with two different ends on the axis -/
+/-- an arc presentation with `m` half-planes, each holding one arc of the link, with two different ends on the axis.
+The link meets the axis in finitely many points (without this a segment of the axis could close up a single arc). -/
 def Link.IsArcPresentation (L : Link) (m : ℕ) : Prop :=
   ∃ θ : Fin m → ℝ, (∀ a b, halfPlane (θ a) = halfPlane (θ b) → a = b) ∧
-    L.image ⊆ axis ∪ ⋃ a, halfPlane (θ a) ∧ ∀ a, IsConnected (L.image ∩ halfPlane (θ a)) ∧
+    (L.image ∩ axis).Finite ∧ L.image ⊆ axis ∪ ⋃ a, halfPlane (θ a) ∧ ∀ a, IsConnected (L.image ∩ halfPlane (θ a)) ∧
       ∃ p q, p ≠ q ∧ p ∈ axis ∩ closure (L.image ∩ halfPlane (θ a)) ∧ q ∈ axis ∩ closure (L.image ∩ halfPlane (θ a))
+
+/-- Sanity check of the definition: no link with a component has an arc presentation with one half-plane. -/
+theorem Link.not_isArcPresentation_one (L : Link) (h0 : 0 < L.n) : ¬L.IsArcPresentation 1 := by
+  rintro ⟨θ, -, fin, sub, con⟩
+  obtain ⟨C, p, q, pq, ⟨pa, pc⟩, ⟨qa, qc⟩⟩ := con 0
+  set H := halfPlane (θ 0) with hH
+  set i : Fin L.n := ⟨0, h0⟩ with hi
+  have off : ∀ x ∈ H, x ∉ axis := fun x ⟨r, r0, h1, h2⟩ ⟨a0, a1⟩ => by
+    rw [a0] at h1; rw [a1] at h2
+    have c : cos (θ 0) = 0 := by rcases mul_eq_zero.1 h1.symm with h | h; exact absurd h r0.ne'; exact h
+    have s : sin (θ 0) = 0 := by rcases mul_eq_zero.1 h2.symm with h | h; exact absurd h r0.ne'; exact h
+    have := sin_sq_add_cos_sq (θ 0)
+    rw [c, s] at this; norm_num at this
+  have mem : ∀ x ∈ L.image, x ∉ axis → x ∈ H := fun x hx hn => by
+    rcases sub hx with h | h
+    · exact absurd h hn
+    obtain ⟨a, ha⟩ := mem_iUnion.1 h
+    rwa [Subsingleton.elim a 0] at ha
+  have l0 := L.ℓ_pos
+  -- the range of a component is the image of one period
+  have rng : ∀ j a, L.γ j '' Icc a (a + L.ℓ j) = range (L.γ j) := fun j a => by
+    refine subset_antisymm (image_subset_range _ _) ?_
+    rintro _ ⟨s, rfl⟩
+    obtain ⟨t, ht, e⟩ := (L.periodic j).exists_mem_Ico (l0 j) s a
+    exact ⟨t, Ico_subset_Icc_self ht, e.symm⟩
+  have cpt : ∀ j, IsCompact (range (L.γ j)) := fun j => by
+    rw [← rng j 0]; exact isCompact_Icc.image (L.cont j)
+  -- every component has a point off the axis
+  have offpt : ∀ j (a b : ℝ), a < b → b - a ≤ L.ℓ j → ∃ s ∈ Ioo a b, L.γ j s ∉ axis := by
+    intro j a b ab len
+    by_contra c
+    push_neg at c
+    have inj : InjOn (L.γ j) (Ioo a b) := by
+      intro x hx y hy e
+      obtain ⟨-, m, hm⟩ := L.simple _ _ _ _ e
+      have u : (m:ℝ) < 1 := by by_contra k; push_neg at k; nlinarith [hx.1, hx.2, hy.1, hy.2, l0 j]
+      have w : (-1:ℝ) < m := by by_contra k; push_neg at k; nlinarith [hx.1, hx.2, hy.1, hy.2, l0 j]
+      have u' : m < 1 := by exact_mod_cast u
+      have w' : -1 < m := by exact_mod_cast w
+      have : m = 0 := by omega
+      rw [this] at hm; simpa using hm.symm
+    have : (L.γ j '' Ioo a b).Finite := fin.subset (by
+      rintro _ ⟨s, hs, rfl⟩
+      exact ⟨mem_iUnion.2 ⟨j, mem_range_self s⟩, c s hs⟩)
+    exact (Ioo_infinite ab) (this.of_finite_image inj)
+  -- the half-plane part lies on one component
+  have one : ∀ j : Fin L.n, j = i := by
+    intro j
+    by_contra ne
+    have other : IsClosed (⋃ k ∈ {k : Fin L.n | k ≠ i}, range (L.γ k)) :=
+      (Set.toFinite _).isClosed_biUnion fun k _ => (cpt k).isClosed
+    have disj : ∀ x ∈ range (L.γ i), x ∉ ⋃ k ∈ {k : Fin L.n | k ≠ i}, range (L.γ k) := by
+      rintro x ⟨s, rfl⟩ h
+      obtain ⟨k, hk, s', e⟩ := mem_iUnion₂.1 h
+      exact hk (L.simple _ _ _ _ e).1
+    have P : ∀ k, (L.image ∩ H ∩ range (L.γ k)).Nonempty := fun k => by
+      obtain ⟨s, -, hs⟩ := offpt k 0 (L.ℓ k) (l0 k) (by simp)
+      have im : L.γ k s ∈ L.image := mem_iUnion.2 ⟨k, mem_range_self s⟩
+      exact ⟨_, ⟨im, mem _ im hs⟩, mem_range_self s⟩
+    obtain ⟨x, hx, h1, h2⟩ := isPreconnected_closed_iff.1 C.isPreconnected _ _ (cpt i).isClosed other
+      (fun x hx => by
+        obtain ⟨k, hk⟩ := mem_iUnion.1 hx.1
+        by_cases e : k = i
+        · exact Or.inl (e ▸ hk)
+        · exact Or.inr (mem_iUnion₂.2 ⟨k, e, hk⟩))
+      (P i) (by
+        obtain ⟨x, hx, r⟩ := P j
+        exact ⟨x, hx, mem_iUnion₂.2 ⟨j, ne, r⟩⟩)
+    exact disj x h1 h2
+  have img : L.image = range (L.γ i) := by
+    refine subset_antisymm (iUnion_subset fun k => ?_) (subset_iUnion (fun k => range (L.γ k)) i)
+    rw [one k]
+  -- the two end points cut the curve into two parts
+  have cl : closure (L.image ∩ H) ⊆ range (L.γ i) :=
+    closure_minimal (inter_subset_left.trans img.subset) (cpt i).isClosed
+  obtain ⟨a, ha⟩ := cl pc
+  obtain ⟨b0, hb0⟩ := cl qc
+  obtain ⟨b, hb, eb⟩ := (L.periodic i).exists_mem_Ico (l0 i) b0 a
+  have qb : L.γ i b = q := by rw [← eb, hb0]
+  have ab : a < b := lt_of_le_of_ne hb.1 fun e => pq (by rw [← ha, e, qb])
+  have u1 : IsClosed (L.γ i '' Icc a b) := (isCompact_Icc.image (L.cont i)).isClosed
+  have u2 : IsClosed (L.γ i '' Icc b (a + L.ℓ i)) := (isCompact_Icc.image (L.cont i)).isClosed
+  have point : ∀ s, L.γ i s ∉ axis → L.γ i s ∈ L.image ∩ H := fun s hs => by
+    have im : L.γ i s ∈ L.image := mem_iUnion.2 ⟨i, mem_range_self s⟩
+    exact ⟨im, mem _ im hs⟩
+  obtain ⟨x, hx, h1, h2⟩ := isPreconnected_closed_iff.1 C.isPreconnected _ _ u1 u2
+    (fun x hx => by
+      have : x ∈ L.γ i '' Icc a (a + L.ℓ i) := by rw [rng, ← img]; exact hx.1
+      obtain ⟨s, hs, rfl⟩ := this
+      rcases le_total s b with h | h
+      · exact Or.inl ⟨s, ⟨hs.1, h⟩, rfl⟩
+      · exact Or.inr ⟨s, ⟨h, hs.2⟩, rfl⟩)
+    (by
+      obtain ⟨s, hs, n⟩ := offpt i a b ab (by linarith [hb.2])
+      exact ⟨_, point s n, s, Ioo_subset_Icc_self hs, rfl⟩)
+    (by
+      obtain ⟨s, hs, n⟩ := offpt i b (a + L.ℓ i) hb.2 (by linarith)
+      exact ⟨_, point s n, s, Ioo_subset_Icc_self hs, rfl⟩)
+  -- a common point is `p` or `q`, which are on the axis
+  obtain ⟨s, hs, es⟩ := h1
+  obtain ⟨t, ht, et⟩ := h2
+  obtain ⟨-, m, hm⟩ := L.simple _ _ _ _ (es.trans et.symm)
+  have xoff := off x hx.2
+  have hl := l0 i
+  have u : (m:ℝ) < 2 := by by_contra k; push_neg at k; nlinarith [hs.1, ht.2, hb.2]
+  have w : (-1:ℝ) < m := by by_contra k; push_neg at k; nlinarith [hs.2, ht.1, hb.2]
+  have u' : m < 2 := by exact_mod_cast u
+  have w' : -1 < m := by exact_mod_cast w
+  have : m = 0 ∨ m = 1 := by omega
+  rcases this with k | k <;> subst k
+  · have e : s = b := le_antisymm hs.2 (by simp at hm; rw [← hm]; exact ht.1)
+    exact xoff (by rw [← es, e, qb]; exact qa)
+  · simp at hm
+    have e : s = a := le_antisymm (by linarith [ht.2]) hs.1
+    exact xoff (by rw [← es, e, ha]; exact pa)
 
 /-- the arc index -/
 noncomputable def Link.arcIndex (L : Link) : ℕ := sInf {m | ∃ L' : Link, L.Equiv L' ∧ L'.IsArcPresentation m}
