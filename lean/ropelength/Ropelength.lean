@@ -12,6 +12,7 @@ import Ropelength.Turning
 import Ropelength.Reduce
 import Ropelength.Lift
 import Ropelength.Defs
+import Ropelength.Examples
 
 #print axioms Ropelength.arc_monotone
 #print axioms Ropelength.two_le_chord
@@ -37,3 +38,5 @@ import Ropelength.Defs
 #print axioms Ropelength.lift_order
 #print axioms Ropelength.link_lemma
 #print axioms Ropelength.Link.not_isArcPresentation_one
+#print axioms Ropelength.circle_arcIndex
+#print axioms Ropelength.circle_check
