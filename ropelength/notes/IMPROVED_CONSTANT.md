@@ -100,7 +100,7 @@ Weaker points: the only use of the other strands is the volume count; main serie
 ## Above pi for non-split nontrivial links: numerical evidence, NOT proved
 
 In a non-split link other than the unknot every component should have length >= 4 pi (Cantarella-Kusner-Sullivan, Theorem 10, for
-unknotted components; NOT yet clear for components that are null-homotopic in the complement of the others, as in the Whitehead link). Then points with arc separation in [pi, 3 pi] are >= 2 apart, so no long stretch can stay near a unit circle.
+linked components; the other cases are treated in the update below). Then points with arc separation in [pi, 3 pi] are >= 2 apart, so no long stretch can stay near a unit circle.
 Adversarial search over screw-periodic ropes, limit 1/pi = 0.3183 (`abovepi.py`, `search_above_pi.py`, `search_gap.py`):
 
 | l | least gap used | worst cost found | straight rope |
@@ -111,3 +111,19 @@ Adversarial search over screw-periodic ropes, limit 1/pi = 0.3183 (`abovepi.py`,
 | 3.0 | 1.581 (proved lemma) | 0.3204 | 0.3162 |
 
 So the proved gap lemma is just too weak. Needed: a sharper least gap (about 1.66 at l = 3), a proof of the worst average cost, and the near-pair repair.
+
+### Update: the crossing angle, and a coil that the first search missed
+
+The first table above is NOT reliable: a coil of curvature 1 (radius 0.862, rise 2.167 per turn) is admissible and costs 0.3258 at l = 3
+with lambda = 0.6006, more than 1/pi. The random search had missed it.
+But a crossing with angle beta needs only lambda*gap >= 1 - beta/pi, and the small gaps occur at large beta (`search_gap_angle.py`).
+
+| l | lambda needed (search) | straight rope | this coil | worst rope found (`search_above_pi_coils.py`; l = 3.1, 3.4, 3.8) |
+|---|---|---|---|---|
+| 3.0 | 0.511 | 0.255 | 0.3150 | 0.2955 (l = 3.1) |
+| 3.4 | 0.513 | 0.257 | 0.2965 | 0.2843 |
+| 3.8 | 0.517 | 0.259 | 0.2725 | 0.2678 |
+
+These are costs before the repair of near pairs. Still not proved: the angle-dependent gap, the average cost, near pairs for this lambda.
+Components of a non-split nontrivial link have length >= 4 pi, by Theorem 21 with Proposition 20 and Theorem 19 of
+Cantarella-Kusner-Sullivan (this includes the Whitehead link).
