@@ -207,17 +207,24 @@ theorem int_Ux (ha : Curve P a a') (P0 : 0 < P) (y t : ℝ) (h0 : ∀ x, a x - B
   rw [zero_add] at e
   rw [e, sub_self]
 
-theorem int_Vy (H : Moving Q B By Bt Bty) (Q0 : 0 < Q) (x t : ℝ) (h0 : ∀ y, a x - B t y ≠ 0) {C : ℝ} (hC : ∀ y ∈ Icc 0 Q, |Vy a a' B By Bt Bty x y t| ≤ C)
+theorem int_Vy (H : Moving Q B By Bt Bty) (Q0 : 0 < Q) (x t : ℝ) (h0 : ∀ y ∈ Icc 0 Q, a x - B t y ≠ 0) {C : ℝ} (hC : ∀ y ∈ Icc 0 Q, |Vy a a' B By Bt Bty x y t| ≤ C)
     (m : Measurable fun y => Vy a a' B By Bt Bty x y t) : (∫ y in (0:ℝ)..Q, Vy a a' B By Bt Bty x y t) = Fl a a' B Bt x Q t - Fl a a' B Bt x 0 t := by
   obtain ⟨S, hS, dS⟩ := H.dy
-  have cf : Continuous fun y => field (a x - B t y) := field_cont.comp_continuous (continuous_const.sub (H.cy t)) h0
+  have cf : ContinuousOn (fun y => field (a x - B t y)) (Icc 0 Q) := field_cont.comp (continuous_const.sub (H.cy t)).continuousOn h0
   have ct := H.cty t
-  have c : Continuous fun y => Fl a a' B Bt x y t := cont_det3 continuous_const ct cf
-  have D : ∀ y ∉ S, HasDerivAt (fun y => Fl a a' B Bt x y t) (Vy a a' B By Bt Bty x y t) y := fun y hy => by
-    refine (det3_deriv (hasDerivAt_const y (a' x)) (dS y hy t).2 (field_deriv ((dS y hy t).1.const_sub (a x)) (h0 y))).congr_deriv ?_
+  have c : ContinuousOn (fun y => Fl a a' B Bt x y t) (Icc 0 Q) := by
+    have co : ∀ {f : ℝ → E3}, ContinuousOn f (Icc 0 Q) → ∀ j, ContinuousOn (fun y => f y j) (Icc 0 Q) := fun h j => (EuclideanSpace.proj (𝕜 := ℝ) j).continuous.comp_continuousOn h
+    have b := co ct.continuousOn
+    have d := co cf
+    unfold Fl
+    simp only [det3_coord]
+    exact ((continuousOn_const.mul (((b 1).mul (d 2)).sub ((b 2).mul (d 1)))).add (continuousOn_const.mul (((b 2).mul (d 0)).sub ((b 0).mul (d 2))))).add
+      (continuousOn_const.mul (((b 0).mul (d 1)).sub ((b 1).mul (d 0))))
+  have D : ∀ y ∈ Icc 0 Q, y ∉ S → HasDerivAt (fun y => Fl a a' B Bt x y t) (Vy a a' B By Bt Bty x y t) y := fun y hy' hy => by
+    refine (det3_deriv (hasDerivAt_const y (a' x)) (dS y hy t).2 (field_deriv ((dS y hy t).1.const_sub (a x)) (h0 y hy'))).congr_deriv ?_
     have z : ∀ q r, det3 0 q r = 0 := fun q r => by simp [det3_coord]
     rw [z]; unfold Vy; ring
-  exact int_zero c hS D Q0.le (integrable_box m Q0.le hC)
+  exact MeasureTheory.integral_eq_of_hasDerivAt_off_countable_of_le _ _ Q0.le hS c (fun y hy => D y (Ioo_subset_Icc_self hy.1) hy.2) (integrable_box m Q0.le hC)
 
 theorem meas3 {f : ℝ → ℝ → ℝ → ℝ} (m : Measurable fun q : ℝ × ℝ × ℝ => f q.1 q.2.1 q.2.2) :
     (∀ x y, Measurable (f x y)) ∧ (∀ x, Measurable fun q : ℝ × ℝ => f x q.1 q.2) ∧ (∀ y, Measurable fun q : ℝ × ℝ => f q.1 y q.2) ∧
@@ -247,7 +254,7 @@ theorem meas_moving (ha : Curve P a a') (H : Moving Q B By Bt Bty) :
   · unfold Vy; exact (meas_det3 a1 bty1 f1).add (meas_det3 a1 bt1 (meas_dfield r by1.neg))
   · unfold Om; exact meas_det3 a1 by1 f1
 
-theorem bound_moving (ha : Curve P a a') (H : Moving Q B By Bt Bty) (d0 : 0 < d) (far : ∀ t ∈ I01, ∀ x, ∀ y, d ≤ ‖a x - B t y‖) :
+theorem bound_moving (ha : Curve P a a') (H : Moving Q B By Bt Bty) (d0 : 0 < d) (far : ∀ t ∈ I01, ∀ x, ∀ y ∈ Icc 0 Q, d ≤ ‖a x - B t y‖) :
     ∃ C, ∀ x, ∀ y ∈ Icc 0 Q, ∀ t ∈ I01, |Ux a a' B By Bt x y t| ≤ C ∧ |Vy a a' B By Bt Bty x y t| ≤ C ∧ |Om a a' B By x y t| ≤ C := by
   obtain ⟨A, A0, hA⟩ := ha.bdd
   obtain ⟨C, C0, hC⟩ := H.bd
@@ -257,10 +264,10 @@ theorem bound_moving (ha : Curve P a a') (H : Moving Q B By Bt Bty) (d0 : 0 < d)
     (det3_bound _ _ _).trans (mul_le_mul_of_nonneg_left (mul_le_mul (mul_le_mul h1 h2 (norm_nonneg _) α0) h3 (norm_nonneg _) (mul_nonneg α0 β0)) (by norm_num))
   refine ⟨6 * (C * C * (4 * (d^3)⁻¹ * A)) + (6 * (A * C * (d^2)⁻¹) + 6 * (A * C * (4 * (d^3)⁻¹ * C))), fun x y hy t ht => ?_⟩
   obtain ⟨h1, h2, h3⟩ := hC t ht y hy
-  have f1 := field_bound d0 (far t ht x y)
-  have g1 : ‖dfield (a x - B t y) (a' x)‖ ≤ 4 * (d^3)⁻¹ * A := (dfield_bound d0 (far t ht x y) _).trans (mul_le_mul_of_nonneg_left (hA x) (by positivity))
+  have f1 := field_bound d0 (far t ht x y hy)
+  have g1 : ‖dfield (a x - B t y) (a' x)‖ ≤ 4 * (d^3)⁻¹ * A := (dfield_bound d0 (far t ht x y hy) _).trans (mul_le_mul_of_nonneg_left (hA x) (by positivity))
   have g2 : ‖dfield (a x - B t y) (-(By t y))‖ ≤ 4 * (d^3)⁻¹ * C :=
-    (dfield_bound d0 (far t ht x y) _).trans (mul_le_mul_of_nonneg_left (by rw [norm_neg]; exact h1) (by positivity))
+    (dfield_bound d0 (far t ht x y hy) _).trans (mul_le_mul_of_nonneg_left (by rw [norm_neg]; exact h1) (by positivity))
   have k1 := key _ _ _ _ _ _ C0 C0 h2 h1 g1
   have k2 := key _ _ _ _ _ _ A0 C0 (hA x) h3 f1
   have k3 := key _ _ _ _ _ _ A0 C0 (hA x) h2 g2
@@ -326,19 +333,19 @@ theorem stokes_aux {P Q C : ℝ} {U V O : ℝ → ℝ → ℝ → ℝ} {F : ℝ 
   exact T x y hy
 
 /-- **Stokes for the Gauss form**: the Gauss integral changes by the flux through `a` of the paths of the two end points. -/
-theorem stokes (ha : Curve P a a') (H : Moving Q B By Bt Bty) (P0 : 0 < P) (Q0 : 0 < Q) (d0 : 0 < d) (far : ∀ t ∈ I01, ∀ x, ∀ y, d ≤ ‖a x - B t y‖) :
+theorem stokes (ha : Curve P a a') (H : Moving Q B By Bt Bty) (P0 : 0 < P) (Q0 : 0 < Q) (d0 : 0 < d) (far : ∀ t ∈ I01, ∀ x, ∀ y ∈ Icc 0 Q, d ≤ ‖a x - B t y‖) :
     (∫ x in (0:ℝ)..P, ∫ y in (0:ℝ)..Q, Om a a' B By x y 1) - (∫ x in (0:ℝ)..P, ∫ y in (0:ℝ)..Q, Om a a' B By x y 0)
       = ∫ x in (0:ℝ)..P, ∫ t in (0:ℝ)..1, (Fl a a' B Bt x Q t - Fl a a' B Bt x 0 t) := by
   obtain ⟨mU, mV, mO⟩ := meas_moving ha H
   obtain ⟨C, hC⟩ := bound_moving ha H d0 far
-  have r0 : ∀ t ∈ I01, ∀ x y, a x - B t y ≠ 0 := fun t ht x y => norm_pos_iff.1 (d0.trans_le (far t ht x y))
+  have r0 : ∀ t ∈ I01, ∀ x, ∀ y ∈ Icc 0 Q, a x - B t y ≠ 0 := fun t ht x y hy => norm_pos_iff.1 (d0.trans_le (far t ht x y hy))
   have u5 := (meas3 mU).2.2.2.2.1
   have v4 := (meas3 mV).2.2.2.1
   exact stokes_aux (U := Ux a a' B By Bt) (V := Vy a a' B By Bt Bty) (O := Om a a' B By) (F := fun x t => Fl a a' B Bt x Q t - Fl a a' B Bt x 0 t) P0 Q0 mU mV mO
     (fun x y hy t ht => (hC x y hy t ht).1) (fun x y hy t ht => (hC x y hy t ht).2.1) (fun x y hy t ht => (hC x y hy t ht).2.2)
-    (fun x y _ t ht => Om_dt H x y t (r0 t ht x y))
-    (fun y hy t ht => int_Ux ha P0 y t (fun x => r0 t ht x y) (fun x _ => (hC x y hy t ht).1) (u5 y t))
-    (fun x t ht => int_Vy H Q0 x t (fun y => r0 t ht x y) (fun y hy => (hC x y hy t ht).2.1) (v4 x t))
+    (fun x y hy t ht => Om_dt H x y t (r0 t ht x y hy))
+    (fun y hy t ht => int_Ux ha P0 y t (fun x => r0 t ht x y hy) (fun x _ => (hC x y hy t ht).1) (u5 y t))
+    (fun x t ht => int_Vy H Q0 x t (fun y hy => r0 t ht x y hy) (fun y hy => (hC x y hy t ht).2.1) (v4 x t))
 
 /-- a straight homotopy between closed curves -/
 theorem straight {b b' c c' : ℝ → E3} (ha : Curve P a a') (hb : Curve Q b b') (hc : Curve Q c c') (P0 : 0 < P) (Q0 : 0 < Q)
@@ -370,7 +377,7 @@ theorem straight {b b' c c' : ℝ → E3} (ha : Curve P a a') (hb : Curve Q b b'
         have e1 := dSb y fun h => hy (Or.inl h)
         have e2 := (dSc y fun h => hy (Or.inr h)).sub e1
         exact ⟨e1.add (e2.const_smul t), e2⟩⟩ }
-  have S := stokes ha H P0 Q0 d0 far
+  have S := stokes ha H P0 Q0 d0 fun t ht x y _ => far t ht x y
   have e1 := hb.per 0; have e2 := hc.per 0
   rw [zero_add] at e1 e2
   have z : (∫ x in (0:ℝ)..P, ∫ t in (0:ℝ)..1, (Fl a a' (fun t y => b y + t • (c y - b y)) (fun _ y => c y - b y) x Q t

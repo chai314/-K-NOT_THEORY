@@ -53,45 +53,12 @@ noncomputable def det3 (a b c : E3) : ℝ := ⟪a, cross b c⟫
 noncomputable def gauss (P Q : ℝ) (a b : ℝ → E3) : ℝ :=
   (4 * π)⁻¹ * ∫ x in (0:ℝ)..P, ∫ y in (0:ℝ)..Q, det3 (deriv a x) (deriv b y) (a x - b y) / ‖a x - b y‖^3
 
-/-- **Homotopy invariance of the linking number**: it does not change while the two curves stay disjoint. -/
+/-- Homotopy invariance of the linking number (proved in LinkingInv.lean): it does not change while the two curves stay disjoint. -/
 def LinkingInvariance : Prop :=
   ∀ (P Q : ℝ) (A B : ℝ → ℝ → E3), 0 < P → 0 < Q → Continuous (fun q : ℝ × ℝ => A q.1 q.2) →
     Continuous (fun q : ℝ × ℝ => B q.1 q.2) → (∀ t, Function.Periodic (A t) P) → (∀ t, Function.Periodic (B t) Q) →
     (∀ t ∈ I01, ∀ x y, A t x ≠ B t y) → PieceC1 P (A 0) → PieceC1 P (A 1) → PieceC1 Q (B 0) → PieceC1 Q (B 1) →
     gauss P Q (A 0) (B 0) = gauss P Q (A 1) (B 1)
-
-/-- Two transverse fields `ν`, `ν'` along the curve `g`, compared on the pieces between the break points `b 0 < b 1 < ...`.
-On piece `j` the field `ν'` turns against `ν` by `N j` half-turns about the tangent of `g` (right-handed turns count positive).
-At break points `ν' = ± ν`. -/
-structure RelativeTurn (P : ℝ) (g ν ν' : ℝ → E3) (k : ℕ) (b : ℕ → ℝ) (N : ℕ → ℤ) : Prop where
-  pos : 0 < P
-  mono : ∀ j < k, b j < b (j+1)
-  closed : b k = b 0 + P
-  per : Function.Periodic g P
-  perν : Function.Periodic ν P
-  perν' : Function.Periodic ν' P
-  contν : Continuous ν
-  contν' : Continuous ν'
-  smoothν : ∀ j < k, ContDiffOn ℝ 1 ν (Icc (b j) (b (j+1)))
-  smoothν' : ∀ j < k, ContDiffOn ℝ 1 ν' (Icc (b j) (b (j+1)))
-  simple : ∀ x y, g x = g y → ∃ m : ℤ, ∀ w ∈ uIcc x (y + m * P), g w = g x
-  /-- at a corner (possibly with a rest) `ν` is transverse to the plane sector between the two tangents -/
-  corner : ∀ x y, x ≤ y → (∀ w ∈ Icc x y, g w = g x) → ∀ T T' : E3, T ≠ 0 → T' ≠ 0 →
-    HasDerivWithinAt g T (Iic x) x → HasDerivWithinAt g T' (Ici y) y → ∃ w, 0 < det3 T (ν x) w ∧ 0 < det3 T' (ν x) w
-  piece : ∀ j < k,
-    (N j = 0 ∧ ∀ x ∈ Icc (b j) (b (j+1)), g x = g (b j) ∧ ν x = ν (b j) ∧ ν' x = ν' (b j)) ∨
-    ∃ T μ : ℝ → E3, ∃ φ : ℝ → ℝ, ContinuousOn T (Icc (b j) (b (j+1))) ∧ ContinuousOn μ (Icc (b j) (b (j+1))) ∧
-      ContinuousOn φ (Icc (b j) (b (j+1))) ∧ φ (b (j+1)) - φ (b j) = π * N j ∧
-      ν' (b j) = cos (φ (b j)) • ν (b j) ∧ ν' (b (j+1)) = cos (φ (b (j+1))) • ν (b (j+1)) ∧
-      sin (φ (b j)) = 0 ∧
-      ∀ x ∈ Icc (b j) (b (j+1)), HasDerivWithinAt g (T x) (Icc (b j) (b (j+1))) x ∧ 0 < det3 (T x) (ν x) (μ x) ∧
-        ∃ r : ℝ, ν' x = cos (φ x) • ν x + sin (φ x) • μ x + r • T x
-
-/-- **Change of framing**: the linking number of a curve with its push-off changes by the number of full turns of the framing. -/
-def FramingChange : Prop :=
-  ∀ (P : ℝ) (g ν ν' : ℝ → E3) (k : ℕ) (b : ℕ → ℝ) (N : ℕ → ℤ), RelativeTurn P g ν ν' k b N →
-    ∀ᶠ ε in 𝓝[>] (0:ℝ), gauss P P g (fun x => g x + ε • ν' x)
-      = gauss P P g (fun x => g x + ε • ν x) + (1/2) * ∑ j ∈ Finset.range k, (N j : ℝ)
 
 /-- The unit normal, at height `h`, of the contact structure whose planes contain `v` and the horizontal direction of `s h` half-turns.
 `s = 1` gives the negative structure `ξ_R`, `s = -1` the positive structure `ξ_L`. -/

@@ -147,8 +147,10 @@ theorem near_pair {P Q d : ℝ} (P0 : 0 < P) (Q0 : 0 < Q) (d0 : 0 < d) {A B a a'
     rw [norm_sub_rev]; exact sep _ _ x y (mix _ _ _ t ht (na x) (nc x)) (ne y)
   rw [s1, gi_symm ha he P0 Q0 h2 fun x y => sep _ _ x y (na x) (ne y), s2, gi_symm hc he P0 Q0 h2 fun x y => sep _ _ x y (nc x) (ne y)]
 
-theorem linking_invariance : LinkingInvariance := by
-  intro P Q A B P0 Q0 cA cB pA pB dis rA0 rA1 rB0 rB1
+theorem linking_curves {P Q : ℝ} {A B : ℝ → ℝ → E3} (P0 : 0 < P) (Q0 : 0 < Q) (cA : Continuous fun q : ℝ × ℝ => A q.1 q.2)
+    (cB : Continuous fun q : ℝ × ℝ => B q.1 q.2) (pA : ∀ t, Function.Periodic (A t) P) (pB : ∀ t, Function.Periodic (B t) Q)
+    (dis : ∀ t ∈ I01, ∀ x y, A t x ≠ B t y) (rA0 : ∃ a', Curve P (A 0) a') (rA1 : ∃ a', Curve P (A 1) a')
+    (rB0 : ∃ b', Curve Q (B 0) b') (rB1 : ∃ b', Curve Q (B 1) b') : gauss P Q (A 0) (B 0) = gauss P Q (A 1) (B 1) := by
   obtain ⟨d, d0, far⟩ := far_pos P0 Q0 cA cB pA pB dis
   obtain ⟨δ1, δ10, uA⟩ := unif P0 cA pA (show 0 < d/8 by linarith)
   obtain ⟨δ2, δ20, uB⟩ := unif Q0 cB pB (show 0 < d/8 by linarith)
@@ -163,10 +165,10 @@ theorem linking_invariance : LinkingInvariance := by
     obtain ⟨b, b', hb, nb⟩ := avg_curve (half_pos δ0) (sec cB t) (pB t) (ε := d/8) fun x y h =>
       (uB t ht t ht x y z.2 (by linarith [min_le_right δ1 δ2])).le
     exact ⟨a, a', b, b', ha, hb, na, nb⟩
-  obtain ⟨a0, ha0⟩ := rA0.curve P0 (sec cA 0) (pA 0)
-  obtain ⟨a1, ha1⟩ := rA1.curve P0 (sec cA 1) (pA 1)
-  obtain ⟨b0, hb0⟩ := rB0.curve Q0 (sec cB 0) (pB 0)
-  obtain ⟨b1, hb1⟩ := rB1.curve Q0 (sec cB 1) (pB 1)
+  obtain ⟨a0, ha0⟩ := rA0
+  obtain ⟨a1, ha1⟩ := rA1
+  obtain ⟨b0, hb0⟩ := rB0
+  obtain ⟨b1, hb1⟩ := rB1
   obtain ⟨N, hN⟩ := exists_nat_gt δ⁻¹
   have N0 : (0:ℝ) < N := (inv_pos.2 δ0).trans hN
   have mem : ∀ k : ℕ, k ≤ N → (k:ℝ) / N ∈ I01 := fun k hk => ⟨by positivity, (div_le_one N0).2 (by exact_mod_cast hk)⟩
@@ -199,4 +201,9 @@ theorem linking_invariance : LinkingInvariance := by
   congr 1
   have o : ((N:ℕ):ℝ) / N = 1 := div_self N0.ne'
   exact ind N le_rfl _ _ _ _ ha1 hb1 (fun x => by rw [o, sub_self, norm_zero]; linarith) (fun x => by rw [o, sub_self, norm_zero]; linarith)
+
+theorem linking_invariance : LinkingInvariance := by
+  intro P Q A B P0 Q0 cA cB pA pB dis rA0 rA1 rB0 rB1
+  have sec : ∀ {A : ℝ → ℝ → E3}, (Continuous fun q : ℝ × ℝ => A q.1 q.2) → ∀ t, Continuous (A t) := fun cA t => cA.comp (Continuous.prodMk_right t)
+  exact linking_curves P0 Q0 cA cB pA pB dis (rA0.curve P0 (sec cA 0) (pA 0)) (rA1.curve P0 (sec cA 1) (pA 1)) (rB0.curve Q0 (sec cB 0) (pB 0)) (rB1.curve Q0 (sec cB 1) (pB 1))
 end Ropelength
