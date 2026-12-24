@@ -1,6 +1,6 @@
 {
  "accepted": 121728,
- "active_rows": 2224,
+ "active_rows": 224,
  "audit_mismatches": 0,
  "campaign": "N48-rc",
  "chunks_accepted": 2224,
@@ -21,9 +21,9 @@
   "chai314": 693049.0,
   "theoryknot69": 720143.0
  },
- "generated": "2026-12-24T16:41:13Z",
- "head_epoch": 0,
- "head_epoch_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+ "generated": "2026-12-24T16:41:29Z",
+ "head_epoch": 1,
+ "head_epoch_sha256": "0c4a26a24aa43a532bb08d01431deba4b493356f535cd66bcb77c39a6f1c709f",
  "mode": "range",
  "n_wus": 324710,
  "need0": [],

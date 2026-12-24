@@ -12,8 +12,8 @@
   "theoryknot69": 720143.0
  },
  "entries": 2224,
- "head_epoch": 0,
- "head_epoch_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+ "head_epoch": 1,
+ "head_epoch_sha256": "0c4a26a24aa43a532bb08d01431deba4b493356f535cd66bcb77c39a6f1c709f",
  "mode": "range",
  "nodes": {
   "chai314": 41348440405,
