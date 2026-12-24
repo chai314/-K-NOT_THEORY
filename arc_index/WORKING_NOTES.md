@@ -284,3 +284,15 @@ Next to a vertical run the strand has half-edges from the midpoint of an edge to
 Then the order at a crossing with such a half-edge does not follow from the windows, not even for levels that differ by 2. The problem appears when one strand above and one strand below both need to cross near the same vertical run.
 So Len >= (18/5)a and Len >= (300/83)a are not proved. Theorem 1 does not use this step.
 A second point in Step 3, that all crossings can be placed independently, can be repaired: only strands at adjacent levels restrict each other, and these restrictions form a path, so an order on each edge always exists.
+
+## 15. Slope 19/6: halving the polygon
+
+Proved in Section 8 of `arc_index_bound.tex` (not yet reviewed by anyone else): Len(K) >= (19/6) a(K) for nontrivial K.
+1. Join every second vertex. The two halved polygons have type K. Vertices over one site now differ in level by at least 2, so levels can be pressed by 1/2.
+2. With heights in the window [c + m/2, c + m/2 + 1), m the level of the midpoint, crossings between diagonal steps are never in wrong order. No half-edges next to vertical runs occur, so the gap of Section 14 does not arise.
+3. Straight steps can cause wrong orders. A repair costs 1, and the mean number is at most 1 per straight step and view. This needs a special choice of the small shifts.
+4. A finite integer computation (`check_words.py`) gives 6T* + C <= 11L. So 36a <= 23L - 13C. Together with 6a <= L + C this gives 19a <= 6L.
+
+`check_order.py` tests steps 2 and 3 on the 249 stored polygons (floating point, illustration only). It needs: concavity 1/M >> random nudge >> eps. With eps larger than the nudge, collinear steps that meet end to end appear to cross.
+
+**Where it can be improved.** The measured load of a straight step was at most 0.7, not 1. If straight steps cost nothing, the word computation alone would allow 60/17 = 3.529 (window of 5 edges). So this method as it stands does not reach slope 4.

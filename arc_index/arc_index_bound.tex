@@ -50,7 +50,8 @@
 Let $\Len(K)$ be the least number of edges of a polygon of knot type $K$ in the cubic lattice, and let $\alpha(K)$ be the arc index of $K$.
 We prove that every lattice polygon of a nontrivial type $K$ with $L$ edges and $C$ corners satisfies $6\,\alpha(K)\le L+C$.
 Hence $\Len(K)\ge 3\,\alpha(K)$ for every nontrivial knot, and $\Len(K)\ge 4\,\alpha(K)$ if some shortest polygon of $K$ has at most $\Len(K)/2$ corners.
-The proof places the polygon in two contact structures at once and uses a theorem of Dynnikov and Prasolov.
+We then improve the general bound to $\Len(K)\ge\frac{19}6\,\alpha(K)$.
+The proofs place the polygon in two contact structures at once and use a theorem of Dynnikov and Prasolov. The second bound also uses a finite computation with integers.
 We also state the conjecture $\Len(K)\ge 4\,\alpha(K)+4$, with equality only for the trefoil.
 \end{abstract}
 
@@ -80,12 +81,19 @@ Let $K$ be a nontrivial knot.
 Take a shortest polygon, so $L=\Len(K)$. (i) Since $C\le L$, \cref{thm:main} gives $6\,\alpha(K)\le 2L$. (ii) If $C\le L/2$, \cref{thm:main} gives $6\,\alpha(K)\le 3L/2$.
 \end{proof}
 
+\begin{theorem}\label{thm:better}
+For every nontrivial knot $K$, $\Len(K)\ge\frac{19}6\,\alpha(K)$.
+\end{theorem}
+
+The number $\frac{19}6$ is about $3.17$. The proof of \cref{thm:better} uses \cref{thm:main} and a finite computation with integers (\cref{lem:words}).
+
 The unknot must be excluded. The unit square has $L=C=4$, and $6\cdot 2>8$.
 
-\paragraph{Plan of the proof.} We fix one coordinate axis and call it vertical. We keep the shape of the polygon seen from above, and change only the heights of its horizontal parts.
+\paragraph{Plan of the proofs.} For \cref{thm:main} we fix one coordinate axis and call it vertical. We keep the shape of the polygon seen from above, and change only the heights of its horizontal parts.
 The new heights make the curve Legendrian in a contact structure whose planes rotate about the vertical direction. We do this for the two senses of rotation.
 A theorem of Dynnikov and Prasolov then bounds $\alpha(K)$ by the amount of rotation along the vertical parts.
 A good choice of heights costs $\tfrac12$ for each vertical edge and, on average, $\tfrac12$ for each corner between two horizontal edges. Adding the three axes gives the theorem.
+\Cref{thm:main} is weakest when almost every vertex is a corner. For such polygons we join every second vertex. This gives a polygon with half as many sides, and the same method gives a better bound (\cref{sec:half}). \Cref{thm:better} combines the two bounds.
 
 \section{A reduction}
 
@@ -185,7 +193,7 @@ By \cref{lem:sign}, $f_{\mathrm L}\le\TB(K)$. The reflection of \cref{lem:sign} 
 Add the two inequalities and use \cref{thm:dp}: $f_{\mathrm L}-f_{\mathrm R}\le-\alpha(K)$.
 \end{proof}
 
-\section{Sticks, joints and heights}
+\section{Sticks, joints and heights}\label{sec:heights}
 
 \begin{definition}
 A \emph{stick} is a maximal straight segment of $P$. It is an \emph{$x$-stick}, a \emph{$y$-stick} or a \emph{vertical stick} according to its direction. The \emph{level} $k$ of a horizontal stick is its $z$-coordinate.
@@ -407,7 +415,7 @@ For perpendicular sticks the two statements are exchanged. In each row $\Dr\ge|t
 Since $t=\pm\frac12$, it is $0$ if $\Dr=t$ and $1$ if $\Dr=-t$. Changing $g$ to $-g$ changes the sign of $\Dr$. So for each $p$ the average over $g$ is $\frac12$.
 \end{proof}
 
-\section{Proof of the theorem}
+\section{Proof of the first theorem}
 
 \begin{proof}[Proof of \cref{thm:main}]
 Let $E_z$ be the number of vertical edges of $P$, and $C_z$ the number of corners between an $x$-edge and a $y$-edge. The lengths $l$ of the vertical sticks add up to $E_z$, and the joints with $l=0$ are the $C_z$ corners.
@@ -424,6 +432,268 @@ Here $L+C=36$ and $6\,\alpha=30$.
 
 \paragraph{A check by computer.} The script \texttt{check\_heights.py} next to this paper takes $249$ lattice polygons of prime knots with at most $10$ crossings. For all three axes and all four choices $(p,g)$ it computes the heights in exact arithmetic.
 It confirms \cref{lem:adm}, the values of \cref{lem:avg}, and the inequality of \cref{thm:main} for each polygon. The proof does not depend on this check.
+
+\section{A better constant: every second vertex}\label{sec:half}
+
+\Cref{thm:main} gives only the constant $3$ when almost every vertex of the polygon is a corner.
+In this section we treat such polygons in another way and prove \cref{thm:better}.
+We join every second vertex of the polygon. The new polygon has half as many sides, and its vertices are further apart:
+two of them on one vertical line have a distance of at least $2$. This leaves room to press the heights together without disturbing the order of the strands.
+
+Let $P$ be a shortest lattice polygon of a nontrivial knot $K$. So $L=\Len(K)$.
+The move of \cref{lem:uturn} makes a polygon shorter, so $P$ has no three consecutive edges with directions $a,b,-a$.
+
+\subsection{The halved polygons}
+
+Each edge changes the parity of $x+y+z$, so $L$ is even and the vertices $v_0,v_1,\dots,v_{L-1}$ alternate between even and odd points.
+Let $Q$ be the closed polygon $v_0v_2v_4\cdots v_{L-2}$ and $Q'$ the closed polygon $v_1v_3\cdots v_{L-1}$. We call them the \emph{halved polygons} (\cref{fig:half}).
+A side of a halved polygon is called a \emph{step}. The vertex of $P$ that a step skips is its \emph{middle vertex}. There are two kinds of steps:
+\begin{itemize}[nosep]
+\item a \emph{diagonal step}, if the middle vertex is a corner. It is the diagonal of a unit square, for example $(1,1,0)$ or $(1,0,-1)$;
+\item a \emph{straight step}, if the middle vertex is not a corner. It has length $2$, for example $(2,0,0)$.
+\end{itemize}
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[scale=1.15,>=Stealth]
+\begin{scope}
+\draw[gray!35] (0,0) grid (5,2);
+\fill[ca!18] (0,0)--(1,0)--(1,1)--cycle (1,1)--(2,1)--(2,2)--cycle (4,2)--(5,2)--(5,1)--cycle;
+\draw[very thick] (0,0)--(1,0)--(1,1)--(2,1)--(2,2)--(3,2)--(4,2)--(5,2)--(5,1);
+\foreach \p/\n/\q in {(0,0)/v_0/below,(1,1)/v_2/above left,(2,2)/v_4/above,(4,2)/v_6/above,(5,1)/v_8/below}{\fill[cb] \p circle(2pt);\node[\q] at \p {$\n$};}
+\foreach \p/\n/\q in {(1,0)/v_1/below,(2,1)/v_3/below right,(3,2)/v_5/above,(5,2)/v_7/above}{\fill \p circle(1.4pt);\node[\q] at \p {$\n$};}
+\node at (2.5,-.85) {(a) part of $P$};
+\end{scope}
+\begin{scope}[xshift=6.6cm]
+\draw[gray!35] (0,0) grid (5,2);
+\draw[very thick,cb] (0,0)--(1,1)--(2,2)--(4,2)--(5,1);
+\foreach \p/\n/\q in {(0,0)/v_0/below,(1,1)/v_2/above left,(2,2)/v_4/above,(4,2)/v_6/above,(5,1)/v_8/below}{\fill[cb] \p circle(2pt);\node[\q] at \p {$\n$};}
+\node at (2.5,-.85) {(b) the same part of $Q$};
+\end{scope}
+\end{tikzpicture}
+\caption{Halving a polygon, drawn in a plane. (a) Each corner that is skipped cuts off half of a unit square (shaded). (b) The result has three diagonal steps and one straight step, from $v_4$ to $v_6$.}\label{fig:half}
+\end{figure}
+
+\begin{lemma}\label{lem:half}
+$Q$ and $Q'$ are simple closed polygons of type $K$. All vertices of $Q$ are points with the same parity of $x+y+z$, and the same holds for $Q'$.
+\end{lemma}
+\begin{proof}
+The statement on parity is clear from the construction. Go through the diagonal steps of $Q$ one after the other. For the step from $v_{i-1}$ to $v_{i+1}$ let $\Delta$ be the triangle $v_{i-1}v_iv_{i+1}$, half of a unit square $S$.
+We replace the two edges at $v_i$ by the third side of $\Delta$. This does not change the knot type if the rest of the current polygon meets $\Delta$ only in $v_{i-1}$ and $v_{i+1}$.
+The rest consists of edges of $P$ and of diagonals of unit squares that were made earlier. An edge of $P$ meets $\Delta$ at most in an edge or vertex of $S$ on $\Delta$. Since $P$ is simple and uses $v_{i-1},v_i,v_{i+1}$ in this order, it meets $\Delta$ only in the two replaced edges and their ends.
+A diagonal of a unit square other than $S$ meets $S$ at most in a vertex of $S$. This vertex is a vertex of $P$, so on $\Delta$ it can only be $v_{i-1}$ or $v_{i+1}$.
+The other diagonal of $S$ joins $v_i$ to the fourth vertex of $S$. These two points have the parity of $v_i$, so it is not a step of $Q$.
+The step from $v_{i-1}$ to $v_{i+1}$ does not occur a second time, because then $P$ would have only the four vertices of $S$, and $K$ would be the unknot.
+So each replacement keeps the type. The proof for $Q'$ is the same with odd and even indices exchanged.
+\end{proof}
+
+\subsection{Heights for segments in any direction}
+
+Fix one of the halved polygons, say $Q$, and choose the $z$-axis as vertical direction (a \emph{view}).
+A step is \emph{vertical} if it is $(0,0,\pm2)$. All other steps have a projection to the $(x,y)$-plane that is not a point.
+The directions of these projections are multiples of a quarter of a half-turn. In \cref{sec:heights} only two directions occurred. Now we need the planes of $\xir$ and $\xil$ at all heights.
+
+\paragraph{Small shifts.} Let $\varepsilon>0$ be small. Move each vertex $v$ of $Q$ horizontally by $\varepsilon\,\sigma(v)$ with a vector $\sigma(v)\in\R^2$.
+The two ends of a vertical step get the same $\sigma$, so vertical steps stay vertical. Apart from this, and from one rule in the proof of \cref{lem:straight} that fixes them up to a small generic change, the vectors $\sigma(v)$ are generic.
+We choose all vectors $\sigma(v)$ first, and then $\varepsilon$ small enough for this choice. Call the result $Q_\varepsilon$. For small $\varepsilon$ it has type $K$. Its projection has the following properties for small $\varepsilon$:
+\begin{enumerate}[label=(P\arabic*),nosep]
+\item No crossing lies on a vertex, and no vertical step projects to a point of another step.
+\item Two consecutive steps, or two steps joined by vertical steps, have a common end in the projection and do not cross.
+\item At a joint the direction never turns by exactly a half-turn.
+\item If the projections of two steps lie on one line and have only an end point in common before the shift, then they do not cross after the shift.
+\end{enumerate}
+The first three hold for generic $\sigma$. For (P4) let the line be parallel to $x$. After the shift the two segments overlap at most over an interval of length $O(\varepsilon)$. Their slopes are $O(\varepsilon)$, so over this interval their distance in direction $y$ changes only by $O(\varepsilon^2)$.
+At the ends this distance is $\varepsilon$ times a generic number that does not depend on $\varepsilon$. So for small $\varepsilon$ the distance is never zero.
+
+\paragraph{The heights.} Number the non-vertical steps $s_1,\dots,s_n$ along $Q_\varepsilon$. For the step $s_i$ let
+\begin{itemize}[nosep]
+\item $\theta_i$ be the direction of its projection, measured from the $x$-axis in half-turns, to the left;
+\item $m_i$ be the $z$-coordinate of its midpoint, its \emph{level};
+\item $\kappa_i=m_i/2$.
+\end{itemize}
+Choose a number $c\in[0,1)$. Let $\Hr(s_i)$ be the only number in the \emph{window} $[c+\kappa_i,\,c+\kappa_i+1)$ with $\Hr(s_i)-\theta_i\in\Z$, and $\Hl(s_i)$ the only number in this window with $\Hl(s_i)+\theta_i\in\Z$.
+As in \cref{sec:heights}, the levels are pressed together by the factor $\frac12$. The curve $Q_{\mathrm R}$ has the same projection as $Q_\varepsilon$; the step $s_i$ is replaced by a horizontal segment at height $\Hr(s_i)$, and consecutive segments are joined by vertical segments. In the same way $\Hl$ gives $Q_{\mathrm L}$.
+By the definition of the plane fields, a horizontal line of direction $\theta$ is tangent to $\xir$ exactly at the heights in $\theta+\Z$, and to $\xil$ exactly at the heights in $-\theta+\Z$. So $Q_{\mathrm R}$ and $Q_{\mathrm L}$ can be smoothed to Legendrian curves, as in \cref{lem:type}.
+
+A crossing of the projection of $Q_\varepsilon$ is \emph{bad} for $\Hr$ (or $\Hl$) if the step that is higher in $Q_\varepsilon$ has the smaller value of $\Hr$ (or $\Hl$).
+Let $b(c)$ be the number of bad crossings for $\Hr$ plus the number of bad crossings for $\Hl$. Let $t_i\in(-1,1)$ be the turn from $s_i$ to $s_{i+1}$ in half-turns (indices mod $n$).
+
+\begin{lemma}\label{lem:general}
+Suppose that at each bad crossing the two heights differ by less than $1$. Then
+\[\alpha(K)\le \tfrac12\sum_{i=1}^n\bigl(|\Dr^i-t_i|+|\Dl^i+t_i|\bigr)+b(c),\]
+where $\Dr^i=\Hr(s_{i+1})-\Hr(s_i)$ and $\Dl^i=\Hl(s_{i+1})-\Hl(s_i)$.
+\end{lemma}
+\begin{proof}
+\emph{Repair.} At a bad crossing, cut out of the higher step a short segment around the crossing and lift it by $1$. Join it to the rest by two vertical segments of height $1$. The direction is unchanged and the height changes by an integer, so the lifted segment is still Legendrian.
+By assumption it now lies above the other step at this crossing. If the segment is short, its projection contains no other crossing. So after all repairs the curves $\widehat Q_{\mathrm R}$ and $\widehat Q_{\mathrm L}$ have the same diagram as $Q_\varepsilon$, and type $K$.
+
+\emph{Twist.} Apply the computation in the proof of \cref{lem:twist} to each vertical segment. It uses only the turn $t$ and the change of height $D$.
+In $\xir$ the signed number of half-twists is $\operatorname{sgn}(D)(D-t)$, and $D-t$ is an integer. We need that this is $|D-t|$. If $D>0$, then $D-t>-1$ because $t<1$, so $D-t\ge0$. If $D<0$, then $D-t<1$, so $D-t\le0$. If $D=0$, then $t$ is an integer in $(-1,1)$, so $t=0$ and there is no twist.
+The same argument with $-t$ in place of $t$ shows that in $\xil$ the number is $-|D+t|$. The two vertical segments of a repair have $t=0$ and $|D|=1$, so they contribute $1$ each to the sum $\sum|D\mp t|$ of their structure.
+So
+\[ f_{\mathrm R}=w+\tfrac12\sum_i|\Dr^i-t_i|+b_{\mathrm R},\qquad f_{\mathrm L}=w-\tfrac12\sum_i|\Dl^i+t_i|-b_{\mathrm L},\]
+where $b_{\mathrm R}+b_{\mathrm L}=b(c)$. Now use \cref{cor:fr}.
+\end{proof}
+
+\begin{lemma}\label{lem:mean}
+For $c$ uniformly distributed in $[0,1)$, the mean of $\frac12\bigl(|\Dr^i-t_i|+|\Dl^i+t_i|\bigr)$ is $\max\bigl(|\kappa_{i+1}-\kappa_i|,\,|t_i|\bigr)$.
+\end{lemma}
+\begin{proof}
+Put $\lambda=\kappa_{i+1}-\kappa_i$. As $c$ runs through $[0,1)$, the position of $\Hr(s_i)$ in its window, $\Hr(s_i)-c-\kappa_i$, is uniformly distributed in $[0,1)$. So $\Dr^i$ has mean $\lambda$. It lies in $(\lambda-1,\lambda+1)$, because it is the difference of points in two windows of length $1$.
+The number $X=\Dr^i-t_i$ is an integer in an open interval of length $2$. So it takes at most two values, and they are consecutive integers. Consecutive integers do not have opposite signs, so the mean of $|X|$ is the absolute value of the mean of $X$, which is $|\lambda-t_i|$.
+In the same way the mean of $|\Dl^i+t_i|$ is $|\lambda+t_i|$. Finally $\frac12(|\lambda-t|+|\lambda+t|)=\max(|\lambda|,|t|)$.
+\end{proof}
+
+\subsection{The order of the steps}
+
+We now show that bad crossings come only from straight steps. The argument compares windows: if $s$ is lower than $s'$ and the window of $s'$ starts higher by $\delta=\kappa(s')-\kappa(s)$, then
+\begin{equation}\label{eq:window}
+H(s')-H(s)>\delta-1,\qquad H(s')-H(s)\equiv\pm\bigl(\theta(s')-\theta(s)\bigr)\pmod 1,
+\end{equation}
+with the sign $+$ for $\Hr$ and $-$ for $\Hl$. In particular, if $\delta\ge1$, the crossing is not bad.
+
+\begin{lemma}\label{lem:order}
+For every $c$ outside a set of measure $O(\varepsilon)$, no crossing between two diagonal steps is bad. For all $c$, the heights at a bad crossing of two diagonal steps differ by less than $1$.
+\end{lemma}
+\begin{proof}
+Before the shift, all vertices of $Q$ have the same parity of $x+y+z$. So two vertices with the same projection have levels that differ by an even number. We call the projection of a vertex a \emph{site}.
+A diagonal step is \emph{horizontal}, like $(1,1,0)$, or \emph{slanted}, like $(1,0,1)$. The projection of a horizontal step is the diagonal of a unit square, and that of a slanted step is a unit edge parallel to an axis.
+Let $s$ and $s'$ be diagonal steps that cross in the projection of $Q_\varepsilon$, with $s'$ higher. By (P2) they are not consecutive and not joined by vertical steps, so they have no common point in $Q$. Before the shift their projections meet, and there are four cases (\cref{fig:cases}).
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[scale=1.25,>=Stealth]
+\begin{scope}
+\draw[gray!40] (0,0) rectangle (1,1);
+\draw[very thick,ca] (0,0)--(1,1); \draw[very thick,cb] (0,1)--(1,0);
+\node at (.5,-.5) {(a) $\delta\ge\frac12$};
+\end{scope}
+\begin{scope}[xshift=2.9cm]
+\draw[gray!40] (0,0) rectangle (1,1);
+\draw[very thick,ca] (0,.03)--(1,.03); \draw[very thick,cb] (0,-.05)--(1,-.05);
+\node at (.5,-.5) {(b) $\delta\ge1$};
+\end{scope}
+\begin{scope}[xshift=5.8cm]
+\draw[gray!40] (0,0) rectangle (1,1); \draw[gray!40] (-1,0)--(0,0)--(0,-0.2);
+\draw[very thick,ca] (0,0)--(1,0); \draw[very thick,cb] (0,0)--(0,1);
+\fill (0,0) circle(1.6pt);
+\node at (.3,-.5) {(c) both slanted, $\delta\ge\frac12$};
+\end{scope}
+\begin{scope}[xshift=9.1cm]
+\draw[gray!40] (0,0) rectangle (1,1);
+\draw[very thick,ca] (0,0)--(1,0); \draw[very thick,cb] (0,0)--(1,1);
+\fill (0,0) circle(1.6pt);
+\node at (.5,-.5) {(d) one slanted, $\delta\ge\frac34$};
+\end{scope}
+\end{tikzpicture}
+\caption{How the projections of two diagonal steps can meet, with the least value of $\delta$. In (c) and (d) the steps meet at a site (dot), where their ends have levels that differ by at least $2$.}\label{fig:cases}
+\end{figure}
+
+\emph{(a) The two diagonals of a unit square.} Both steps are horizontal. The ends of one diagonal have even $x+y$ and those of the other have odd $x+y$, so the levels have different parity. Thus $\delta\ge\frac12$. The directions differ by a half of a half-turn, so the numbers in \eqref{eq:window} are in $\frac12+\Z$ up to $O(\varepsilon)$ and greater than $-\frac12$.
+A value within $O(\varepsilon)$ of $-\frac12$ is possible only if $H(s)$ is within $O(\varepsilon)$ of the upper end of its window, which happens for a set of $c$ of measure $O(\varepsilon)$. Outside this set the difference is at least $\frac12-O(\varepsilon)>0$.
+
+\emph{(b) The same segment.} At each of the two sites the levels of the ends differ by a positive even number (not $0$, since the steps have no common point; and the sign is the same at both sites, because both levels change by at most $1$ along the segment). So the midpoints differ by at least $2$, and $\delta\ge1$.
+
+\emph{Only a site in common.} The levels of the ends at this site differ by at least $2$. Let $r$ and $r'$ be the changes of level along $s$ and $s'$ when one starts at the site; they are in $\{-1,0,1\}$, and $0$ exactly for horizontal steps. Then $m(s')-m(s)\ge 2+\frac{r'-r}2$, so $\delta\ge1+\frac{r'-r}4$.
+If both steps are horizontal, $\delta\ge1$.
+
+\emph{(c) Both slanted.} Then $\delta\ge\frac12$. If the steps are on one line, they do not cross, by (P4). Otherwise they are perpendicular, and the argument of (a) applies.
+
+\emph{(d) One slanted, one horizontal.} Then $\delta\ge\frac34$. The directions differ by an odd multiple of $\frac14$. So the differences in \eqref{eq:window} are odd multiples of $\frac14$ up to $O(\varepsilon)$ and greater than $-\frac14$. Outside a set of $c$ of measure $O(\varepsilon)$, they are at least $\frac14-O(\varepsilon)$.
+
+In all cases $\delta\ge0$, so \eqref{eq:window} gives the last statement.
+\end{proof}
+
+\begin{lemma}\label{lem:straight}
+The vectors $\sigma(v)$ can be chosen so that the mean of $b(c)$ over $c$ is at most $N+O(\varepsilon)$, where $N$ is the number of straight steps that are not vertical. At every bad crossing the heights differ by less than $1$.
+\end{lemma}
+\begin{proof}
+Let $s$ be a straight step that is not vertical. Choose coordinates with $s$ from $(0,0,0)$ to $(2,0,0)$; then the vertices of $Q$ are points with even $x+y+z$, and the middle vertex $u=(1,0,0)$ is a vertex of $P$. Let $s'$ be another non-vertical step that crosses $s$. Assume that $s'$ is higher; the reflection in the plane of $z=0$ gives the other case.
+
+\emph{Where can bad crossings occur?} Diagonals of unit squares meet the segment from $(0,0)$ to $(2,0)$ only in lattice points. So, before the shift, the projections of $s$ and $s'$ have one of the points $(0,0),(1,0),(2,0)$ in common.
+Suppose $s'$ has no end over $(1,0)$ at level $1$. We show that the crossing is not bad for $c$ outside a set of measure $O(\varepsilon)$.
+\begin{itemize}[nosep]
+\item If $s'$ has an end over $(1,0)$, its level is odd, so at least $3$, and $m(s')\ge\frac52$. Then $\delta>1$.
+\item If $s'$ is straight with its midpoint over $(1,0)$, then this midpoint is a vertex of $P$ different from $u$ with odd $x+y+z$, so its level is at least $2$ and $\delta\ge1$.
+\item Otherwise $s'$ has an end over $(0,0)$ or $(2,0)$, or it is straight with its midpoint over one of these points. In the second case $s'$ is perpendicular to $s$, or it lies on the same line and has an end over $(1,0)$, which was treated. A midpoint over $(0,0)$ or $(2,0)$ has odd level.
+If this level is at least $3$, $\delta>1$. If it is $1$, then $\delta=\frac12$ and the directions are perpendicular, and the argument of case (a) of \cref{lem:order} applies.
+If $s'$ has an end over $(0,0)$ or $(2,0)$, the level of this end is even and at least $2$. So $m(s')\ge\frac32$ and $\delta\ge\frac34$. If $s'$ is horizontal, $\delta\ge1$. If $s'$ is slanted, it is perpendicular to $s$, or it lies on the same line.
+In the perpendicular case the differences in \eqref{eq:window} are in $\frac12+\Z+O(\varepsilon)$ and greater than $-\frac14$, so they are positive. On the same line, $s'$ either has an end over $(1,0)$, which was treated or is excluded, or it does not cross $s$ by (P4).
+\end{itemize}
+So bad crossings with a higher step come only from steps with an end at $w=(1,0,1)$.
+
+\emph{The rule for the shifts.} The coordinates $x$ and $y$ are treated in the same way; we describe the $y$-component of $\sigma$. A \emph{column} is a vertex of $Q$, or a maximal sequence of vertices joined by vertical steps. All vertices of a column have the same $\sigma$.
+Exactly two non-vertical steps start at a column. The \emph{side} of such a step is the sign of its $y$-component, seen from the column: $+$, $-$ or $0$.
+A column is \emph{one-sided} if one of its two steps has a non-zero side and the other one does not have the opposite side. Let
+\[ g(x)=2-\frac{x^2}{M},\]
+with $M$ so large that $1<g\le2$ at all vertices of $Q$. A one-sided column over a point with first coordinate $x$ gets the $y$-component $g(x)$ if its non-zero side is $+$, and $-g(x)$ if it is $-$. All other columns get values in $(-1,1)$. Then we change all values by a very small generic amount.
+The function $g$ is strictly concave: $g(x)>\frac12\bigl(g(x-1)+g(x+1)\bigr)$. This is the property that we need.
+
+\emph{A step that leaves $w$ from a one-sided column to its side does not cross $s$.} Suppose the side is $+$. Over the point $(1,0)$, the shift of $s$ in direction $y$ is $\varepsilon$ times the mean of the $y$-components at its two ends, which have first coordinates $0$ and $2$.
+This mean is at most $\frac12(g(0)+g(2))<g(1)$. So $w$ lies on the side $+$ of $s$ after the shift. The step goes further to this side, while the slope of $s$ is $O(\varepsilon)$. So it does not cross $s$. The side $-$ is symmetric.
+
+\emph{The mean number of bad crossings of one step with an end at $w$.} Let $s'$ be such a step, let $r\in\{-1,0,1\}$ be its change of level when it starts at $w$. Then $m(s')=1+\frac r2$ and $\delta=\frac12+\frac r4$.
+For given $\Hr$ or $\Hl$ the difference $H(s')-H(s)$ takes at most two values, which differ by $1$, and its mean is $\delta$.
+\begin{itemize}[nosep]
+\item \emph{$s'$ slanted, perpendicular to $s$.} The differences are in $\frac12+\Z$, up to $O(\varepsilon)$. For $r=1$ they are greater than $-\frac14$, so the crossing is not bad. For $r=-1$ they are $-\frac12$ and $\frac12$ with mean $\frac14$. So the value $-\frac12$ has probability $\frac14$, in each of the two structures. Together this gives $\frac12$.
+\item \emph{$s'$ horizontal and diagonal.} Here $\delta=\frac12$, and the differences are in $\frac14+\Z$ in one structure and in $-\frac14+\Z$ in the other. In the first they are greater than $-\frac12$, so at least $\frac14$. In the second they are $-\frac14$ and $\frac34$ with mean $\frac12$, so the value $-\frac14$ has probability $\frac14$. Together this gives $\frac14$.
+\item \emph{$s'$ straight, perpendicular to $s$.} Here $\delta=\frac12$ and the differences are in $\frac12+\Z$ and greater than $-\frac12$. The crossing is not bad.
+\item \emph{$s'$ parallel to $s$.} The directions differ by $O(\varepsilon)$, so the difference is close to $0$ or to $1$, and it is close to $0$ with probability $1-\delta$. In this case it is $\theta(s')-\theta(s)$ for $\Hr$ and $\theta(s)-\theta(s')$ for $\Hl$. These have opposite signs. So the crossing is bad in only one of the two structures, and the mean is $1-\delta$.
+If $s'$ is slanted, then $r=1$, because for $r=-1$ it would end at an end of $s$. This gives $\frac14$. If $s'$ is straight, then $r=0$, and this gives $\frac12$. In this case $s$ is also a step with an end over the midpoint of $s'$, at distance $1$. So we count the crossing with $\frac14$ for $s$ and with $\frac14$ for $s'$.
+\end{itemize}
+All these values hold up to $O(\varepsilon)$. Since $\delta\ge\frac14>0$, the heights at a bad crossing differ by less than $1$. So a step at $w$ counts at most $\frac12$ if its side is not $0$, and at most $\frac14$ if its side is $0$.
+
+\emph{Adding up.} Since $u=(1,0,0)$ is a vertex of $P$ and the middle of $s$, no vertical step goes down from $w$. If one goes up from $w$, then only one non-vertical step has its end at $w$, and it counts at most $\frac12$. Otherwise two non-vertical steps start at $w$, and there are these cases:
+\begin{itemize}[nosep]
+\item The sides are opposite. After the shift $w$ lies on one side of $s$. The step to this side does not cross $s$, so at most one of the two steps crosses $s$. It counts at most $\frac12$.
+\item The column is one-sided. The steps with non-zero side do not cross $s$. If there is a step with side $0$, it counts at most $\frac14$.
+\item Both sides are $0$. The two steps count at most $\frac14$ each.
+\end{itemize}
+So the steps at $w$ count at most $\frac12$. By symmetry the steps at $(1,0,-1)$ count at most $\frac12$ as well. So $s$ is charged with at most $1$. The sum over all straight steps that are not vertical is at most $N$, up to $O(\varepsilon)$.
+\end{proof}
+
+\begin{corollary}\label{cor:view}
+For a halved polygon and a view let $T$ be the sum of $\max(|\kappa_{i+1}-\kappa_i|,|t_i|)$ over the joints between consecutive non-vertical steps, where $t_i$ is the turn before the shift. Let $N$ be the number of straight steps that are not vertical. Then $\alpha(K)\le T+N$.
+\end{corollary}
+\begin{proof}
+By \cref{lem:order,lem:straight} the hypothesis of \cref{lem:general} holds. Take the mean over $c$ and use \cref{lem:mean}. The exceptional sets have measure $O(\varepsilon)$, and the number of crossings is bounded independently of $\varepsilon$. So $\alpha(K)\le T_\varepsilon+N+O(\varepsilon)$,
+where $T_\varepsilon$ is the sum for the shifted polygon. The numbers $\kappa_i$ do not depend on $\varepsilon$, and $|t_i|$ tends to its value before the shift. Let $\varepsilon\to0$.
+\end{proof}
+
+\subsection{Adding the views}
+
+Let $T^*$ be the sum of the six numbers $T$ for the two halved polygons and the three views.
+
+\begin{lemma}\label{lem:tstar}
+Let $P$ be a shortest polygon of $K$ with $L$ edges and $C$ corners. Then $\alpha(K)\le\frac16T^*+\frac13(L-C)$.
+\end{lemma}
+\begin{proof}
+Add the inequalities of \cref{cor:view} for the six cases. A vertex of $P$ that is not a corner is the middle of a straight step in exactly one of $Q$, $Q'$. This step is not vertical in exactly two of the three views. So the numbers $N$ add up to $2(L-C)$. Divide by $6$.
+\end{proof}
+
+\begin{lemma}[by a finite computation]\label{lem:words}
+Every lattice polygon of length greater than $6$ without three consecutive edges with directions $a,b,-a$ satisfies $6\,T^*+C\le 11\,L$.
+\end{lemma}
+\begin{proof}
+\emph{The quantity is local.} We write $T^*$ as a sum over the vertices $v_i$ of $P$. Let $s$ be the step with middle vertex $v_i$ and let $s^-$, $s^+$ be the steps before and after it in the same halved polygon. These three steps are given by the six edges from $v_{i-3}$ to $v_{i+3}$.
+Fix a view. For a step $a$ let $r_a$ be its change of level, in the direction of travel. If $a$ and $b$ are consecutive non-vertical steps, the levels of their midpoints differ by $\frac{r_a+r_b}2$, so the joint costs $\max\bigl(\frac{|r_a+r_b|}4,|t|\bigr)$, and we give this cost to $b$.
+If there are $j\ge1$ vertical steps between $a$ and $b$, all of them go in the same direction, because consecutive steps cannot be opposite. Let their change of level be $2\eta$ with $\eta=\pm1$. Then
+\[ \eta(\kappa_b-\kappa_a)=\tfrac{\eta r_a}4+j+\tfrac{\eta r_b}4\ \ge\ j-\tfrac12 .\]
+For $j=1$ we give the cost $\max\bigl(\frac{|r_a+4\eta+r_b|}4,|t|\bigr)$ to the vertical step. For $j\ge2$ this number is at least $\frac32>|t|$, so the cost is $\frac{\eta r_a}4+j+\frac{\eta r_b}4$. We give $1$ to each vertical step, and add $\frac{\eta r_a}4$ to the first and $\frac{\eta r_b}4$ to the last.
+In every case the cost given to a step $s$ is determined by $s^-,s,s^+$. Let $\tau(e_1,\dots,e_6)$ be the sum of these costs over the three views, for the six edges $e_1,\dots,e_6$ around $v_i$. Then $T^*=\sum_i\tau$.
+
+\emph{The graph.} Let $G$ be the directed graph whose vertices are the words of $5$ edges that are paths without a repeated point and without $a,b,-a$. Its arcs are the words $e_1\cdots e_6$ of $6$ edges with the same property; such an arc goes from $e_1\cdots e_5$ to $e_2\cdots e_6$. Give it the weight
+\[ \omega=6\,\tau(e_1,\dots,e_6)+[\,e_3\ne e_4\,]-11 ,\]
+where the bracket is $1$ if $e_3\ne e_4$, that is, if the middle vertex is a corner, and $0$ otherwise. A polygon as in the lemma gives a closed walk with $L$ arcs in $G$, and the weights add up to $6T^*+C-11L$.
+
+\emph{The potential.} It is enough to find a function $d$ on the vertices of $G$ with $d(v')\ge d(v)+\omega$ for every arc from $v$ to $v'$. Adding these inequalities along a closed walk gives $0\ge\sum\omega$.
+The graph has $2262$ vertices and $9534$ arcs, and $2\omega$ is an integer. The script \texttt{check\_words.py} starts with $d=0$ and raises $d(v')$ to $d(v)+2\omega$ as long as some inequality fails. This stops after $3$ rounds, with values of $d$ between $0$ and $15$. Then the script checks all $9534$ inequalities. It uses only integers.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:better}]
+Let $P$ be a shortest polygon of $K$. A polygon of length at most $6$ is unknotted, so $L>6$. \Cref{lem:words} gives $T^*\le\frac{11L-C}6$. With \cref{lem:tstar},
+\[ \alpha(K)\le\frac{11L-C}{36}+\frac{L-C}3=\frac{23L-13C}{36}. \]
+\Cref{thm:main} gives $\alpha(K)\le\frac{L+C}6$. The first bound is good if there are many corners, the second if there are few. Take $\frac6{19}$ times the first and $\frac{13}{19}$ times the second:
+\[ \alpha(K)\ \le\ \frac{23L-13C}{114}+\frac{13L+13C}{114}=\frac{36L}{114}=\frac{6L}{19}.\qedhere \]
+\end{proof}
 
 \section{A stronger conjecture}
 
@@ -443,7 +713,7 @@ least value of $L-4\alpha$ & 4&6&6&8&8&8&10&10&12\\ \bottomrule
 \caption{The least known value of $L-4\alpha$ for each arc index. The value $4$ occurs only at the trefoil.}\label{tab:data}
 \end{table}
 
-\Cref{thm:main} gives the slope $4$ of the conjecture only for polygons with few corners. For a polygon with $C$ close to $L$ it gives the slope $3$. The method uses only four pairs of height functions, and it does not use that the polygon is shortest, apart from \cref{lem:uturn}.
+\Cref{thm:main} gives the slope $4$ of the conjecture for polygons with few corners. In general \cref{thm:better} gives the slope $\frac{19}6$.
 
 \section*{Acknowledgements}
 We thank Professor K.~V.~Srikanth. The diagrams were made with Claude (Anthropic).
