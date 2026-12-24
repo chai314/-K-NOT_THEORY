@@ -5,7 +5,8 @@ Not part of the paper. Not checked in Lean and not reviewed by a human expert. T
 Claim: R(K) >= 2.80 alpha(K) for every link, so R(K) >= 2.80 (Cr(K)+2) for non-split alternating links.
 Replace the rope by its moving average over a window of length l = 2.8, press the heights by 1/sqrt(4-l^2/6), straighten
 near pairs up to arc separation 2.71, and repair the few remaining close crossings with bumps.
-The final numbers use ordinary floating point quadrature, not certified arithmetic.
+The full proof is in `proof_2_8.tex`; `verify_2_8.py` checks its numbers with interval arithmetic (0.357137 < 5/14, a very small margin).
+The proof was written and read by AI only. The notes below are the earlier sketch.
 
 - `check_near.py`: adversarial search for near pairs; it found nothing below the claimed gap bound.
 - `check_final.py`: second, separately written computation of the constants (2.764, 2.789, 2.800, 2.803 for l = 2, 2.5, 2.8, 3).
@@ -99,7 +100,7 @@ Weaker points: the only use of the other strands is the volume count; main serie
 ## Above pi for non-split nontrivial links: numerical evidence, NOT proved
 
 In a non-split link other than the unknot every component should have length >= 4 pi (Cantarella-Kusner-Sullivan, Theorem 10, for
-unknotted components; to be checked for this case). Then points with arc separation in [pi, 3 pi] are >= 2 apart, so no long stretch can stay near a unit circle.
+unknotted components; NOT yet clear for components that are null-homotopic in the complement of the others, as in the Whitehead link). Then points with arc separation in [pi, 3 pi] are >= 2 apart, so no long stretch can stay near a unit circle.
 Adversarial search over screw-periodic ropes, limit 1/pi = 0.3183 (`abovepi.py`, `search_above_pi.py`, `search_gap.py`):
 
 | l | least gap used | worst cost found | straight rope |
