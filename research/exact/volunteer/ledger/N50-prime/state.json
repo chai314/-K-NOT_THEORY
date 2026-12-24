@@ -3,26 +3,30 @@
   [
    0,
    50000
+  ],
+  [
+   100513,
+   126011
   ]
  ],
  "credit": {
-  "chai314": 10000,
+  "chai314": 35498,
   "devvvvvshah": 10000,
   "hrishikesh1104": 10000,
   "theoryknot69": 10000,
   "u-d-baba": 10000
  },
  "elapsed_s": {
-  "chai314": 115516.0,
+  "chai314": 428926.0,
   "devvvvvshah": 118683.0,
   "hrishikesh1104": 114630.0,
   "theoryknot69": 128276.0,
   "u-d-baba": 110738.0
  },
- "entries": 440,
+ "entries": 635,
  "mode": "range",
  "nodes": {
-  "chai314": 22737176301,
+  "chai314": 80538023894,
   "devvvvvshah": 22789310086,
   "hrishikesh1104": 22438792574,
   "theoryknot69": 24238009203,
@@ -31,6 +35,10 @@
  "remaining": [
   [
    50000,
+   100513
+  ],
+  [
+   126011,
    326566
   ]
  ],
