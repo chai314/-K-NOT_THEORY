@@ -1,30 +1,33 @@
 {
- "accepted": 10783,
- "active_rows": 206,
+ "accepted": 22699,
+ "active_rows": 799,
  "audit_mismatches": 0,
  "campaign": "N46-rc",
- "chunks_accepted": 2206,
+ "chunks_accepted": 2799,
  "chunks_audited": 0,
- "complete": false,
+ "complete": true,
  "core_s": {
   "chai314": 91636.0,
   "hrishikesh1104": 102182.0,
-  "theoryknot69": 92099.0
+  "theoryknot69": 92099.0,
+  "u-d-baba": 327596.0
  },
- "covered_tasks": 10783,
+ "covered_tasks": 22699,
  "credit": {
   "chai314": 3504,
   "hrishikesh1104": 3892,
-  "theoryknot69": 3387
+  "theoryknot69": 3387,
+  "u-d-baba": 11916
  },
  "disputed": [],
- "done": 10783,
+ "done": 22699,
  "elapsed_s": {
   "chai314": 91636.0,
   "hrishikesh1104": 102182.0,
-  "theoryknot69": 92099.0
+  "theoryknot69": 92099.0,
+  "u-d-baba": 327596.0
  },
- "generated": "2026-12-24T13:57:59Z",
+ "generated": "2026-12-24T14:06:08Z",
  "head_epoch": 1,
  "head_epoch_sha256": "3dbf5081ad0182d724efe9f1c6c00a4f77458a3360883932062836764f1c58be",
  "mode": "range",
@@ -34,100 +37,32 @@
  "nodes": {
   "chai314": 7701340750,
   "hrishikesh1104": 7686886752,
-  "theoryknot69": 7031613062
+  "theoryknot69": 7031613062,
+  "u-d-baba": 25379703521
  },
  "open": true,
  "perm": "affine-phi-v1",
  "perm_a": 14028,
  "quorum": 2,
- "remaining": [
-  [
-   0,
-   6101
-  ],
-  [
-   6102,
-   8958
-  ],
-  [
-   8960,
-   11313
-  ],
-  [
-   11317,
-   11388
-  ],
-  [
-   12005,
-   12006
-  ],
-  [
-   12007,
-   12009
-  ],
-  [
-   12011,
-   12013
-  ],
-  [
-   12331,
-   12333
-  ],
-  [
-   18146,
-   18150
-  ],
-  [
-   18890,
-   19367
-  ],
-  [
-   19591,
-   19592
-  ],
-  [
-   19642,
-   19643
-  ],
-  [
-   22547,
-   22566
-  ],
-  [
-   22611,
-   22622
-  ],
-  [
-   22641,
-   22649
-  ],
-  [
-   22678,
-   22681
-  ],
-  [
-   22693,
-   22697
-  ]
- ],
- "remaining_intervals": 17,
- "total_check42_s": 550.66,
- "total_chunks": 2206,
- "total_core_s": 285917.0,
- "total_gw_calls": 15757676122,
- "total_gw_dead": 9866880634,
- "total_gw_states": 1160295764522,
- "total_nodes": 22419840564,
+ "remaining": [],
+ "remaining_intervals": 0,
+ "total_check42_s": 1140.54,
+ "total_chunks": 2799,
+ "total_core_s": 613513.0,
+ "total_gw_calls": 33549350904,
+ "total_gw_dead": 20995050665,
+ "total_gw_states": 2442530799477,
+ "total_nodes": 47799544085,
  "total_tasks": 22699,
- "total_words": 249756,
+ "total_words": 544392,
  "totals": {
-  "check42_s": 550.66,
-  "core_s": 285917.0,
-  "gw_calls": 15757676122,
-  "gw_dead": 9866880634,
-  "gw_states": 1160295764522,
-  "nodes": 22419840564,
-  "words": 249756
+  "check42_s": 1140.54,
+  "core_s": 613513.0,
+  "gw_calls": 33549350904,
+  "gw_dead": 20995050665,
+  "gw_states": 2442530799477,
+  "nodes": 47799544085,
+  "words": 544392
  },
  "v": 2
 }
