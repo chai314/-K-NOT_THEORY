@@ -4,7 +4,7 @@
  "audit_mismatches": 0,
  "campaign": "N42-rc",
  "chunks_accepted": 421,
- "chunks_audited": 0,
+ "chunks_audited": 4,
  "complete": true,
  "core_s": {
   "u-d-baba": 31622.0
@@ -18,7 +18,7 @@
  "elapsed_s": {
   "u-d-baba": 31622.0
  },
- "generated": "2026-12-24T12:06:50Z",
+ "generated": "2026-12-25T13:39:06Z",
  "head_epoch": 1,
  "head_epoch_sha256": "e60668d2e83de37b3a7dc14ddb36682dde78efc95de36be1710d021772127e1a",
  "mode": "range",
