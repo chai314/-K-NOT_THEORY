@@ -4,7 +4,7 @@
  "audit_mismatches": 0,
  "campaign": "N40-rc",
  "chunks_accepted": 136,
- "chunks_audited": 0,
+ "chunks_audited": 9,
  "complete": true,
  "core_s": {
   "u-d-baba": 5051.0
@@ -18,7 +18,7 @@
  "elapsed_s": {
   "u-d-baba": 5051.0
  },
- "generated": "2026-12-24T11:59:27Z",
+ "generated": "2026-12-25T13:39:05Z",
  "head_epoch": 1,
  "head_epoch_sha256": "0f1ca532193d03cf9d2410df4f3ab5faaab17d420194849102dbc0001fd9a84c",
  "mode": "range",
