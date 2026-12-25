@@ -1,36 +1,39 @@
 {
- "accepted": 74929,
- "active_rows": 1712,
+ "accepted": 90832,
+ "active_rows": 2066,
  "audit_mismatches": 0,
  "campaign": "N50-rc",
- "chunks_accepted": 1712,
+ "chunks_accepted": 2066,
  "chunks_audited": 0,
  "complete": false,
  "core_s": {
   "chai314": 658572.0,
   "devvvvvshah": 747934.0,
+  "hrishikesh1104": 716716.0,
   "srinjoydivision-glitch": 241277.0,
   "theoryknot69": 753438.0,
   "u-d-baba": 735405.0
  },
- "covered_tasks": 74929,
+ "covered_tasks": 90832,
  "credit": {
   "chai314": 15881,
   "devvvvvshah": 17688,
+  "hrishikesh1104": 15903,
   "srinjoydivision-glitch": 5496,
   "theoryknot69": 18293,
   "u-d-baba": 17571
  },
  "disputed": [],
- "done": 74929,
+ "done": 90832,
  "elapsed_s": {
   "chai314": 658572.0,
   "devvvvvshah": 747934.0,
+  "hrishikesh1104": 716716.0,
   "srinjoydivision-glitch": 241277.0,
   "theoryknot69": 753438.0,
   "u-d-baba": 735405.0
  },
- "generated": "2026-12-25T00:01:34Z",
+ "generated": "2026-12-25T00:01:53Z",
  "head_epoch": 0,
  "head_epoch_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
  "mode": "range",
@@ -40,6 +43,7 @@
  "nodes": {
   "chai314": 36041767053,
   "devvvvvshah": 42808237506,
+  "hrishikesh1104": 37261374379,
   "srinjoydivision-glitch": 11787200158,
   "theoryknot69": 41878505052,
   "u-d-baba": 40931708438
@@ -222,16 +226,56 @@
    221094
   ],
   [
-   224764,
-   224840
-  ],
-  [
    231403,
    231430
   ],
   [
-   233318,
-   248213
+   240464,
+   240504
+  ],
+  [
+   240896,
+   241018
+  ],
+  [
+   241697,
+   241726
+  ],
+  [
+   241883,
+   241902
+  ],
+  [
+   242959,
+   242970
+  ],
+  [
+   243296,
+   243326
+  ],
+  [
+   243857,
+   243866
+  ],
+  [
+   244283,
+   244310
+  ],
+  [
+   244480,
+   244484
+  ],
+  [
+   246530,
+   246602
+  ],
+  [
+   246841,
+   246854
+  ],
+  [
+   247551,
+   247559
   ],
   [
    248692,
@@ -299,6 +343,10 @@
   ],
   [
    261765,
+   266216
+  ],
+  [
+   267532,
    271246
   ],
   [
@@ -306,24 +354,24 @@
    326566
   ]
  ],
- "remaining_intervals": 64,
- "total_check42_s": 3937.24,
- "total_chunks": 1712,
- "total_core_s": 3136626.0,
- "total_gw_calls": 126874939017,
- "total_gw_dead": 81187698067,
- "total_gw_states": 11468118566240,
- "total_nodes": 173447418207,
+ "remaining_intervals": 75,
+ "total_check42_s": 4909.15,
+ "total_chunks": 2066,
+ "total_core_s": 3853342.0,
+ "total_gw_calls": 154038085134,
+ "total_gw_dead": 98543044992,
+ "total_gw_states": 13945498057723,
+ "total_nodes": 210708792586,
  "total_tasks": 326566,
- "total_words": 1472654,
+ "total_words": 1828536,
  "totals": {
-  "check42_s": 3937.24,
-  "core_s": 3136626.0,
-  "gw_calls": 126874939017,
-  "gw_dead": 81187698067,
-  "gw_states": 11468118566240,
-  "nodes": 173447418207,
-  "words": 1472654
+  "check42_s": 4909.15,
+  "core_s": 3853342.0,
+  "gw_calls": 154038085134,
+  "gw_dead": 98543044992,
+  "gw_states": 13945498057723,
+  "nodes": 210708792586,
+  "words": 1828536
  },
  "v": 2
 }
