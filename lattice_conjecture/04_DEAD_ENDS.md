@@ -1,0 +1,31 @@
+# Dead ends
+
+Read this before you start. "Revive if" says what would make the idea worth another look.
+
+| Idea | Why it failed | Kind of failure | Revive if |
+|---|---|---|---|
+| Len >= (18/5) alpha by cutting corners | half-edges next to vertical runs leave their window, so order at crossings is not controlled | gap in proof | you find heights for the half-edges. The problem is local: one strand above and one below, both crossing near the same vertical run |
+| Slope 4 with one direction per corner | turning alone reaches 0.30 per edge | exact computation: impossible | never for this rule |
+| Payment by single strands | all complete rules tested cost at least 0.3846 on some words; 1/4 is needed | tested rules only | you charge the two strands of a conflict together |
+| "Statement S implies slope 4" | the payment rule in S misses two kinds of conflict | wrong step | - |
+| "Straight strands may not lean" | price 1/2 at `nnee` | exact on that word | never |
+| Better heights alone, for arbitrary polygons | interleaved staircases seem to push W to L/3 on all axes | heuristic, no example built | build the example, or disprove the count: both are useful |
+| One-axis inequality W_z <= E_z/2 + U_z/2 + const | false; excess grows with length | numerical counterexamples | never in this form |
+| Finding the "+6" on each axis | `enuenwdnwsdwseus` has no slack on one axis | exact example (unknot) | you use that K is knotted |
+| Body diagonals | mean cost exactly 1/3, tied with the axis bound at the same words | exact computation | mixed with a third bound that is better at `enu...` |
+| Free offsets for vertex types on body diagonals | linear program stays at 1/3 | computed, words of 3 to 5 edges | longer words, unlikely |
+| Shape-dependent payments in halving | no better than 29/9 | computed for 5 values | a finer rule, small gain at best |
+| Squeezing by another factor | 1/2 is best | computed for 13 values | - |
+| Mixing halving and axis bound | `dseendwssednwwsdennw` stops it at 10/3 | exact | a third bound that is good at this word |
+| Halving in general | 60/17 = 3.529 even with free straight steps | computed, 5-edge words | keep some corners uncut, or heights that depend on the step type |
+| Connected sums for "+4" | a join saves too little | arithmetic | - |
+| "Some shortest polygon has C <= L/2" | not reached for 4 knots | search only | longer search; or use a weaker density, see C4 |
+| Random search for counterexamples | walks get stuck; organised patterns are not found | method too weak | seed the search with coils, staircases and weaves |
+
+## Lessons
+1. **Write the proof out.** Notes with "the crossing can be made where..." hid the gap in 18/5.
+2. **Check the grid.** A coarse grid of directions produced a false counterexample to Statement S.
+3. **Check the range.** A fixed window of translates produced false ratios in the periodic search.
+4. **A correct certificate can certify the wrong statement.** Statement S is certified, and does not help.
+5. **Random search misses structure.** The worst words (coil, `dseendwssednwwsdennw`) came from exact maximum-mean-cycle computations.
+6. **Separate ceiling and bound** in every message to the owner.
