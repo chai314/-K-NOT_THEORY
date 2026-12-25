@@ -10,3 +10,4 @@
 {"active_accounts":5,"at":"2026-12-25T01:28:08Z","chunks":6982,"done":319020,"remaining_intervals":149,"total_core_s":3552127.0,"total_nodes":235053307206,"total_tasks":324710}
 {"active_accounts":6,"at":"2026-12-25T01:28:09Z","chunks":7005,"done":319262,"remaining_intervals":108,"total_core_s":3553665.0,"total_nodes":235062118199,"total_tasks":324710}
 {"active_accounts":6,"at":"2026-12-25T01:28:15Z","chunks":7444,"done":321910,"remaining_intervals":82,"total_core_s":3580592.0,"total_nodes":237248309878,"total_tasks":324710}
+{"active_accounts":6,"at":"2026-12-25T01:29:08Z","chunks":7895,"done":324710,"remaining_intervals":0,"total_core_s":3607854.0,"total_nodes":239205101752,"total_tasks":324710}
