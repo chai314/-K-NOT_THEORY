@@ -1,5 +1,7 @@
 # Archive: "The knot 5_2 needs 36 steps on the cubic lattice" (version 3)
 
+> **Continuing the research on lattice length and ropelength?** Start with [`handoff/README.md`](handoff/README.md): results, failed attempts, open problems and tools. The rest of this page describes the archive of the paper on the knot 5_2.
+
 This branch keeps the files that the paper cites, and nothing else. The paper is `paper/len52.pdf` (source
 `paper/len52.tex`). Each Lean name, record and script that it prints in orange is a link to a file of one
 commit of this branch; the link carries the commit hash. The paper is in a later commit, because a commit
