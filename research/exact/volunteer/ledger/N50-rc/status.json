@@ -1,30 +1,33 @@
 {
- "accepted": 41477,
- "active_rows": 986,
+ "accepted": 59048,
+ "active_rows": 1375,
  "audit_mismatches": 0,
  "campaign": "N50-rc",
- "chunks_accepted": 986,
+ "chunks_accepted": 1375,
  "chunks_audited": 0,
  "complete": false,
  "core_s": {
   "devvvvvshah": 747934.0,
   "srinjoydivision-glitch": 241277.0,
-  "theoryknot69": 753438.0
+  "theoryknot69": 753438.0,
+  "u-d-baba": 735405.0
  },
- "covered_tasks": 41477,
+ "covered_tasks": 59048,
  "credit": {
   "devvvvvshah": 17688,
   "srinjoydivision-glitch": 5496,
-  "theoryknot69": 18293
+  "theoryknot69": 18293,
+  "u-d-baba": 17571
  },
  "disputed": [],
- "done": 41477,
+ "done": 59048,
  "elapsed_s": {
   "devvvvvshah": 747934.0,
   "srinjoydivision-glitch": 241277.0,
-  "theoryknot69": 753438.0
+  "theoryknot69": 753438.0,
+  "u-d-baba": 735405.0
  },
- "generated": "2026-12-25T00:00:56Z",
+ "generated": "2026-12-25T00:01:16Z",
  "head_epoch": 0,
  "head_epoch_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
  "mode": "range",
@@ -34,7 +37,8 @@
  "nodes": {
   "devvvvvshah": 42808237506,
   "srinjoydivision-glitch": 11787200158,
-  "theoryknot69": 41878505052
+  "theoryknot69": 41878505052,
+  "u-d-baba": 40931708438
  },
  "open": true,
  "perm": "affine-phi-v1",
@@ -207,27 +211,83 @@
   ],
   [
    209102,
+   213308
+  ],
+  [
+   213384,
+   213452
+  ],
+  [
+   221080,
+   221094
+  ],
+  [
+   224764,
+   254743
+  ],
+  [
+   255123,
+   255143
+  ],
+  [
+   255510,
+   255547
+  ],
+  [
+   256334,
+   256359
+  ],
+  [
+   256544,
+   256555
+  ],
+  [
+   257131,
+   257144
+  ],
+  [
+   257321,
+   257338
+  ],
+  [
+   257431,
+   257435
+  ],
+  [
+   258727,
+   258749
+  ],
+  [
+   258815,
+   258816
+  ],
+  [
+   260729,
+   271246
+  ],
+  [
+   271607,
    326566
   ]
  ],
- "remaining_intervals": 42,
- "total_check42_s": 2316.12,
- "total_chunks": 986,
- "total_core_s": 1742649.0,
- "total_gw_calls": 70476105535,
- "total_gw_dead": 45078210258,
- "total_gw_states": 6386497962456,
- "total_nodes": 96473942716,
+ "remaining_intervals": 56,
+ "total_check42_s": 3205.36,
+ "total_chunks": 1375,
+ "total_core_s": 2478054.0,
+ "total_gw_calls": 100425566529,
+ "total_gw_dead": 64247174513,
+ "total_gw_states": 9062510786873,
+ "total_nodes": 137405651154,
  "total_tasks": 326566,
- "total_words": 866057,
+ "total_words": 1193073,
  "totals": {
-  "check42_s": 2316.12,
-  "core_s": 1742649.0,
-  "gw_calls": 70476105535,
-  "gw_dead": 45078210258,
-  "gw_states": 6386497962456,
-  "nodes": 96473942716,
-  "words": 866057
+  "check42_s": 3205.36,
+  "core_s": 2478054.0,
+  "gw_calls": 100425566529,
+  "gw_dead": 64247174513,
+  "gw_states": 9062510786873,
+  "nodes": 137405651154,
+  "words": 1193073
  },
  "v": 2
 }
