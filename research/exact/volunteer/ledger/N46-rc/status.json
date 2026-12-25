@@ -4,7 +4,7 @@
  "audit_mismatches": 0,
  "campaign": "N46-rc",
  "chunks_accepted": 2799,
- "chunks_audited": 0,
+ "chunks_audited": 2,
  "complete": true,
  "core_s": {
   "chai314": 91636.0,
@@ -27,7 +27,7 @@
   "theoryknot69": 92099.0,
   "u-d-baba": 327596.0
  },
- "generated": "2026-12-24T14:06:22Z",
+ "generated": "2026-12-25T13:39:09Z",
  "head_epoch": 2,
  "head_epoch_sha256": "1701efdbc017136052f8aa8d74897355f64bb65f4a81759739d4adf6bb83ff82",
  "mode": "range",
