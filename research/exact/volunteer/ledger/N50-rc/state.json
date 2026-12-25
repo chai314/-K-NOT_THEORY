@@ -27,8 +27,8 @@
   "u-d-baba": 2422371.0
  },
  "entries": 12552,
- "head_epoch": 5,
- "head_epoch_sha256": "0beeba9101b942d22d0605000a9bf8758df14642b60b74f51f01d76ea36aac93",
+ "head_epoch": 7,
+ "head_epoch_sha256": "de406633a365d2d703c6fe7a3379d5f61a2438b7cfb0f5de878eabcaeda87cc2",
  "mode": "range",
  "nodes": {
   "chai314": 121461587365,
