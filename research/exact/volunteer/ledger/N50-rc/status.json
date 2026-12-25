@@ -1,49 +1,129 @@
 {
- "accepted": 0,
+ "accepted": 5496,
+ "active_rows": 126,
  "audit_mismatches": 0,
  "campaign": "N50-rc",
- "chunks_accepted": 0,
+ "chunks_accepted": 126,
  "chunks_audited": 0,
  "complete": false,
- "core_s": {},
- "covered_tasks": 0,
- "credit": {},
+ "core_s": {
+  "srinjoydivision-glitch": 241277.0
+ },
+ "covered_tasks": 5496,
+ "credit": {
+  "srinjoydivision-glitch": 5496
+ },
  "disputed": [],
- "done": 0,
- "elapsed_s": {},
- "generated": "2026-12-24T12:36:15Z",
+ "done": 5496,
+ "elapsed_s": {
+  "srinjoydivision-glitch": 241277.0
+ },
+ "generated": "2026-12-25T00:00:27Z",
+ "head_epoch": 0,
+ "head_epoch_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
  "mode": "range",
  "n_wus": 326566,
  "need0": [],
  "need1": [],
- "nodes": {},
+ "nodes": {
+  "srinjoydivision-glitch": 11787200158
+ },
  "open": true,
  "perm": "affine-phi-v1",
  "perm_a": 201829,
  "quorum": 2,
  "remaining": [
   [
-   0,
+   167,
+   179
+  ],
+  [
+   582,
+   587
+  ],
+  [
+   755,
+   1097
+  ],
+  [
+   1252,
+   1607
+  ],
+  [
+   2283,
+   2624
+  ],
+  [
+   2780,
+   3131
+  ],
+  [
+   3271,
+   3637
+  ],
+  [
+   3822,
+   4142
+  ],
+  [
+   4308,
+   4646
+  ],
+  [
+   5304,
+   5652
+  ],
+  [
+   5859,
+   6154
+  ],
+  [
+   6299,
+   6655
+  ],
+  [
+   7402,
+   7656
+  ],
+  [
+   7814,
+   8156
+  ],
+  [
+   8314,
+   8654
+  ],
+  [
+   9307,
+   9647
+  ],
+  [
+   10119,
+   10163
+  ],
+  [
+   10245,
    326566
   ]
  ],
- "remaining_intervals": 1,
- "total_check42_s": 0.0,
- "total_chunks": 0,
- "total_core_s": 0.0,
- "total_gw_calls": 0,
- "total_gw_dead": 0,
- "total_gw_states": 0,
- "total_nodes": 0,
+ "remaining_intervals": 18,
+ "total_check42_s": 290.06,
+ "total_chunks": 126,
+ "total_core_s": 241277.0,
+ "total_gw_calls": 8630239177,
+ "total_gw_dead": 5525298046,
+ "total_gw_states": 836224142390,
+ "total_nodes": 11787200158,
  "total_tasks": 326566,
- "total_words": 0,
+ "total_words": 101861,
  "totals": {
-  "check42_s": 0.0,
-  "core_s": 0.0,
-  "gw_calls": 0,
-  "gw_dead": 0,
-  "gw_states": 0,
-  "nodes": 0,
-  "words": 0
- }
+  "check42_s": 290.06,
+  "core_s": 241277.0,
+  "gw_calls": 8630239177,
+  "gw_dead": 5525298046,
+  "gw_states": 836224142390,
+  "nodes": 11787200158,
+  "words": 101861
+ },
+ "v": 2
 }
