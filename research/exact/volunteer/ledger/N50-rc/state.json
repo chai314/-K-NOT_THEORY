@@ -1,23 +1,27 @@
 {
  "core_s": {
   "devvvvvshah": 747934.0,
-  "srinjoydivision-glitch": 241277.0
+  "srinjoydivision-glitch": 241277.0,
+  "theoryknot69": 753438.0
  },
  "credit": {
   "devvvvvshah": 17688,
-  "srinjoydivision-glitch": 5496
+  "srinjoydivision-glitch": 5496,
+  "theoryknot69": 18293
  },
  "elapsed_s": {
   "devvvvvshah": 747934.0,
-  "srinjoydivision-glitch": 241277.0
+  "srinjoydivision-glitch": 241277.0,
+  "theoryknot69": 753438.0
  },
- "entries": 560,
+ "entries": 986,
  "head_epoch": 0,
  "head_epoch_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
  "mode": "range",
  "nodes": {
   "devvvvvshah": 42808237506,
-  "srinjoydivision-glitch": 11787200158
+  "srinjoydivision-glitch": 11787200158,
+  "theoryknot69": 41878505052
  },
  "remaining": [
   [
@@ -93,10 +97,6 @@
    163321
   ],
   [
-   163397,
-   163473
-  ],
-  [
    169654,
    169661
   ],
@@ -138,17 +138,69 @@
   ],
   [
    181216,
+   190656
+  ],
+  [
+   191601,
+   191635
+  ],
+  [
+   193221,
+   193236
+  ],
+  [
+   197826,
+   197865
+  ],
+  [
+   199254,
+   199283
+  ],
+  [
+   199424,
+   199456
+  ],
+  [
+   203013,
+   203030
+  ],
+  [
+   203718,
+   203751
+  ],
+  [
+   203848,
+   203854
+  ],
+  [
+   204771,
+   204772
+  ],
+  [
+   204873,
+   204874
+  ],
+  [
+   205055,
+   205076
+  ],
+  [
+   206340,
+   206341
+  ],
+  [
+   209102,
    326566
   ]
  ],
  "total_tasks": 326566,
  "totals": {
-  "check42_s": 1322.25,
-  "core_s": 989211.0,
-  "gw_calls": 39868966335,
-  "gw_dead": 25501524985,
-  "gw_states": 3617718303494,
-  "nodes": 54595437664,
-  "words": 502503
+  "check42_s": 2316.12,
+  "core_s": 1742649.0,
+  "gw_calls": 70476105535,
+  "gw_dead": 45078210258,
+  "gw_states": 6386497962456,
+  "nodes": 96473942716,
+  "words": 866057
  }
 }
