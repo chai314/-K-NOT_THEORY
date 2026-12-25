@@ -1,6 +1,17 @@
 {
  "accepted": 324710,
+ "audit_mismatches": 0,
  "campaign": "N48-prime",
+ "chunks_accepted": 3222,
+ "chunks_audited": 1,
+ "complete": true,
+ "core_s": {
+  "chai314": 1317301.0,
+  "devvvvvshah": 1339417.0,
+  "hrishikesh1104": 1330117.0,
+  "theoryknot69": 1217756.0,
+  "u-d-baba": 1070408.0
+ },
  "covered_tasks": 324710,
  "credit": {
   "chai314": 69086,
@@ -10,6 +21,7 @@
   "u-d-baba": 53728
  },
  "disputed": [],
+ "done": 324710,
  "elapsed_s": {
   "chai314": 1317301.0,
   "devvvvvshah": 1339417.0,
@@ -17,7 +29,7 @@
   "theoryknot69": 1217756.0,
   "u-d-baba": 1070408.0
  },
- "generated": "2026-12-23T17:28:24Z",
+ "generated": "2026-12-25T13:39:11Z",
  "mode": "range",
  "n_wus": 324710,
  "need0": [],
@@ -29,6 +41,28 @@
   "theoryknot69": 531067610398,
   "u-d-baba": 454534105003
  },
+ "open": true,
+ "perm": "affine-phi-v1",
+ "perm_a": 200681,
+ "quorum": 2,
  "remaining": [],
- "total_tasks": 324710
+ "remaining_intervals": 0,
+ "total_check42_s": 0.0,
+ "total_chunks": 3222,
+ "total_core_s": 6274999.0,
+ "total_gw_calls": 0,
+ "total_gw_dead": 0,
+ "total_gw_states": 0,
+ "total_nodes": 2750022675707,
+ "total_tasks": 324710,
+ "total_words": 2102679,
+ "totals": {
+  "check42_s": 0.0,
+  "core_s": 6274999.0,
+  "gw_calls": 0,
+  "gw_dead": 0,
+  "gw_states": 0,
+  "nodes": 2750022675707,
+  "words": 2102679
+ }
 }

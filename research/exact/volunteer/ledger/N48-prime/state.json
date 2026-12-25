@@ -1,4 +1,11 @@
 {
+ "core_s": {
+  "chai314": 1317301.0,
+  "devvvvvshah": 1339417.0,
+  "hrishikesh1104": 1330117.0,
+  "theoryknot69": 1217756.0,
+  "u-d-baba": 1070408.0
+ },
  "covered": [
   [
    0,
@@ -29,5 +36,14 @@
   "u-d-baba": 454534105003
  },
  "remaining": [],
- "total_tasks": 324710
+ "total_tasks": 324710,
+ "totals": {
+  "check42_s": 0.0,
+  "core_s": 6274999.0,
+  "gw_calls": 0,
+  "gw_dead": 0,
+  "gw_states": 0,
+  "nodes": 2750022675707,
+  "words": 2102679
+ }
 }
