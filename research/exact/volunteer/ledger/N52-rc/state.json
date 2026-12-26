@@ -5,7 +5,7 @@
   "hrishikesh1104": 1603493.0,
   "srinjoydivision-glitch": 583740.0,
   "srinjoysom11": 1362518.0,
-  "theoryknot69": 1310253.0,
+  "theoryknot69": 1364098.0,
   "u-d-baba": 1319474.0
  },
  "credit": {
@@ -14,7 +14,7 @@
   "hrishikesh1104": 8424,
   "srinjoydivision-glitch": 2783,
   "srinjoysom11": 6834,
-  "theoryknot69": 7245,
+  "theoryknot69": 7546,
   "u-d-baba": 6973
  },
  "elapsed_s": {
@@ -23,10 +23,10 @@
   "hrishikesh1104": 1603493.0,
   "srinjoydivision-glitch": 583740.0,
   "srinjoysom11": 1362518.0,
-  "theoryknot69": 1310253.0,
+  "theoryknot69": 1364098.0,
   "u-d-baba": 1319474.0
  },
- "entries": 4438,
+ "entries": 4459,
  "head_epoch": 2,
  "head_epoch_sha256": "980cc00ae0de4ecaa7e636557560f12e3267cf6b81ba2bb1042904be82b58df4",
  "mode": "range",
@@ -36,7 +36,7 @@
   "hrishikesh1104": 67772030157,
   "srinjoydivision-glitch": 22710071532,
   "srinjoysom11": 54027534669,
-  "theoryknot69": 55877755369,
+  "theoryknot69": 58167143868,
   "u-d-baba": 52706931764
  },
  "remaining": [
@@ -1358,7 +1358,7 @@
   ],
   [
    162092,
-   172573
+   172497
   ],
   [
    172844,
@@ -1386,17 +1386,25 @@
   ],
   [
    194295,
+   203440
+  ],
+  [
+   203569,
+   203580
+  ],
+  [
+   203676,
    327409
   ]
  ],
  "total_tasks": 327409,
  "totals": {
-  "check42_s": 7326.89,
-  "core_s": 9000079.0,
-  "gw_calls": 272680681049,
-  "gw_dead": 174938710846,
-  "gw_states": 27199851700669,
-  "nodes": 370474659487,
-  "words": 2870299
+  "check42_s": 7339.9,
+  "core_s": 9053924.0,
+  "gw_calls": 274394651702,
+  "gw_dead": 176042804033,
+  "gw_states": 27363747578294,
+  "nodes": 372764047986,
+  "words": 2877729
  }
 }
