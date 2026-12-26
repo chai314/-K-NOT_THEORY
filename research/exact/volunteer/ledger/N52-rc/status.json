@@ -1,6 +1,6 @@
 {
  "accepted": 167558,
- "active_rows": 2382,
+ "active_rows": 382,
  "audit_mismatches": 0,
  "campaign": "N52-rc",
  "chunks_accepted": 16382,
@@ -39,9 +39,9 @@
   "theoryknot69": 3947985.0,
   "u-d-baba": 3998949.0
  },
- "generated": "2026-12-26T16:18:23Z",
- "head_epoch": 7,
- "head_epoch_sha256": "7e066af3a3b05fe7569919d3893da5e7b033ccd44ff8b7253a1615e4aa90be29",
+ "generated": "2026-12-26T16:18:47Z",
+ "head_epoch": 8,
+ "head_epoch_sha256": "802bfbac9751b486cac52e48ddfc8efba99de1f250bd2888e5f3986a3cfcf1cb",
  "mode": "range",
  "n_wus": 327409,
  "need0": [],
